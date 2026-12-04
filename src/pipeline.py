@@ -1,7 +1,8 @@
-"""Schritt 17: Komplette Pipeline – vom Video-Link bis zur durchsuchbaren Vorlesung.
+"""Komplette Pipeline: vom Video-Link bis zur durchsuchbaren Vorlesung.
 
-Beispiel:
-    python src/pipeline.py "https://www.youtube.com/watch?v=b68PKSQwgtE"
+Beispiele:
+    python src/pipeline.py "https://www.youtube.com/watch?v=..."            # nur Ton
+    python src/pipeline.py "https://www.youtube.com/watch?v=..." --folien   # mit Folienerkennung
 """
 import argparse
 import json
@@ -15,18 +16,55 @@ from transcribe import transcribe
 
 TRANSCRIPT_DIR = Path("data/transcripts")
 CHUNK_DIR = Path("data/chunks")
+SLIDE_DIR = Path("data/slides")
+VIDEO_SUFFIXES = {".mp4", ".mkv", ".webm", ".mov", ".avi"}
 
 
 def step(title: str) -> None:
     print(f"\n{'=' * 60}\n{title}\n{'=' * 60}")
 
 
+def process_slides(source: str, audio_path: Path, video_id: str) -> list[dict]:
+    """Video holen, Folienwechsel erkennen und Folientext lesen.
+    Bereits vorhandene Ergebnisse werden wiederverwendet."""
+    # Erst hier importieren, damit die Pipeline ohne --folien auch ohne OpenCV/Tesseract läuft
+    from ocr import ocr_slides
+    from slides import detect_slides, save_slides
+    from video import download_video
+
+    slide_json = SLIDE_DIR / f"{video_id}.slides.json"
+    if slide_json.exists():
+        slides = json.loads(slide_json.read_text(encoding="utf-8"))
+        if slides and "text" in slides[0]:
+            print(f"Folien existieren schon, überspringe: {slide_json}")
+            return slides
+
+    if source.startswith(("http://", "https://")):
+        video_path = download_video(source)
+    elif audio_path.suffix.lower() in VIDEO_SUFFIXES:
+        video_path = audio_path
+    else:
+        print("Lokale Audiodatei ohne Bild: Folienerkennung nicht möglich.")
+        return []
+
+    detected = detect_slides(video_path)
+    save_slides(video_path, detected)
+    print(f"{len(detected)} Folienwechsel erkannt, lese Folientext ...")
+    slides = ocr_slides(slide_json)
+    slide_json.write_text(json.dumps(slides, ensure_ascii=False, indent=2), encoding="utf-8")
+    print(f"{len(slides)} Folien nach dem Zusammenfassen")
+    return slides
+
+
 def run(source: str, model_size: str = "small", language: str = "de",
-        window: float = 60, overlap: float = 10) -> None:
+        with_slides: bool = False, window: float = 60, overlap: float = 10) -> None:
     timings = {}
+    total_steps = 5 if with_slides else 4
+    n = 0
 
     # 1) Audio holen (yt-dlp überspringt den Download, wenn die Datei schon da ist)
-    step("1/4  Audio holen")
+    n += 1
+    step(f"{n}/{total_steps}  Audio holen")
     t = time.time()
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     if source.startswith(("http://", "https://")):
@@ -38,7 +76,8 @@ def run(source: str, model_size: str = "small", language: str = "de",
     print(f"Audio: {audio_path}")
 
     # 2) Transkribieren (wird übersprungen, wenn das Transkript schon existiert)
-    step("2/4  Transkribieren")
+    n += 1
+    step(f"{n}/{total_steps}  Transkribieren")
     t = time.time()
     transcript_path = TRANSCRIPT_DIR / f"{video_id}.{model_size}.json"
     if transcript_path.exists():
@@ -51,7 +90,8 @@ def run(source: str, model_size: str = "small", language: str = "de",
     timings["Transkribieren"] = time.time() - t
 
     # 3) Abschnitte bilden
-    step("3/4  Abschnitte bilden")
+    n += 1
+    step(f"{n}/{total_steps}  Abschnitte bilden")
     t = time.time()
     meta_path = RAW_DIR / f"{video_id}.meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
@@ -60,15 +100,30 @@ def run(source: str, model_size: str = "small", language: str = "de",
         c["video_id"] = video_id
         c["title"] = meta.get("title")
         c["url"] = meta.get("url")
+    print(f"{len(data['segments'])} Segmente -> {len(chunks)} Abschnitte")
+    timings["Abschnitte bilden"] = time.time() - t
+
+    # 4) Optional: Folien erkennen, Folientext lesen und den Abschnitten zuordnen
+    slides = []
+    if with_slides:
+        from attach_slides import attach_slides
+
+        n += 1
+        step(f"{n}/{total_steps}  Folien erkennen und zuordnen")
+        t = time.time()
+        slides = process_slides(source, audio_path, video_id)
+        if slides:
+            chunks = attach_slides(chunks, slides)
+        timings["Folien"] = time.time() - t
+
     CHUNK_DIR.mkdir(parents=True, exist_ok=True)
     (CHUNK_DIR / f"{video_id}.chunks.json").write_text(
         json.dumps(chunks, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"{len(data['segments'])} Segmente -> {len(chunks)} Abschnitte")
-    timings["Abschnitte bilden"] = time.time() - t
 
-    # 4) In die Vektordatenbank schreiben
-    step("4/4  In Vektordatenbank schreiben")
+    # 5) In die Vektordatenbank schreiben
+    n += 1
+    step(f"{n}/{total_steps}  In Vektordatenbank schreiben")
     t = time.time()
     total = index_chunks(chunks)
     timings["Indexieren"] = time.time() - t
@@ -76,7 +131,10 @@ def run(source: str, model_size: str = "small", language: str = "de",
     # Zusammenfassung
     step("Fertig")
     print(f"Video:      {meta.get('title') or video_id}")
-    print(f"Audiolänge: {fmt(data['audio_duration_s'])}\n")
+    print(f"Audiolänge: {fmt(data['audio_duration_s'])}")
+    if with_slides:
+        print(f"Folien:     {len(slides)}")
+    print()
     for name, sec in timings.items():
         print(f"  {name:<20} {sec:8.1f} s")
     print(f"  {'Gesamt':<20} {sum(timings.values()):8.1f} s\n")
@@ -89,5 +147,7 @@ if __name__ == "__main__":
     parser.add_argument("source", help="Video-URL oder Pfad zu einer lokalen Datei")
     parser.add_argument("--model", default="small", help="Whisper-Modell: tiny | base | small | medium")
     parser.add_argument("--language", default="de")
+    parser.add_argument("--folien", action="store_true",
+                        help="Folien im Video erkennen und per OCR auslesen")
     args = parser.parse_args()
-    run(args.source, args.model, args.language)
+    run(args.source, args.model, args.language, with_slides=args.folien)
