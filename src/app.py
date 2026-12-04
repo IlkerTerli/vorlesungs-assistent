@@ -4,13 +4,14 @@ Starten mit:
     streamlit run src/app.py
 """
 import os
+from pathlib import Path
 
 import streamlit as st
 from dotenv import load_dotenv
 
-from answer import answer, short_title
+from answer import answer, source_label
 from index import get_collection, load_model
-from search import fmt, video_link
+from search import video_link
 
 load_dotenv()
 
@@ -29,14 +30,28 @@ def list_lectures() -> list[str]:
     return sorted({m.get("title") or m.get("video_id") for m in metas})
 
 
+def slide_caption(hit: dict) -> str:
+    return f"Folie {hit['slide_number']}: {hit.get('slide_title', '')}"
+
+
 def show_sources(hits: list[dict]) -> None:
-    """Quellen mit Links; das Video der besten Fundstelle wird direkt eingebettet."""
+    """Quellen mit Links. Zur besten Fundstelle werden Folie und Video nebeneinander gezeigt,
+    zu den weiteren Fundstellen die Folie als kleines Vorschaubild."""
     with st.expander(f"Quellen ({len(hits)})"):
         for i, h in enumerate(hits):
-            label = f"{short_title(h)}, {fmt(h['start'])} – {fmt(h['end'])}"
-            st.markdown(f"**{label}** · [Im Video öffnen]({video_link(h)})")
+            st.markdown(f"**{source_label(h)}** · [Im Video öffnen]({video_link(h)})")
+            image = h.get("slide_image")
+            has_image = bool(image) and Path(image).exists()
+
             if i == 0 and h.get("url"):
-                st.video(h["url"], start_time=int(h["start"]))
+                if has_image:
+                    left, right = st.columns(2)
+                    left.image(image, caption=slide_caption(h))
+                    right.video(h["url"], start_time=int(h["start"]))
+                else:
+                    st.video(h["url"], start_time=int(h["start"]))
+            elif has_image:
+                st.image(image, width=320, caption=slide_caption(h))
 
 
 # Seitenleiste

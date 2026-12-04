@@ -19,13 +19,17 @@ MODEL = "claude-haiku-5-5"
 
 SYSTEM_PROMPT = """Du bist ein Lernassistent für Studierende und beantwortest Fragen zu Vorlesungen.
 Regeln:
-- Antworte ausschließlich auf Basis der bereitgestellten Ausschnitte aus den Vorlesungstranskripten.
+- Antworte ausschließlich auf Basis der bereitgestellten Ausschnitte aus den Vorlesungen.
 - Wenn die Ausschnitte die Frage nicht beantworten, sag das ehrlich, statt etwas zu erfinden.
-- Gib bei jeder Aussage die Fundstelle mit Vorlesung und Zeitstempel in eckigen Klammern an,
-  z. B. [LinADI 1a, 00:08:09].
+- Gib bei jeder Aussage die Fundstelle in eckigen Klammern an: Vorlesung und Zeitstempel,
+  und wenn eine Folie angegeben ist, auch die Folie, z. B. [LinADI 1a, 00:08:09] oder
+  [Normalisierung und Normalformen, 00:10:01, Folie 17].
 - Das Transkript wurde automatisch erstellt und kann Erkennungsfehler enthalten.
+  Wenn ein Folientext vorhanden ist, nutze ihn, um Fachbegriffe richtig zu schreiben.
   Korrigiere offensichtliche Fehler in deiner Antwort stillschweigend.
 - Antworte auf Deutsch, klar verständlich und kurz (höchstens etwa 200 Wörter)."""
+
+MAX_SLIDE_TEXT = 1500  # Folientext begrenzen, damit der Kontext nicht unnötig groß wird
 
 
 def short_title(hit: dict) -> str:
@@ -34,12 +38,22 @@ def short_title(hit: dict) -> str:
     return title.split(" - ")[0]
 
 
+def source_label(hit: dict) -> str:
+    """Fundstelle als Text, z. B. 'Normalisierung und Normalformen, 00:10:01 - 00:11:01, Folie 17'."""
+    label = f"{short_title(hit)}, {fmt(hit['start'])} - {fmt(hit['end'])}"
+    if hit.get("slide_number") is not None:
+        label += f", Folie {hit['slide_number']}"
+    return label
+
+
 def build_context(hits: list[dict]) -> str:
-    """Formatiert die gefundenen Abschnitte mit Vorlesung und Zeitstempel für das Sprachmodell."""
-    parts = [
-        f"[{short_title(h)}, {fmt(h['start'])} - {fmt(h['end'])}]\n{h['text']}"
-        for h in hits
-    ]
+    """Formatiert die gefundenen Abschnitte mit Fundstelle, Folientext und Transkript."""
+    parts = []
+    for h in hits:
+        part = f"[{source_label(h)}]\n"
+        if h.get("slide_text"):
+            part += f"Folientext:\n{h['slide_text'][:MAX_SLIDE_TEXT]}\n\nTranskript:\n"
+        parts.append(part + h["text"])
     return "\n\n---\n\n".join(parts)
 
 
@@ -82,7 +96,7 @@ if __name__ == "__main__":
     print(result["answer"])
     print("\n=== Quellen ===")
     for h in result["hits"]:
-        print(f"[{short_title(h)}, {fmt(h['start'])} - {fmt(h['end'])}]  {video_link(h)}")
+        print(f"[{source_label(h)}]  {video_link(h)}")
     print(f"\nAntwortzeit: {result['seconds']:.1f} s | "
           f"Tokens: {result['input_tokens']} rein, {result['output_tokens']} raus")
 
