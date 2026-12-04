@@ -6,3 +6,4 @@ sentence-transformers
 anthropic
 python-dotenv
 streamlit
+opencv-python
