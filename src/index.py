@@ -65,6 +65,10 @@ def index_chunks(chunks: list[dict], model=None) -> int:
     )
 
     collection = get_collection()
+    # Alte Einträge dieser Videos zuerst löschen: bei einem neuen Transkript kann sich
+    # die Zahl der Abschnitte ändern, und sonst blieben veraltete Abschnitte übrig
+    for video_id in {c["video_id"] for c in chunks}:
+        collection.delete(where={"video_id": video_id})
     collection.upsert(
         ids=[f"{c['video_id']}-{c['chunk_id']}" for c in chunks],
         documents=[c["text"] for c in chunks],

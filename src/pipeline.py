@@ -3,6 +3,9 @@
 Beispiele:
     python src/pipeline.py "https://www.youtube.com/watch?v=..."            # nur Ton
     python src/pipeline.py "https://www.youtube.com/watch?v=..." --folien   # mit Folienerkennung
+
+Mit --folien werden zuerst die Folien erkannt und ihre Fachbegriffe dann
+als Hinweise für die Transkription genutzt.
 """
 import argparse
 import json
@@ -56,6 +59,35 @@ def process_slides(source: str, audio_path: Path, video_id: str) -> list[dict]:
     return slides
 
 
+def run_transcription(audio_path: Path, video_id: str, model_size: str,
+                      language: str, use_hints: bool) -> dict:
+    """Transkribiert mit Folienhinweisen (falls Folien vorhanden) oder normal.
+    Ein vorhandenes Transkript wird wiederverwendet."""
+    variant = f"{model_size}-hints" if use_hints else model_size
+    transcript_path = TRANSCRIPT_DIR / f"{video_id}.{variant}.json"
+    if transcript_path.exists():
+        print(f"Transkript existiert schon, überspringe: {transcript_path}")
+        return json.loads(transcript_path.read_text(encoding="utf-8"))
+
+    if use_hints:
+        from faster_whisper import WhisperModel
+
+        from transcribe import pick_device
+        from transcribe_hints import transcribe_with_hints
+
+        device, compute_type = pick_device()
+        print(f"Modell: {model_size} | Gerät: {device} ({compute_type}) | mit Folienhinweisen")
+        model = WhisperModel(model_size, device=device, compute_type=compute_type)
+        data = transcribe_with_hints(model, video_id, language)
+        data["model"] = model_size
+    else:
+        data = transcribe(audio_path, model_size, language)
+
+    TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
+    transcript_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    return data
+
+
 def run(source: str, model_size: str = "small", language: str = "de",
         with_slides: bool = False, window: float = 60, overlap: float = 10) -> None:
     timings = {}
@@ -75,21 +107,24 @@ def run(source: str, model_size: str = "small", language: str = "de",
     timings["Audio holen"] = time.time() - t
     print(f"Audio: {audio_path}")
 
-    # 2) Transkribieren (wird übersprungen, wenn das Transkript schon existiert)
+    # 2) Optional: Folien erkennen und Folientext lesen (vor der Transkription,
+    #    weil die Fachbegriffe der Folien als Hinweise für Whisper dienen)
+    slides = []
+    if with_slides:
+        n += 1
+        step(f"{n}/{total_steps}  Folien erkennen")
+        t = time.time()
+        slides = process_slides(source, audio_path, video_id)
+        timings["Folien"] = time.time() - t
+
+    # 3) Transkribieren
     n += 1
-    step(f"{n}/{total_steps}  Transkribieren")
+    step(f"{n}/{total_steps}  Transkribieren" + (" mit Folienhinweisen" if slides else ""))
     t = time.time()
-    transcript_path = TRANSCRIPT_DIR / f"{video_id}.{model_size}.json"
-    if transcript_path.exists():
-        print(f"Transkript existiert schon, überspringe: {transcript_path}")
-        data = json.loads(transcript_path.read_text(encoding="utf-8"))
-    else:
-        data = transcribe(audio_path, model_size, language)
-        TRANSCRIPT_DIR.mkdir(parents=True, exist_ok=True)
-        transcript_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+    data = run_transcription(audio_path, video_id, model_size, language, use_hints=bool(slides))
     timings["Transkribieren"] = time.time() - t
 
-    # 3) Abschnitte bilden
+    # 4) Abschnitte bilden und Folien zuordnen
     n += 1
     step(f"{n}/{total_steps}  Abschnitte bilden")
     t = time.time()
@@ -100,28 +135,18 @@ def run(source: str, model_size: str = "small", language: str = "de",
         c["video_id"] = video_id
         c["title"] = meta.get("title")
         c["url"] = meta.get("url")
-    print(f"{len(data['segments'])} Segmente -> {len(chunks)} Abschnitte")
-    timings["Abschnitte bilden"] = time.time() - t
-
-    # 4) Optional: Folien erkennen, Folientext lesen und den Abschnitten zuordnen
-    slides = []
-    if with_slides:
+    if slides:
         from attach_slides import attach_slides
 
-        n += 1
-        step(f"{n}/{total_steps}  Folien erkennen und zuordnen")
-        t = time.time()
-        slides = process_slides(source, audio_path, video_id)
-        if slides:
-            chunks = attach_slides(chunks, slides)
-        timings["Folien"] = time.time() - t
-
+        chunks = attach_slides(chunks, slides)
     CHUNK_DIR.mkdir(parents=True, exist_ok=True)
     (CHUNK_DIR / f"{video_id}.chunks.json").write_text(
         json.dumps(chunks, ensure_ascii=False, indent=2), encoding="utf-8"
     )
+    print(f"{len(data['segments'])} Segmente -> {len(chunks)} Abschnitte")
+    timings["Abschnitte bilden"] = time.time() - t
 
-    # 5) In die Vektordatenbank schreiben
+    # 5) In die Vektordatenbank schreiben (alte Einträge des Videos werden ersetzt)
     n += 1
     step(f"{n}/{total_steps}  In Vektordatenbank schreiben")
     t = time.time()
@@ -133,7 +158,7 @@ def run(source: str, model_size: str = "small", language: str = "de",
     print(f"Video:      {meta.get('title') or video_id}")
     print(f"Audiolänge: {fmt(data['audio_duration_s'])}")
     if with_slides:
-        print(f"Folien:     {len(slides)}")
+        print(f"Folien:     {len(slides)}" + ("  (Transkript mit Folienhinweisen)" if slides else ""))
     print()
     for name, sec in timings.items():
         print(f"  {name:<20} {sec:8.1f} s")
@@ -148,6 +173,6 @@ if __name__ == "__main__":
     parser.add_argument("--model", default="small", help="Whisper-Modell: tiny | base | small | medium")
     parser.add_argument("--language", default="de")
     parser.add_argument("--folien", action="store_true",
-                        help="Folien im Video erkennen und per OCR auslesen")
+                        help="Folien erkennen, per OCR auslesen und als Hinweise für die Transkription nutzen")
     args = parser.parse_args()
     run(args.source, args.model, args.language, with_slides=args.folien)
