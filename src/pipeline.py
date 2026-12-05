@@ -130,15 +130,17 @@ def run(source: str, model_size: str = "small", language: str = "de",
     t = time.time()
     meta_path = RAW_DIR / f"{video_id}.meta.json"
     meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
-    chunks = make_chunks(data["segments"], window, overlap)
+    if slides:
+        # Abschnitte entlang der Folienwechsel: jeder Abschnitt gehört zu genau einer Folie
+        from attach_slides import make_slide_chunks
+
+        chunks = make_slide_chunks(data["segments"], slides)
+    else:
+        chunks = make_chunks(data["segments"], window, overlap)
     for c in chunks:
         c["video_id"] = video_id
         c["title"] = meta.get("title")
         c["url"] = meta.get("url")
-    if slides:
-        from attach_slides import attach_slides
-
-        chunks = attach_slides(chunks, slides)
     CHUNK_DIR.mkdir(parents=True, exist_ok=True)
     (CHUNK_DIR / f"{video_id}.chunks.json").write_text(
         json.dumps(chunks, ensure_ascii=False, indent=2), encoding="utf-8"

@@ -1,7 +1,9 @@
-"""Schritt 2.4: Folien den Transkript-Abschnitten zuordnen und neu indexieren.
+"""Folien und Transkript zusammenführen.
 
-Jeder Abschnitt (ca. 60 s) bekommt die Folie, die in seinem Zeitraum am längsten
-zu sehen war. Der Folientitel fließt mit in die Suche ein.
+make_slide_chunks: bildet die Abschnitte entlang der Folienwechsel, sodass jeder
+Abschnitt genau zu einer Folie gehört (genaue Folienangabe in den Antworten).
+attach_slides: ältere Variante für feste 60-Sekunden-Abschnitte; jeder Abschnitt
+bekommt die Folie, die in seinem Zeitraum am längsten zu sehen war.
 
 Beispiel:
     python src/attach_slides.py ySidRjdu7tM Fwy8igvfOuo dCqkA1jC3UI
@@ -15,6 +17,63 @@ from index import index_chunks, load_model
 
 CHUNK_DIR = Path("data/chunks")
 SLIDE_DIR = Path("data/slides")
+
+
+MAX_CHUNK_S = 75   # längere Folien werden in mehrere Abschnitte geteilt
+MIN_CHUNK_S = 10   # sehr kurze Folien (z. B. Zwischenfolien) gehen in den nächsten Abschnitt ein
+
+
+def slide_fields(slide: dict) -> dict:
+    return {
+        "slide_number": slide["number"] if slide.get("number") is not None else slide["slide_id"],
+        "slide_title": slide.get("title", ""),
+        "slide_text": slide.get("text", ""),
+        "slide_image": slide.get("image", ""),
+    }
+
+
+def make_slide_chunks(segments: list[dict], slides: list[dict]) -> list[dict]:
+    """Ein Abschnitt pro Folie; lange Folien werden in Stücke von höchstens MAX_CHUNK_S geteilt."""
+    # 1) Transkript-Segmente der Folie zuordnen, in deren Zeitraum ihre Mitte liegt
+    groups = []
+    for i, slide in enumerate(slides):
+        start = 0.0 if i == 0 else slide["start"]
+        end = float("inf") if i == len(slides) - 1 else slide["end"]
+        segs = [s for s in segments if start <= (s["start"] + s["end"]) / 2 < end]
+        if segs:
+            groups.append([slide, segs])
+
+    # 2) Sehr kurze Folien (z. B. Zwischenfolien) mit der nächsten Folie zusammenlegen
+    merged = []
+    for i, (slide, segs) in enumerate(groups):
+        if merged and merged[-1][2]:  # vorherige Folie war zu kurz: ihren Text voranstellen
+            segs = merged.pop()[1] + segs
+        too_short = segs[-1]["end"] - segs[0]["start"] < MIN_CHUNK_S
+        merged.append([slide, segs, too_short and i < len(groups) - 1])
+
+    # 3) Lange Folien in mehrere Abschnitte aufteilen
+    parts = []
+    for slide, segs, _ in merged:
+        part = []
+        for seg in segs:
+            if part and seg["end"] - part[0]["start"] > MAX_CHUNK_S:
+                parts.append((slide, part))
+                part = []
+            part.append(seg)
+        parts.append((slide, part))
+
+    chunks = []
+    for i, (slide, part) in enumerate(parts):
+        fields = slide_fields(slide)
+        chunks.append({
+            "chunk_id": i,
+            "start": part[0]["start"],
+            "end": part[-1]["end"],
+            "text": " ".join(s["text"] for s in part),
+            **fields,
+            "slides": str(fields["slide_number"]),
+        })
+    return chunks
 
 
 def attach_slides(chunks: list[dict], slides: list[dict]) -> list[dict]:
