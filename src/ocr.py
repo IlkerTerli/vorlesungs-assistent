@@ -1,7 +1,9 @@
 """Schritt 2.3: Folientext und Foliennummer per OCR (Tesseract) auslesen.
 
 Abschnitte mit derselben Foliennummer (z. B. Folien, die Punkt für Punkt aufgebaut
-werden) werden dabei zu einer Folie zusammengefasst.
+werden) werden dabei zu einer Folie zusammengefasst. Zusätzlich werden Wörter
+gemerkt, bei denen Tesseract unsicher war ("low_conf_words"): Sie werden später
+nicht als Hinweis für Whisper verwendet, damit sich Lesefehler nicht fortpflanzen.
 
 Beispiel:
     python src/ocr.py data/slides/dCqkA1jC3UI.slides.json
@@ -29,6 +31,8 @@ NUMBER_BOX = (0.85, 0.92, 1.00, 1.00)   # Foliennummer unten rechts (x1, y1, x2,
 FOOTER_Y = 0.93                          # Fußzeile: alles darunter ignorieren
 LOGO_BOX = (0.78, 0.00, 1.00, 0.17)      # Hochschul-Logo oben rechts ignorieren
 LOGO_TEXT = re.compile(r"technische\s+hochschule|^mannheim$", re.IGNORECASE)
+LOW_CONF = 85  # Wörter mit geringerer OCR-Sicherheit (0-100) gelten als unsicher
+WORD = re.compile(r"[A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß0-9\-]*")
 
 
 def fmt(seconds: float) -> str:
@@ -61,18 +65,37 @@ def read_number(img) -> int | None:
     return int(digits) if digits else None
 
 
-def read_text(img) -> str:
-    """Liest den Folientext ohne Logo und Fußzeile."""
+def prepare_body(img):
+    """Folie ohne Logo und Fußzeile, aufbereitet für die Texterkennung."""
     body = img.copy()
     h, w = body.shape[:2]
     body[int(FOOTER_Y * h):, :] = 255
     x1, y1, x2, y2 = LOGO_BOX
     body[int(y1 * h):int(y2 * h), int(x1 * w):int(x2 * w)] = 255
-    text = pytesseract.image_to_string(prepare(body, scale=2), lang="deu")
+    return prepare(body, scale=2)
+
+
+def read_text(body) -> str:
+    """Liest den Folientext (Eingabe: Ergebnis von prepare_body)."""
+    text = pytesseract.image_to_string(body, lang="deu")
     lines = [re.sub(r"^[•●▪·*+\-–]\s*", "", line).strip() for line in text.splitlines()]
     # Reste des Hochschul-Logos entfernen (steht auf der Titelfolie an anderer Stelle)
     lines = [line for line in lines if len(line) > 1 and not LOGO_TEXT.search(line)]
     return "\n".join(lines)
+
+
+def low_conf_words(body) -> list[str]:
+    """Wörter, bei denen Tesseract unsicher war (Sicherheit unter LOW_CONF)."""
+    data = pytesseract.image_to_data(body, lang="deu", output_type=pytesseract.Output.DICT)
+    unsure = set()
+    for raw, conf in zip(data["text"], data["conf"]):
+        conf = float(conf)
+        if 0 <= conf < LOW_CONF:  # -1 bedeutet: kein Wort (z. B. Zeilen- oder Blockrahmen)
+            for word in WORD.findall(raw):
+                word = word.strip("-")
+                if len(word) > 1:
+                    unsure.add(word)
+    return sorted(unsure)
 
 
 def fill_missing_numbers(slides: list[dict]) -> None:
@@ -93,7 +116,8 @@ def merge_by_number(slides: list[dict]) -> list[dict]:
     for s in slides:
         prev = merged[-1] if merged else None
         if prev and s["number"] is not None and s["number"] == prev["number"]:
-            prev.update(end=s["end"], image=s["image"], title=s["title"], text=s["text"])
+            prev.update(end=s["end"], image=s["image"], title=s["title"], text=s["text"],
+                        low_conf_words=s["low_conf_words"])
         else:
             merged.append(dict(s))
     for i, s in enumerate(merged, start=1):
@@ -106,7 +130,9 @@ def ocr_slides(json_path: Path) -> list[dict]:
     for s in slides:
         img = cv2.imread(s["image"])
         s["number"] = read_number(img)
-        s["text"] = read_text(img)
+        body = prepare_body(img)
+        s["text"] = read_text(body)
+        s["low_conf_words"] = low_conf_words(body)
         s["title"] = s["text"].splitlines()[0] if s["text"] else ""
     fill_missing_numbers(slides)
     return merge_by_number(slides)
@@ -128,4 +154,6 @@ if __name__ == "__main__":
         for s in slides:
             nr = f"Nr. {s['number']:>2}" if s["number"] is not None else "Nr.  ?"
             print(f"  {nr}  {fmt(s['start'])} - {fmt(s['end'])}  {s['title'][:70]}")
+            if s["low_conf_words"]:
+                print(f"           unsicher: {', '.join(s['low_conf_words'])[:100]}")
         print(f"  {before} Abschnitte -> {len(slides)} Folien in {time.time() - start:.0f} s")
