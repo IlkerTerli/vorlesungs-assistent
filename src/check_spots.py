@@ -4,6 +4,7 @@ Die Fachbegriff-Trefferquote zählt alle Wörter der Folien, auch Alltagswörter
 OCR-Fehler. Deshalb prüfen wir zusätzlich gezielt Stellen, an denen ein schwieriger
 Fachbegriff gesprochen wird: Steht er im Transkript (etwa +/- 8 Sekunden)?
 Die Stellen stehen in eval/stichproben.csv und können dort ergänzt werden.
+Mehrere gleichwertige Schreibweisen werden mit "|" getrennt (z. B. "nullten|0. Normalform").
 
 Zusätzlich wird je Variante gezählt, wie oft Whisper Wortgruppen direkt wiederholt
 (Schleife) und wie oft im Transkript eine Lücke von mehr als GAP_S Sekunden ist
@@ -80,7 +81,7 @@ if __name__ == "__main__":
                 marks.append("fehlt")
                 continue
             text = text_around(segments, t)
-            ok = compact(spot["begriff"]) in compact(text)
+            ok = any(compact(term) in compact(text) for term in spot["begriff"].split("|"))
             score[variant] += ok
             marks.append("ja" if ok else "-")
             texts.append((variant, text))

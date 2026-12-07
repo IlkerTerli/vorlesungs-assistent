@@ -5,7 +5,9 @@ Beispiele:
     python src/pipeline.py "https://www.youtube.com/watch?v=..." --folien   # mit Folienerkennung
 
 Mit --folien werden zuerst die Folien erkannt und ihre Fachbegriffe dann
-als Hinweise für die Transkription genutzt.
+als Hinweise für die Transkription genutzt. Danach korrigiert der Folientext
+typische Fehler im Transkript (correct.py).
+Empfohlen: --model large-v3-turbo (genauer, aber langsamer als small).
 """
 import argparse
 import json
@@ -117,6 +119,12 @@ def run(source: str, model_size: str = "small", language: str = "de",
     step(f"{n}/{total_steps}  Transkribieren" + (" mit Folienhinweisen" if slides else ""))
     t = time.time()
     data = run_transcription(audio_path, video_id, model_size, language, use_hints=bool(slides))
+    if slides:
+        # Folien-gestützte Nachkorrektur (z. B. "SET 0" -> "SET NULL", "Idefix" -> "IDEF1X")
+        from correct import correct_transcript
+
+        data["segments"], changes = correct_transcript(data["segments"], slides)
+        print(f"Nachkorrektur mit den Folien: {len(changes)} Segmente geändert")
     timings["Transkribieren"] = time.time() - t
 
     # 4) Abschnitte bilden und Folien zuordnen
