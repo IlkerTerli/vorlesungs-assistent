@@ -70,14 +70,9 @@ def run_transcription(audio_path: Path, video_id: str, model_size: str,
         return json.loads(transcript_path.read_text(encoding="utf-8"))
 
     if use_hints:
-        from faster_whisper import WhisperModel
+        from transcribe_hints import load_whisper, transcribe_with_hints
 
-        from transcribe import pick_device
-        from transcribe_hints import transcribe_with_hints
-
-        device, compute_type = pick_device()
-        print(f"Modell: {model_size} | Gerät: {device} ({compute_type}) | mit Folienhinweisen")
-        model = WhisperModel(model_size, device=device, compute_type=compute_type)
+        model = load_whisper(model_size)
         data = transcribe_with_hints(model, video_id, language)
         data["model"] = model_size
     else:
@@ -172,7 +167,7 @@ def run(source: str, model_size: str = "small", language: str = "de",
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Vorlesung komplett verarbeiten")
     parser.add_argument("source", help="Video-URL oder Pfad zu einer lokalen Datei")
-    parser.add_argument("--model", default="small", help="Whisper-Modell: tiny | base | small | medium")
+    parser.add_argument("--model", default="small", help="Whisper-Modell: tiny | base | small | medium | large-v3-turbo")
     parser.add_argument("--language", default="de")
     parser.add_argument("--folien", action="store_true",
                         help="Folien erkennen, per OCR auslesen und als Hinweise für die Transkription nutzen")

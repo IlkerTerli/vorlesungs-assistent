@@ -13,19 +13,26 @@ Auswahl der Hinweise:
   auf den Folien derselben Vorlesung steht ("Normaltorm" -> "Normalform")
 - Reihenfolge bei Platzmangel: Abkürzungen, Substantive, dann übrige Wörter
 
+Qualitätskontrolle je Folie: Gerät Whisper in eine Schleife ("der Logmanager, der
+Logmanager, ...") oder fehlt ein Teil des Gesprochenen (zu wenige Wörter pro Sekunde),
+wird die Folie erneut transkribiert (ohne Hinweise bzw. mit etwas Zufall) und das
+beste Ergebnis behalten.
+
 Beispiele:
     python src/transcribe_hints.py dCqkA1jC3UI
     python src/transcribe_hints.py dCqkA1jC3UI --nur-hinweise   # nur die Hinweise anzeigen
 """
 import argparse
 import json
+import os
+import re
 import time
 from pathlib import Path
 
 from faster_whisper import WhisperModel, decode_audio
 from wordfreq import zipf_frequency
 
-from evaluate_terms import ACRONYM, WORD, extract_terms
+from evaluate_terms import ACRONYM, WORD, extract_terms, repeated_phrases
 from transcribe import fmt, pick_device
 
 RAW_DIR = Path("data/raw")
@@ -36,6 +43,15 @@ MAX_HINT_CHARS = 250  # Hinweise kurz halten: sie teilen sich den Platz mit dem 
 PAD_S = 3.0  # Sekunden Überlappung vor und nach jeder Folie, damit Sätze am Folienwechsel nicht zerschnitten werden
 RARE_ZIPF = 3.5  # Wörter mit höherer Häufigkeit (Zipf-Skala 0-8) gelten als Alltagswörter
 UMLAUTS = {"a": "ä", "o": "ö", "u": "ü", "A": "Ä", "O": "Ö", "U": "Ü"}
+CPU_THREADS = max(4, (os.cpu_count() or 8) // 2)  # etwa die Zahl der echten Kerne (faster-whisper nutzt sonst nur 4)
+MIN_WORDS_PER_S = 1.0  # weniger Wörter pro Sekunde: wahrscheinlich fehlt ein Teil (normal sind etwa 2,5)
+CHECK_MIN_S = 10       # kürzere Folien werden nicht auf Lücken geprüft
+# Versuche je Folie, bis das Ergebnis unauffällig ist (temperature None = Standard von faster-whisper)
+ATTEMPTS = (
+    {"use_hints": True, "temperature": None, "label": "mit Hinweisen"},
+    {"use_hints": False, "temperature": None, "label": "ohne Hinweise"},
+    {"use_hints": True, "temperature": 0.4, "label": "mit Hinweisen und etwas Zufall"},
+)
 
 
 def freq(word: str) -> float:
@@ -130,11 +146,66 @@ def build_hints(slide: dict, lecture: dict) -> str:
     return hints
 
 
+def load_whisper(model_size: str) -> WhisperModel:
+    """Lädt das Whisper-Modell; auf der CPU mit allen echten Kernen."""
+    device, compute_type = pick_device()
+    print(f"Modell: {model_size} | Gerät: {device} ({compute_type}) | {CPU_THREADS} CPU-Threads | mit Folienhinweisen")
+    return WhisperModel(model_size, device=device, compute_type=compute_type, cpu_threads=CPU_THREADS)
+
+
 def find_audio(video_id: str) -> Path:
     for path in RAW_DIR.glob(f"{video_id}.*"):
         if not path.name.endswith(".meta.json"):
             return path
     raise FileNotFoundError(f"Keine Audiodatei für {video_id} in {RAW_DIR}")
+
+
+def transcribe_clip(model, clip, clip_start: float, start: float, end: float,
+                    language: str, hints: str, attempt: dict) -> list[dict]:
+    """Ein Transkriptionsversuch für eine Folie. Ergebnis: Segmente in Video-Zeit."""
+    options = {"temperature": attempt["temperature"]} if attempt["temperature"] is not None else {}
+    result, _ = model.transcribe(clip, language=language, vad_filter=True,
+                                 hotwords=(hints or None) if attempt["use_hints"] else None,
+                                 condition_on_previous_text=False,  # verhindert, dass sich Fehler fortsetzen
+                                 word_timestamps=True, **options)
+    segments = []
+    for seg in result:
+        # Wortgenau zuschneiden: nur Wörter behalten, deren Mitte im Zeitraum dieser Folie liegt.
+        # Wörter aus der Überlappung gehören zur Nachbarfolie und werden dort transkribiert.
+        words = [w for w in (seg.words or []) if start <= clip_start + (w.start + w.end) / 2 < end]
+        if words:
+            segments.append({"start": round(clip_start + words[0].start, 2),
+                             "end": round(clip_start + words[-1].end, 2),
+                             "text": "".join(w.word for w in words).strip()})
+    return segments
+
+
+def find_problems(segments: list[dict], start: float, end: float) -> tuple[bool, int]:
+    """(Lücke?, Anzahl Wiederholungen): beides deutet auf einen Fehler von Whisper hin."""
+    text = " ".join(s["text"] for s in segments)
+    duration = end - start
+    gap = duration >= CHECK_MIN_S and len(re.findall(r"\w+", text)) / duration < MIN_WORDS_PER_S
+    return gap, repeated_phrases(text)
+
+
+def transcribe_slide(model, clip, clip_start: float, start: float, end: float,
+                     language: str, hints: str) -> tuple[list[dict], int]:
+    """Transkribiert eine Folie; bei Auffälligkeiten weitere Versuche. Gibt das beste Ergebnis zurück."""
+    best = None
+    for number, attempt in enumerate(ATTEMPTS, start=1):
+        segments = transcribe_clip(model, clip, clip_start, start, end, language, hints, attempt)
+        problems = find_problems(segments, start, end)
+        if best is None or problems < best[0]:
+            best = (problems, segments, number)
+        if problems == (False, 0):
+            break
+        gap, repeats = problems
+        print(f"  ! Versuch {number} ({attempt['label']}): "
+              f"{'Lücke, ' if gap else ''}{repeats} Wiederholung(en)")
+    problems, segments, number = best
+    if number > 1 or problems != (False, 0):
+        print(f"  -> behalten: Versuch {number}")
+    return segments, number
 
 
 def transcribe_with_hints(model, video_id: str, language: str = "de") -> dict:
@@ -144,34 +215,26 @@ def transcribe_with_hints(model, video_id: str, language: str = "de") -> dict:
     duration = len(audio) / SAMPLE_RATE
 
     start_time = time.time()
-    segments = []
+    segments, retried = [], 0
     for i, slide in enumerate(slides):
         start = 0.0 if i == 0 else slide["start"]
         end = duration if i == len(slides) - 1 else slide["end"]
+        if end - start < 1:  # kürzer als 1 Sekunde: nichts zu transkribieren
+            continue
         # Etwas mehr Audio als die Folie selbst transkribieren, damit Sätze am Rand vollständig sind
         clip_start = max(0.0, start - PAD_S)
         clip_end = min(duration, end + PAD_S)
         clip = audio[int(clip_start * SAMPLE_RATE):int(clip_end * SAMPLE_RATE)]
-        if end - start < 1:  # kürzer als 1 Sekunde: nichts zu transkribieren
-            continue
 
         hints = build_hints(slide, lecture)
         print(f"\nFolie {slide.get('number') or slide['slide_id']}  [{fmt(start)} - {fmt(end)}]  "
               f"Hinweise: {hints[:90]}{'...' if len(hints) > 90 else ''}")
 
-        result, _ = model.transcribe(clip, language=language, vad_filter=True,
-                                     hotwords=hints or None, word_timestamps=True)
-        for seg in result:
-            # Wortgenau zuschneiden: nur Wörter behalten, deren Mitte im Zeitraum dieser Folie liegt.
-            # Wörter aus der Überlappung gehören zur Nachbarfolie und werden dort transkribiert.
-            words = [w for w in (seg.words or [])
-                     if start <= clip_start + (w.start + w.end) / 2 < end]
-            if not words:
-                continue
-            text = "".join(w.word for w in words).strip()
-            seg_start, seg_end = clip_start + words[0].start, clip_start + words[-1].end
-            segments.append({"start": round(seg_start, 2), "end": round(seg_end, 2), "text": text})
-            print(f"  [{fmt(seg_start)}] {text}")
+        slide_segments, attempt = transcribe_slide(model, clip, clip_start, start, end, language, hints)
+        retried += attempt > 1
+        for seg in slide_segments:
+            print(f"  [{fmt(seg['start'])}] {seg['text']}")
+        segments.extend(slide_segments)
 
     return {
         "source": str(find_audio(video_id)),
@@ -179,6 +242,7 @@ def transcribe_with_hints(model, video_id: str, language: str = "de") -> dict:
         "language": language,
         "audio_duration_s": round(duration, 1),
         "processing_s": round(time.time() - start_time, 1),
+        "slides_retried": retried,
         "segments": segments,
     }
 
@@ -214,9 +278,7 @@ if __name__ == "__main__":
             show_hints(video_id)
         raise SystemExit
 
-    device, compute_type = pick_device()
-    print(f"Modell: {args.model} | Gerät: {device} ({compute_type})")
-    model = WhisperModel(args.model, device=device, compute_type=compute_type)
+    model = load_whisper(args.model)
 
     for video_id in args.video_ids:
         print(f"\n{'=' * 60}\n{video_id}\n{'=' * 60}")
@@ -225,4 +287,5 @@ if __name__ == "__main__":
         out = TRANSCRIPT_DIR / f"{video_id}.{args.model}-hints.json"
         out.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
         ratio = data["processing_s"] / max(data["audio_duration_s"], 1)
-        print(f"\nFertig: {out} | Rechenzeit {fmt(data['processing_s'])} | Faktor {ratio:.2f}")
+        print(f"\nFertig: {out} | Rechenzeit {fmt(data['processing_s'])} | Faktor {ratio:.2f}"
+              f" | Folien wiederholt: {data['slides_retried']}")

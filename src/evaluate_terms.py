@@ -4,9 +4,13 @@ Für jede Folie werden die Fachbegriffe aus dem Folientext gesammelt und geprüf
 ob sie im Transkript des Zeitraums vorkommen, in dem die Folie zu sehen war.
 Ergebnis: Anteil der gefundenen Fachbegriffe ("Fachbegriff-Trefferquote").
 
+Mit --selten werden nur echte Fachbegriffe gezählt: seltene Wörter und Abkürzungen,
+ohne erkennbare OCR-Fehler (dieselbe Auswahl wie für die Whisper-Hinweise).
+
 Beispiele:
     python src/evaluate_terms.py ySidRjdu7tM dCqkA1jC3UI
     python src/evaluate_terms.py ySidRjdu7tM --variants small small-hints
+    python src/evaluate_terms.py ySidRjdu7tM --variants small small-hints --selten
 """
 import argparse
 import csv
@@ -17,6 +21,7 @@ from pathlib import Path
 TRANSCRIPT_DIR = Path("data/transcripts")
 SLIDE_DIR = Path("data/slides")
 RESULT_FILE = Path("results/term_coverage.csv")
+RESULT_FILE_RARE = Path("results/term_coverage_selten.csv")
 MARGIN_S = 5  # Sekunden Puffer vor und nach jeder Folie
 
 STOPWORDS = set("""
@@ -49,6 +54,18 @@ def extract_terms(slide_text: str) -> set[str]:
     return terms
 
 
+def repeated_phrases(text: str) -> int:
+    """Zählt direkt wiederholte Wortgruppen aus 2 bis 6 Wörtern, z. B. "der Logmanager, der Logmanager".
+    Das ist ein typisches Zeichen dafür, dass Whisper in eine Schleife geraten ist."""
+    words = re.findall(r"\w+", text.lower())
+    count = 0
+    for n in range(2, 7):
+        for i in range(len(words) - 2 * n + 1):
+            if words[i:i + n] == words[i + n:i + 2 * n]:
+                count += 1
+    return count
+
+
 def window_text(segments: list[dict], start: float, end: float) -> str:
     """Transkript-Text aus dem Zeitraum, in dem die Folie zu sehen war."""
     parts = [s["text"] for s in segments
@@ -56,7 +73,7 @@ def window_text(segments: list[dict], start: float, end: float) -> str:
     return normalize(" ".join(parts))
 
 
-def evaluate(video_id: str, variant: str) -> dict | None:
+def evaluate(video_id: str, variant: str, rare_only: bool = False) -> dict | None:
     transcript_path = TRANSCRIPT_DIR / f"{video_id}.{variant}.json"
     slide_path = SLIDE_DIR / f"{video_id}.slides.json"
     if not transcript_path.exists() or not slide_path.exists():
@@ -65,10 +82,17 @@ def evaluate(video_id: str, variant: str) -> dict | None:
     data = json.loads(transcript_path.read_text(encoding="utf-8"))
     slides = json.loads(slide_path.read_text(encoding="utf-8"))
 
+    if rare_only:
+        # erst hier importieren: transcribe_hints importiert selbst dieses Modul
+        from transcribe_hints import prepare_lecture, select_terms
+
+        lecture = prepare_lecture(slides)
+
     checks = {}  # (Folie, Begriff) -> gefunden?
     for s in slides:
         text = window_text(data["segments"], s["start"], s["end"])
-        for term in extract_terms(s.get("text", "")):
+        terms = select_terms(s, lecture) if rare_only else extract_terms(s.get("text", ""))
+        for term in terms:
             checks[(s["slide_id"], term)] = normalize(term) in text
 
     found = sum(checks.values())
@@ -81,11 +105,13 @@ if __name__ == "__main__":
     parser.add_argument("video_ids", nargs="+")
     parser.add_argument("--variants", nargs="+", default=["small"],
                         help="Transkript-Varianten, z. B. small small-hints")
+    parser.add_argument("--selten", action="store_true",
+                        help="nur seltene Fachbegriffe und Abkürzungen zählen (ohne OCR-Fehler)")
     args = parser.parse_args()
 
     rows = []
     for video_id in args.video_ids:
-        results = [r for v in args.variants if (r := evaluate(video_id, v))]
+        results = [r for v in args.variants if (r := evaluate(video_id, v, args.selten))]
         if not results:
             print(f"\n{video_id}: keine Daten gefunden")
             continue
@@ -114,9 +140,10 @@ if __name__ == "__main__":
         for variant, (f, t) in totals.items():
             print(f"  {variant:<14} {f:4d} / {t:4d}  ({100 * f / max(t, 1):5.1f} %)")
 
-        RESULT_FILE.parent.mkdir(parents=True, exist_ok=True)
-        with RESULT_FILE.open("w", newline="", encoding="utf-8") as f:
+        result_file = RESULT_FILE_RARE if args.selten else RESULT_FILE
+        result_file.parent.mkdir(parents=True, exist_ok=True)
+        with result_file.open("w", newline="", encoding="utf-8") as f:
             writer = csv.writer(f, delimiter=";")
             writer.writerow(["video_id", "variante", "gefunden", "gesamt", "prozent"])
             writer.writerows(rows)
-        print(f"\nErgebnis gespeichert: {RESULT_FILE}")
+        print(f"\nErgebnis gespeichert: {result_file}")
