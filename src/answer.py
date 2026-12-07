@@ -1,10 +1,17 @@
 """Schritt 15: Fragen zur Vorlesung beantworten (RAG mit Claude).
 
+Zweistufige Prüfung, ob eine Frage zum Stoff gehört:
+1. Ist selbst der beste Abschnitt kaum ähnlich (unter MIN_SCORE), wird Claude gar nicht
+   gefragt: Die Frage liegt sicher außerhalb der Vorlesungen (spart API-Kosten).
+2. Sonst entscheidet Claude anhand der Abschnitte und beginnt bei fehlender Antwort
+   mit dem festen Satz NOT_FOUND. Den Satz kann man automatisch erkennen (is_not_found).
+
 Beispiel:
     python src/answer.py "Was ist eine Menge?"
 """
 import argparse
 import os
+import re
 import sys
 import time
 
@@ -16,11 +23,15 @@ from search import fmt, search, video_link
 load_dotenv()  # liest ANTHROPIC_API_KEY aus der .env
 
 MODEL = "claude-haiku-5-5"
+MIN_SCORE = 0.80  # gemessen mit evaluate_search.py: Fragen im Stoff lagen alle über 0,81
+NOT_FOUND = "Dazu habe ich in den Vorlesungen nichts gefunden."
 
-SYSTEM_PROMPT = """Du bist ein Lernassistent für Studierende und beantwortest Fragen zu Vorlesungen.
+SYSTEM_PROMPT = f"""Du bist ein Lernassistent für Studierende und beantwortest Fragen zu Vorlesungen.
 Regeln:
 - Antworte ausschließlich auf Basis der bereitgestellten Ausschnitte aus den Vorlesungen.
-- Wenn die Ausschnitte die Frage nicht beantworten, sag das ehrlich, statt etwas zu erfinden.
+- Wenn die Ausschnitte die Frage nicht beantworten, beginne deine Antwort genau mit dem Satz
+  "{NOT_FOUND}" und erfinde nichts. Danach darfst du in einem Satz nennen,
+  welche verwandten Themen in den Ausschnitten vorkommen.
 - Gib bei jeder Aussage die Fundstelle in eckigen Klammern an: Vorlesung und Zeitstempel,
   und wenn eine Folie angegeben ist, auch die Folie, z. B. [LinADI 1a, 00:08:09] oder
   [Normalisierung und Normalformen, 00:10:01, Folie 17].
@@ -30,6 +41,12 @@ Regeln:
 - Antworte auf Deutsch, klar verständlich und kurz (höchstens etwa 200 Wörter)."""
 
 MAX_SLIDE_TEXT = 1500  # Folientext begrenzen, damit der Kontext nicht unnötig groß wird
+
+
+def is_not_found(text: str) -> bool:
+    """True, wenn die Antwort mit dem festen Satz für "nicht in den Vorlesungen" beginnt."""
+    start = re.sub(r"[^a-zäöüß]", "", text[:150].lower())
+    return re.sub(r"[^a-zäöüß]", "", NOT_FOUND.lower()) in start
 
 
 def short_title(hit: dict) -> str:
@@ -58,11 +75,27 @@ def build_context(hits: list[dict]) -> str:
 
 
 def answer(question: str, k: int = 3, model=None) -> dict:
-    hits = search(question, k, model)
-    prompt = f"Ausschnitte aus den Vorlesungen:\n\n{build_context(hits)}\n\nFrage: {question}"
-
-    client = anthropic.Anthropic()  # nutzt automatisch ANTHROPIC_API_KEY
     start = time.time()
+    hits = search(question, k, model)
+    best_score = hits[0]["score"] if hits else 0.0
+
+    # Stufe 1: sicher außerhalb des Stoffs, Claude wird nicht gefragt
+    if best_score < MIN_SCORE:
+        return {
+            "answer": NOT_FOUND,
+            "hits": [],
+            "found": False,
+            "asked_claude": False,
+            "best_score": best_score,
+            "seconds": time.time() - start,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "stop_reason": None,
+        }
+
+    # Stufe 2: Claude antwortet auf Basis der Abschnitte
+    prompt = f"Ausschnitte aus den Vorlesungen:\n\n{build_context(hits)}\n\nFrage: {question}"
+    client = anthropic.Anthropic()  # nutzt automatisch ANTHROPIC_API_KEY
     response = client.messages.create(
         model=MODEL,
         max_tokens=1500,
@@ -70,10 +103,14 @@ def answer(question: str, k: int = 3, model=None) -> dict:
         messages=[{"role": "user", "content": prompt}],
     )
     text = "".join(block.text for block in response.content if block.type == "text")
+    found = not is_not_found(text)
 
     return {
         "answer": text,
-        "hits": hits,
+        "hits": hits if found else [],  # ohne passende Antwort keine Quellen anzeigen
+        "found": found,
+        "asked_claude": True,
+        "best_score": best_score,
         "seconds": time.time() - start,
         "input_tokens": response.usage.input_tokens,
         "output_tokens": response.usage.output_tokens,
@@ -94,10 +131,13 @@ if __name__ == "__main__":
 
     print("\n=== Antwort ===\n")
     print(result["answer"])
-    print("\n=== Quellen ===")
-    for h in result["hits"]:
-        print(f"[{source_label(h)}]  {video_link(h)}")
-    print(f"\nAntwortzeit: {result['seconds']:.1f} s | "
+    if result["hits"]:
+        print("\n=== Quellen ===")
+        for h in result["hits"]:
+            print(f"[{source_label(h)}]  {video_link(h)}")
+    print(f"\nÄhnlichkeit bester Abschnitt: {result['best_score']:.3f}"
+          f"{'' if result['asked_claude'] else f' (unter {MIN_SCORE}, Claude nicht gefragt)'}")
+    print(f"Antwortzeit: {result['seconds']:.1f} s | "
           f"Tokens: {result['input_tokens']} rein, {result['output_tokens']} raus")
 
     if result["stop_reason"] == "max_tokens":

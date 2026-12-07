@@ -1,5 +1,7 @@
 """Schritt 21: Weboberfläche für den Vorlesungs-Assistenten.
 
+Fragen außerhalb der Vorlesungen werden ohne Quellen beantwortet (siehe answer.py).
+
 Starten mit:
     streamlit run src/app.py
 """
@@ -9,7 +11,7 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 
-from answer import answer, source_label
+from answer import MIN_SCORE, answer, source_label
 from index import get_collection, load_model
 from search import video_link
 
@@ -30,6 +32,15 @@ def list_lectures() -> list[str]:
     return sorted({m.get("title") or m.get("video_id") for m in metas})
 
 
+def make_stats(result: dict) -> str:
+    """Kurze Infozeile unter der Antwort."""
+    if not result["asked_claude"]:
+        return (f"Keine passende Stelle gefunden (Ähnlichkeit {result['best_score']:.2f} "
+                f"unter {MIN_SCORE:.2f}), Claude wurde nicht gefragt")
+    return (f"Antwortzeit {result['seconds']:.1f} s · Ähnlichkeit {result['best_score']:.2f} · "
+            f"Tokens: {result['input_tokens']} rein, {result['output_tokens']} raus")
+
+
 def slide_caption(hit: dict) -> str:
     return f"Folie {hit['slide_number']}: {hit.get('slide_title', '')}"
 
@@ -37,6 +48,8 @@ def slide_caption(hit: dict) -> str:
 def show_sources(hits: list[dict]) -> None:
     """Quellen mit Links. Zur besten Fundstelle werden Folie und Video nebeneinander gezeigt,
     zu den weiteren Fundstellen die Folie als kleines Vorschaubild."""
+    if not hits:  # Frage außerhalb der Vorlesungen: keine Quellen
+        return
     with st.expander(f"Quellen ({len(hits)})"):
         for i, h in enumerate(hits):
             st.markdown(f"**{source_label(h)}** · [Im Video öffnen]({video_link(h)})")
@@ -89,8 +102,7 @@ if question := st.chat_input("Stell eine Frage zur Vorlesung ..."):
     with st.chat_message("assistant"):
         with st.spinner("Suche in den Vorlesungen ..."):
             result = answer(question, k, model=get_model())
-        stats = (f"Antwortzeit {result['seconds']:.1f} s · "
-                 f"Tokens: {result['input_tokens']} rein, {result['output_tokens']} raus")
+        stats = make_stats(result)
         st.markdown(result["answer"])
         show_sources(result["hits"])
         st.caption(stats)

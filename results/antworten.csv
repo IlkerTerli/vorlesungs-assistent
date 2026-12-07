@@ -1,0 +1,37 @@
+frage;video_id;folie;ergebnis;score;claude_gefragt;tokens_rein;tokens_raus
+Aus welchen zwei Teilen besteht ein Datenbanksystem?;ySidRjdu7tM;2|3;Fundstelle richtig;0.905;1;1997;446
+Welche Aufgaben übernimmt ein Datenbankmanagementsystem?;ySidRjdu7tM;5;Fundstelle richtig;0.915;1;2020;961
+Wofür ist der Recovery-Manager zuständig?;ySidRjdu7tM;6;Fundstelle richtig;0.848;1;2046;568
+Was macht der Lock-Manager in einem DBMS?;ySidRjdu7tM;6;Fundstelle richtig;0.908;1;2462;391
+Was ist ein Skalarwert?;ySidRjdu7tM;7;Fundstelle richtig;0.842;1;2510;452
+Welche Grundoperationen gibt es in der Relationenalgebra?;ySidRjdu7tM;8;Fundstelle richtig;0.876;1;2373;728
+Warum leben Datenmodelle länger als Programme?;ySidRjdu7tM;10;Fundstelle richtig;0.913;1;2679;411
+Was passiert in der Designphase mit dem logischen Modell?;ySidRjdu7tM;12;Fundstelle richtig;0.872;1;3072;661
+Wer standardisiert SQL?;ySidRjdu7tM;16;Fundstelle richtig;0.888;1;2176;367
+Wofür steht die Abkürzung CRUD?;ySidRjdu7tM;17|18;Fundstelle richtig;0.879;1;2286;352
+Wer hat das ER-Modell erfunden und wann?;Fwy8igvfOuo;3;Fundstelle richtig;0.905;1;2869;509
+Was ist ein Schlüsselkandidat?;Fwy8igvfOuo;10|6;Fundstelle richtig;0.877;1;2159;565
+Wie bildet man eine N:M-Beziehung in Tabellen ab?;Fwy8igvfOuo;14|17;Fundstelle richtig;0.873;1;2429;503
+Was ist eine reflexive Beziehung?;Fwy8igvfOuo;18;Fundstelle richtig;0.863;1;2404;535
+Woran erkennt man eine schwache Entität?;Fwy8igvfOuo;20;Fundstelle richtig;0.901;1;2696;684
+Was ist die Krähenfuß-Notation?;Fwy8igvfOuo;22|23;Fundstelle richtig;0.871;1;2481;730
+Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?;Fwy8igvfOuo;27;Fundstelle richtig;0.924;1;3132;439
+Was ist der Unterschied zwischen NO ACTION und RESTRICT?;Fwy8igvfOuo;31;Fundstelle richtig;0.930;1;2371;772
+Was bewirkt ON UPDATE CASCADE?;Fwy8igvfOuo;29;Fundstelle richtig;0.878;1;2369;415
+Was ist das Ziel der Normalisierung?;dCqkA1jC3UI;2;Fundstelle richtig;0.864;1;1991;668
+Wann ist eine Tabelle in der ersten Normalform?;dCqkA1jC3UI;6|7|8;Fundstelle richtig;0.893;1;2315;395
+Was ist eine partielle Abhängigkeit?;dCqkA1jC3UI;9|10;Fundstelle richtig;0.817;1;2017;806
+Was versteht man unter einer transitiven Abhängigkeit?;dCqkA1jC3UI;17|18;Fundstelle richtig;0.870;1;1769;752
+Warum lagert man Adressen in eine eigene Tabelle aus?;dCqkA1jC3UI;20|21|22;Fundstelle richtig;0.862;1;2147;712
+Welche Nachteile hat die Normalisierung?;dCqkA1jC3UI;23;Fundstelle richtig;0.875;1;2813;677
+Was bedeutet Navigierbarkeit bei einer Assoziation?;Pf3yTz8OZ7U;7|8;Fundstelle richtig;0.905;1;2301;1230
+Was ist eine Assoziationsklasse?;Pf3yTz8OZ7U;9;Fundstelle richtig;0.877;1;2174;572
+Wozu braucht man einen Diskriminator bei der Vererbung?;Pf3yTz8OZ7U;13;Fundstelle richtig;0.891;1;1689;761
+Was ist der Unterschied zwischen Aggregation und Komposition?;Pf3yTz8OZ7U;14|15|16;Fundstelle richtig;0.900;1;1878;1032
+Welche Java-Datentypen nutzt man im UML-Klassendiagramm?;Pf3yTz8OZ7U;3;Fundstelle richtig;0.941;1;2521;756
+Wie funktioniert ein Transformer-Modell?;;;richtig abgelehnt;0.817;1;2895;401
+Was ist der Unterschied zwischen TCP und UDP?;;;richtig abgelehnt;0.804;1;2779;292
+Wie schreibt man eine for-Schleife in Python?;;;richtig abgelehnt;0.835;1;2515;98
+Wer hat die Fußball-WM 2014 gewonnen?;;;richtig abgelehnt;0.721;0;0;0
+Wie berechnet man die Mehrwertsteuer auf eine Rechnung?;;;richtig abgelehnt;0.835;1;2125;325
+Was ist ein neuronales Netz?;;;richtig abgelehnt;0.795;0;0;0
