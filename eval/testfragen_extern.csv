@@ -1,0 +1,39 @@
+frage;fundstellen;art
+Was ist eigentlich der Unterschied zwischen einer Datenbank, einem Datenbankmanagementsystem und einem Datenbanksystem?;ySidRjdu7tM:2|ySidRjdu7tM:3;stoff
+Warum sollte ich eine relationale Datenbank verwenden, wenn ich meine Daten auch einfach in einer Excel-Tabelle speichern kann?;ySidRjdu7tM:2|ySidRjdu7tM:4|ySidRjdu7tM:5|ySidRjdu7tM:7;teilweise
+Was bedeutet es, wenn Daten persistent und konsistent gespeichert werden?;ySidRjdu7tM:2;stoff
+Was ist der Unterschied zwischen einer Entität, einem Entitätstyp und einem Attribut? Kannst du mir das anhand einer Studentendatenbank erklären?;ySidRjdu7tM:7|Fwy8igvfOuo:4|Fwy8igvfOuo:5|Fwy8igvfOuo:19;stoff
+Wie unterscheiden sich das konzeptuelle, das logische und das physische Datenbankschema voneinander?;ySidRjdu7tM:11|ySidRjdu7tM:12|ySidRjdu7tM:13|ySidRjdu7tM:14;stoff
+Warum haben Datenmodelle meistens eine längere Lebensdauer als die Software, die darauf zugreift?;ySidRjdu7tM:10;stoff
+Was ist der Unterschied zwischen Selektion und Projektion in der Relationenalgebra?;ySidRjdu7tM:8;stoff
+Wie hängen SQL und die CRUD-Operationen zusammen? Welche SQL-Befehle entsprechen den einzelnen Operationen?;ySidRjdu7tM:15|ySidRjdu7tM:17|ySidRjdu7tM:18;teilweise
+Wenn ich mein Datenbankmanagementsystem wechsle, muss ich dann mein komplettes Datenmodell neu erstellen?;ySidRjdu7tM:10|ySidRjdu7tM:12|ySidRjdu7tM:16;teilweise
+Woher weiß ich bei der Erstellung eines ER-Diagramms, ob etwas ein eigener Entitätstyp oder nur ein Attribut sein sollte?;Fwy8igvfOuo:4|Fwy8igvfOuo:5;teilweise
+Warum braucht man bei einer N:M-Beziehung eigentlich eine zusätzliche Tabelle?;Fwy8igvfOuo:14|Fwy8igvfOuo:17;stoff
+Was ist der Unterschied zwischen einem Primärschlüssel, einem Fremdschlüssel und einem Schlüsselkandidaten?;Fwy8igvfOuo:6|Fwy8igvfOuo:10|Fwy8igvfOuo:15|Fwy8igvfOuo:16|ySidRjdu7tM:7;stoff
+Warum sollte man eine 1:1-Beziehung möglichst vermeiden und wann wäre sie trotzdem sinnvoll?;Fwy8igvfOuo:12;stoff
+Wie würde ich eine Datenbank modellieren, in der Studierende mehrere Vorlesungen besuchen und für jede Vorlesung eine individuelle Note erhalten?;Fwy8igvfOuo:14|Fwy8igvfOuo:17|Fwy8igvfOuo:19;stoff
+Was ist ein schwacher Entitätstyp und warum kann dieser nicht unabhängig von einem starken Entitätstyp existieren?;Fwy8igvfOuo:20;stoff
+Was passiert mit den Bestellungen eines Kunden, wenn ich den Kunden aus der Datenbank lösche? Welche Möglichkeiten habe ich dabei?;Fwy8igvfOuo:28|Fwy8igvfOuo:29|Fwy8igvfOuo:30|Fwy8igvfOuo:31;stoff
+Kann eine Tabelle gleichzeitig mehrere Fremdschlüssel besitzen, die auf dieselbe Tabelle verweisen? Wie würde man beispielsweise eine Vorgesetztenbeziehung modellieren?;Fwy8igvfOuo:18;stoff
+Was unterscheidet die Chen-Notation von der Krähenfußnotation und kann man mit beiden dieselben Sachverhalte darstellen?;Fwy8igvfOuo:22|Fwy8igvfOuo:23|Fwy8igvfOuo:24;stoff
+Warum muss man Datenbanken überhaupt normalisieren? Was wäre so schlimm daran, alles in einer großen Tabelle zu speichern?;dCqkA1jC3UI:2|dCqkA1jC3UI:5;stoff
+Kannst du mir den Unterschied zwischen der ersten, zweiten und dritten Normalform anhand eines einfachen Beispiels erklären?;dCqkA1jC3UI:6|dCqkA1jC3UI:7|dCqkA1jC3UI:8|dCqkA1jC3UI:9|dCqkA1jC3UI:10|dCqkA1jC3UI:17|dCqkA1jC3UI:18;stoff
+Was bedeutet es, dass ein Attribut atomar sein muss? Darf ich mehrere Telefonnummern in einer einzigen Zelle speichern?;dCqkA1jC3UI:6|dCqkA1jC3UI:7|dCqkA1jC3UI:8;stoff
+Was ist der Unterschied zwischen einer partiellen und einer transitiven Abhängigkeit?;dCqkA1jC3UI:9|dCqkA1jC3UI:10|dCqkA1jC3UI:17|dCqkA1jC3UI:18;stoff
+Wenn meine Tabelle nur einen einfachen Primärschlüssel besitzt und bereits in der ersten Normalform ist, befindet sie sich dann automatisch in der zweiten Normalform?;dCqkA1jC3UI:9|dCqkA1jC3UI:10;teilweise
+Welche konkreten Probleme können entstehen, wenn die Adresse eines Kunden bei jeder seiner Bestellungen erneut gespeichert wird?;dCqkA1jC3UI:2|dCqkA1jC3UI:5|dCqkA1jC3UI:20|dCqkA1jC3UI:21;stoff
+Wenn ich alle Tabellen normalisiere und dadurch immer mehr Tabellen entstehen, wird meine Datenbank dann nicht irgendwann langsamer?;dCqkA1jC3UI:17|dCqkA1jC3UI:23;stoff
+In der Vorlesung wurde erwähnt, dass man die zweite Normalform teilweise schon durch die Erstellung eines ER-Diagramms erreicht. Bedeutet das, dass ein gutes ER-Diagramm die Normalisierung überflüssig macht?;dCqkA1jC3UI:9;stoff
+Gibt es Situationen, in denen es sinnvoll ist, bewusst gegen eine Normalform zu verstoßen, beispielsweise bei einem Data Warehouse?;dCqkA1jC3UI:17|dCqkA1jC3UI:23;teilweise
+Warum verwendet man bei der Datenmodellierung UML-Klassendiagramme, obwohl UML eigentlich auch zur Softwaremodellierung gedacht ist?;Pf3yTz8OZ7U:2|Fwy8igvfOuo:3|Fwy8igvfOuo:22;stoff
+Was ist der Unterschied zwischen einer Assoziation, einer Aggregation und einer Komposition?;Pf3yTz8OZ7U:4|Pf3yTz8OZ7U:14|Pf3yTz8OZ7U:15|Pf3yTz8OZ7U:16;stoff
+Ich verstehe die Multiplizitäten nicht ganz. Was ist der Unterschied zwischen 0..*, 1..* und 0..1?;Pf3yTz8OZ7U:4|Pf3yTz8OZ7U:5|Pf3yTz8OZ7U:6;stoff
+Was bedeutet die Navigierbarkeit einer Assoziation und welchen Einfluss hat sie auf die spätere Implementierung?;Pf3yTz8OZ7U:7|Pf3yTz8OZ7U:8;stoff
+Wann benötigt man eine Assoziationsklasse anstelle einer gewöhnlichen Assoziation?;Pf3yTz8OZ7U:9;stoff
+Wie würde man einen Kunden modellieren, der entweder Privatkunde oder Geschäftskunde sein kann? Wäre hier eine Vererbung sinnvoll?;Pf3yTz8OZ7U:11|Pf3yTz8OZ7U:12|dCqkA1jC3UI:19;stoff
+Wie lässt sich eine Komposition aus einem UML-Klassendiagramm mithilfe von Fremdschlüsseln und Löschregeln in einer relationalen Datenbank umsetzen?;Pf3yTz8OZ7U:14|Pf3yTz8OZ7U:16|Fwy8igvfOuo:20|Fwy8igvfOuo:29;teilweise
+Kann man jede Vererbung aus einem UML-Klassendiagramm auch in einem relationalen Datenbankmodell abbilden?;Pf3yTz8OZ7U:11|Pf3yTz8OZ7U:13|dCqkA1jC3UI:19|Fwy8igvfOuo:20;teilweise
+Wann sollte ich lieber ein ER-Diagramm und wann ein UML-Klassendiagramm zur Datenmodellierung verwenden?;Fwy8igvfOuo:3|Fwy8igvfOuo:22|Pf3yTz8OZ7U:2;teilweise
+Wie funktioniert eine Vektordatenbank und warum wird sie bei RAG-Systemen in Verbindung mit Large Language Models eingesetzt?;;fremd
+Wie funktioniert der CAP-Satz bei verteilten Datenbanksystemen und warum kann man bei einer Netzwerkpartition nicht gleichzeitig vollständige Konsistenz und Verfügbarkeit garantieren?;;fremd

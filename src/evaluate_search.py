@@ -1,27 +1,52 @@
 """Phase 4: Findet die Suche die richtige Stelle? (ohne Claude, also ohne API-Kosten)
 
-Testfragen stehen in eval/testfragen.csv: Frage, erwartetes Video und erwartete Folie
-(mehrere richtige Folien mit "|" getrennt). Fragen ohne Video liegen außerhalb des Stoffs.
+Zwei Formate für Testfragen werden unterstützt:
+- eval/testfragen.csv:        frage;video_id;folie        (Folien mit "|" getrennt)
+- eval/testfragen_extern.csv: frage;fundstellen;art       (z. B. "ySidRjdu7tM:2|Fwy8igvfOuo:4")
+art ist "stoff" (steht in den Vorlesungen), "teilweise" (nur zum Teil) oder "fremd"
+(steht nicht in den Vorlesungen). Im alten Format gilt eine Frage ohne Video als fremd.
 
 Gemessen wird:
-- Treffer@1: Der beste Abschnitt stammt aus dem richtigen Video und von der richtigen Folie.
-- Treffer@3: Einer der drei besten Abschnitte passt (so viele bekommt Claude als Kontext).
-- Ähnlichkeit des besten Treffers bei Fragen im Stoff und außerhalb, und die Schwelle,
-  die beide Gruppen am besten trennt (Grundlage für "Dazu gibt es nichts in den Vorlesungen").
+- Treffer@1/@3/@5: Einer der besten 1/3/5 Abschnitte ist eine der richtigen Fundstellen
+  (Video und Folie). Claude bekommt standardmäßig 5 Abschnitte als Kontext.
+- Ähnlichkeit (Bedeutungssuche) bei Fragen im Stoff und außerhalb, und die Schwelle,
+  die beide Gruppen am besten trennt.
+Mit --modus vektor wird nur die Bedeutungssuche gemessen (zum Vergleich mit hybrid).
 
-Beispiel:
+Beispiele:
     python src/evaluate_search.py
+    python src/evaluate_search.py --datei eval/testfragen_extern.csv --modus vektor
 """
+import argparse
 import csv
 from pathlib import Path
 from statistics import median
 
-from index import load_model
-from search import search
+DEFAULT_FILE = Path("eval/testfragen.csv")
+RANKS = (1, 3, 5)
+GROUPS = ("stoff", "teilweise")
 
-QUESTION_FILE = Path("eval/testfragen.csv")
-RESULT_FILE = Path("results/suche.csv")
-K = 3
+
+def load_questions(path: Path) -> list[dict]:
+    """Liest Testfragen; Ergebnis je Frage: frage, art, expected = {(video_id, folie), ...}."""
+    with path.open(encoding="utf-8") as f:
+        rows = list(csv.DictReader(f, delimiter=";"))
+    questions = []
+    for r in rows:
+        if "fundstellen" in r:  # neues Format
+            expected = {tuple(item.split(":")) for item in r["fundstellen"].split("|") if item}
+            art = r["art"]
+        else:                   # altes Format
+            expected = {(r["video_id"], s) for s in r["folie"].split("|")} if r["video_id"] else set()
+            art = "stoff" if r["video_id"] else "fremd"
+        questions.append({"frage": r["frage"], "art": art, "expected": expected})
+    return questions
+
+
+def result_path(question_file: Path, name: str) -> Path:
+    """results/<name>.csv für die Standarddatei, sonst z. B. results/<name>_extern.csv."""
+    suffix = "" if question_file == DEFAULT_FILE else "_" + question_file.stem.replace("testfragen_", "")
+    return Path("results") / f"{name}{suffix}.csv"
 
 
 def field(hit: dict, key: str):
@@ -31,8 +56,8 @@ def field(hit: dict, key: str):
     return (hit.get("metadata") or {}).get(key)
 
 
-def is_correct(hit: dict, video_id: str, slides: set[str]) -> bool:
-    return field(hit, "video_id") == video_id and str(field(hit, "slide_number")) in slides
+def is_correct(hit: dict, expected: set[tuple]) -> bool:
+    return (field(hit, "video_id"), str(field(hit, "slide_number"))) in expected
 
 
 def best_threshold(inside: list[float], outside: list[float]) -> tuple[float, float]:
@@ -47,42 +72,55 @@ def best_threshold(inside: list[float], outside: list[float]) -> tuple[float, fl
 
 
 if __name__ == "__main__":
-    with QUESTION_FILE.open(encoding="utf-8") as f:
-        questions = list(csv.DictReader(f, delimiter=";"))
+    from index import load_model
+    from search import search
 
+    parser = argparse.ArgumentParser(description="Trefferquote der Suche messen")
+    parser.add_argument("--datei", type=Path, default=DEFAULT_FILE, help="CSV mit Testfragen")
+    parser.add_argument("--modus", choices=["hybrid", "vektor"], default="hybrid")
+    args = parser.parse_args()
+
+    questions = load_questions(args.datei)
     model = load_model()
-    rows, hits1, hits3, inside, outside = [], 0, 0, [], []
-    print(f"{'':3} {'@1':>3} {'@3':>3} {'Score':>6}  {'bester Treffer':<26} Frage")
+    rows, inside, outside = [], [], []
+    stats = {g: {"n": 0, **{r: 0 for r in RANKS}} for g in GROUPS}
+    print(f"Modus: {args.modus}\n")
+    print(f"{'Art':<9} {'@1':>3} {'@3':>3} {'@5':>3} {'Score':>6}  {'bester Treffer':<18} Frage")
     for q in questions:
-        hits = search(q["frage"], k=K, model=model)
-        top = hits[0]
-        score = float(field(top, "score"))
-        found = f"{field(top, 'video_id')} F{field(top, 'slide_number')}"
-        if q["video_id"]:
-            slides = set(q["folie"].split("|"))
-            ok1 = is_correct(top, q["video_id"], slides)
-            ok3 = any(is_correct(h, q["video_id"], slides) for h in hits)
-            hits1, hits3 = hits1 + ok1, hits3 + ok3
+        hits = search(q["frage"], k=max(RANKS), model=model, mode=args.modus)
+        score = max(float(field(h, "score")) for h in hits)
+        found = f"{field(hits[0], 'video_id')} F{field(hits[0], 'slide_number')}"
+        if q["art"] in GROUPS:
+            ok = {r: any(is_correct(h, q["expected"]) for h in hits[:r]) for r in RANKS}
+            s = stats[q["art"]]
+            s["n"] += 1
+            for r in RANKS:
+                s[r] += ok[r]
             inside.append(score)
-            print(f"{'':3} {'ja' if ok1 else '-':>3} {'ja' if ok3 else '-':>3} {score:6.3f}  {found:<26} {q['frage']}")
+            marks = " ".join(f"{'ja' if ok[r] else '-':>3}" for r in RANKS)
         else:
-            ok1 = ok3 = None
+            ok = {r: None for r in RANKS}
             outside.append(score)
-            print(f"{'aus':3} {'':>3} {'':>3} {score:6.3f}  {found:<26} {q['frage']}")
-        rows.append([q["frage"], q["video_id"], q["folie"], found, f"{score:.3f}",
-                     "" if ok1 is None else int(ok1), "" if ok3 is None else int(ok3)])
+            marks = " ".join(f"{'':>3}" for _ in RANKS)
+        print(f"{q['art']:<9} {marks} {score:6.3f}  {found:<18} {q['frage'][:90]}")
+        rows.append([q["frage"], q["art"], found, f"{score:.3f}",
+                     *["" if ok[r] is None else int(ok[r]) for r in RANKS]])
 
-    n = len(inside)
-    print(f"\nTreffer@1: {hits1} / {n} ({100 * hits1 / n:.0f} %)   Treffer@{K}: {hits3} / {n} ({100 * hits3 / n:.0f} %)")
+    print()
+    for group, s in stats.items():
+        if s["n"]:
+            print(f"{group:<9} ({s['n']:2}):  " + "   ".join(
+                f"Treffer@{r} {s[r]:2} ({100 * s[r] / s['n']:3.0f} %)" for r in RANKS))
     print(f"Ähnlichkeit bester Treffer  im Stoff: min {min(inside):.3f} | Median {median(inside):.3f} | max {max(inside):.3f}")
     if outside:
         print(f"                       außerhalb:  min {min(outside):.3f} | Median {median(outside):.3f} | max {max(outside):.3f}")
         t, acc = best_threshold(inside, outside)
         print(f"Beste Schwelle: {t:.3f} (ordnet {100 * acc:.0f} % der Fragen richtig ein)")
 
-    RESULT_FILE.parent.mkdir(parents=True, exist_ok=True)
-    with RESULT_FILE.open("w", newline="", encoding="utf-8") as f:
+    out = result_path(args.datei, f"suche_{args.modus}" if args.modus != "hybrid" else "suche")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with out.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f, delimiter=";")
-        writer.writerow(["frage", "video_id", "folie", "bester_treffer", "score", "treffer@1", f"treffer@{K}"])
+        writer.writerow(["frage", "art", "bester_treffer", "score", *[f"treffer@{r}" for r in RANKS]])
         writer.writerows(rows)
-    print(f"Ergebnis gespeichert: {RESULT_FILE}")
+    print(f"Ergebnis gespeichert: {out}")

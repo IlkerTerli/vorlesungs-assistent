@@ -11,7 +11,7 @@ from pathlib import Path
 import streamlit as st
 from dotenv import load_dotenv
 
-from answer import MIN_SCORE, answer, source_label
+from answer import K, MIN_SCORE, answer, source_label
 from index import get_collection, load_model
 from search import video_link
 
@@ -71,7 +71,7 @@ def show_sources(hits: list[dict]) -> None:
 with st.sidebar:
     st.header("🎓 Vorlesungs-Assistent")
     st.caption("Fragen zu Vorlesungsvideos – mit Fundstellen direkt im Video.")
-    k = st.slider("Abschnitte als Kontext", 1, 8, 3)
+    k = st.slider("Abschnitte als Kontext", 1, 8, K)
     st.subheader("Vorlesungen in der Datenbank")
     for title in list_lectures():
         st.markdown(f"- {title}")

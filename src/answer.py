@@ -3,8 +3,10 @@
 Zweistufige Prüfung, ob eine Frage zum Stoff gehört:
 1. Ist selbst der beste Abschnitt kaum ähnlich (unter MIN_SCORE), wird Claude gar nicht
    gefragt: Die Frage liegt sicher außerhalb der Vorlesungen (spart API-Kosten).
-2. Sonst entscheidet Claude anhand der Abschnitte und beginnt bei fehlender Antwort
-   mit dem festen Satz NOT_FOUND. Den Satz kann man automatisch erkennen (is_not_found).
+2. Sonst entscheidet Claude anhand der Abschnitte: Teilwissen wird beantwortet (mit Hinweis,
+   was fehlt); nur wenn gar nichts passt, beginnt die Antwort mit dem festen Satz NOT_FOUND.
+   Den Satz kann man automatisch erkennen (is_not_found).
+Gesucht wird hybrid (Bedeutung + Stichwörter, siehe search.py), Kontext sind K Abschnitte.
 
 Beispiel:
     python src/answer.py "Was ist eine Menge?"
@@ -24,21 +26,25 @@ load_dotenv()  # liest ANTHROPIC_API_KEY aus der .env
 
 MODEL = "claude-haiku-5-5"
 MIN_SCORE = 0.80  # gemessen mit evaluate_search.py: Fragen im Stoff lagen alle über 0,81
+K = 5  # Abschnitte als Kontext; mehrteilige Fragen brauchen mehr als 3
 NOT_FOUND = "Dazu habe ich in den Vorlesungen nichts gefunden."
 
 SYSTEM_PROMPT = f"""Du bist ein Lernassistent für Studierende und beantwortest Fragen zu Vorlesungen.
 Regeln:
 - Antworte ausschließlich auf Basis der bereitgestellten Ausschnitte aus den Vorlesungen.
-- Wenn die Ausschnitte die Frage nicht beantworten, beginne deine Antwort genau mit dem Satz
-  "{NOT_FOUND}" und erfinde nichts. Danach darfst du in einem Satz nennen,
-  welche verwandten Themen in den Ausschnitten vorkommen.
+- Wenn die Ausschnitte die Frage nur teilweise beantworten, beantworte den Teil, der in den
+  Ausschnitten steht (mit Fundstellen), und sage am Ende in einem Satz, welcher Teil der Frage
+  in den Vorlesungen nicht behandelt wird. Beginne in diesem Fall NICHT mit dem Satz unten.
+- Nur wenn die Ausschnitte gar nichts zur Frage enthalten, beginne deine Antwort genau mit
+  dem Satz "{NOT_FOUND}" und erfinde nichts. Danach darfst du in einem Satz
+  nennen, welche verwandten Themen in den Ausschnitten vorkommen.
 - Gib bei jeder Aussage die Fundstelle in eckigen Klammern an: Vorlesung und Zeitstempel,
   und wenn eine Folie angegeben ist, auch die Folie, z. B. [LinADI 1a, 00:08:09] oder
   [Normalisierung und Normalformen, 00:10:01, Folie 17].
 - Das Transkript wurde automatisch erstellt und kann Erkennungsfehler enthalten.
   Wenn ein Folientext vorhanden ist, nutze ihn, um Fachbegriffe richtig zu schreiben.
   Korrigiere offensichtliche Fehler in deiner Antwort stillschweigend.
-- Antworte auf Deutsch, klar verständlich und kurz (höchstens etwa 200 Wörter)."""
+- Antworte auf Deutsch, klar verständlich und kurz (höchstens etwa 250 Wörter)."""
 
 MAX_SLIDE_TEXT = 1500  # Folientext begrenzen, damit der Kontext nicht unnötig groß wird
 
@@ -74,10 +80,10 @@ def build_context(hits: list[dict]) -> str:
     return "\n\n---\n\n".join(parts)
 
 
-def answer(question: str, k: int = 3, model=None) -> dict:
+def answer(question: str, k: int = K, model=None) -> dict:
     start = time.time()
-    hits = search(question, k, model)
-    best_score = hits[0]["score"] if hits else 0.0
+    hits = search(question, k, model)  # hybride Suche (Bedeutung + Stichwörter)
+    best_score = max((h["score"] for h in hits), default=0.0)  # Ähnlichkeit der Bedeutungssuche
 
     # Stufe 1: sicher außerhalb des Stoffs, Claude wird nicht gefragt
     if best_score < MIN_SCORE:
@@ -121,7 +127,7 @@ def answer(question: str, k: int = 3, model=None) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fragen zur Vorlesung beantworten")
     parser.add_argument("question", help="Deine Frage in Anführungszeichen")
-    parser.add_argument("-k", type=int, default=3, help="Anzahl der Abschnitte als Kontext")
+    parser.add_argument("-k", type=int, default=K, help="Anzahl der Abschnitte als Kontext")
     args = parser.parse_args()
 
     if not os.getenv("ANTHROPIC_API_KEY"):
