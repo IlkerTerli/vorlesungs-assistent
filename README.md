@@ -1,31 +1,59 @@
 # Vorlesungs-Assistent
 
-Fragen an Vorlesungsvideos – mit Antwort und Fundstelle direkt im Video.
+Fragen an Vorlesungsvideos – mit Antwort, Fundstelle im Video und passender Folie.
 
 Projekt im Modul „KI in der Anwendung“, M.Sc. Wirtschaftsinformatik, Hochschule Worms.
 Projektteam: Akif Güngör, Burak Kahraman, Ilker Terli
 
+## Was das System kann
+
+- Ein YouTube-Link genügt: Audio, Video und Folien werden automatisch verarbeitet.
+- Folienwechsel werden erkannt, der Folientext per OCR gelesen.
+- Die Fachbegriffe der Folien helfen Whisper beim Transkribieren und korrigieren danach typische Erkennungsfehler.
+- Fragen werden mit Claude beantwortet, ausschließlich auf Basis der Vorlesungen und mit Fundstelle
+  (Vorlesung, Zeitstempel, Folie). In der Weboberfläche erscheinen dazu das Folienbild und das Video an der passenden Stelle.
+- Fragen außerhalb des Stoffs werden erkannt und abgelehnt statt mit erfundenen Fundstellen beantwortet.
+
 ## Funktionsweise
 
-Das System hat zwei Phasen:
+**1. Vorlesung einlesen** (einmal pro Video, `pipeline.py --folien`)
 
-**1. Vorlesung einlesen** (einmal pro Video, `pipeline.py`)
-YouTube-Link → Audio (yt-dlp) → Transkript mit Zeitstempeln (Whisper small) → Abschnitte (60 s, 10 s Überlappung) → Embeddings (multilingual-e5-small) → Vektordatenbank (ChromaDB)
+1. **Audio und Video** von YouTube laden (yt-dlp)
+2. **Folien erkennen:** Folienwechsel über Pixelunterschiede (OpenCV), Foliennummer und -text per OCR (Tesseract).
+   Unsicher gelesene Wörter werden markiert.
+3. **Transkribieren** mit Whisper `large-v3-turbo`, Folie für Folie. Die seltenen Fachbegriffe der jeweiligen Folie
+   gehen als Hinweis (`hotwords`) an Whisper. OCR-Lesefehler werden vorher herausgefiltert oder korrigiert
+   (Worthäufigkeit mit `wordfreq`, Ähnlichkeit zu anderen Wörtern der Vorlesung).
+   Eine Qualitätskontrolle erkennt Wiederholungsschleifen und Lücken und transkribiert die Folie dann erneut.
+4. **Nachkorrektur mit den Folien:** z. B. „SET 0“ → „SET NULL“, „Idefix“ → „IDEF1X“, doppelte Wörter an Segmentgrenzen.
+5. **Abschnitte** entlang der Folienwechsel bilden (je Folie ein Abschnitt, lange Folien in Stücke von höchstens 75 s).
+6. **Embeddings** (multilingual-e5-small) in die Vektordatenbank (ChromaDB) schreiben.
 
-**2. Frage beantworten** (bei jeder Frage, `app.py` bzw. `answer.py`)
-Frage → semantische Suche (Top-3-Abschnitte über alle Vorlesungen) → Antwort mit Claude Haiku 5.5 (RAG) → Antwort mit Fundstellen und eingebettetem Video, das an der passenden Stelle startet
+**2. Frage beantworten** (`app.py` bzw. `answer.py`)
 
-Transkription, Embeddings und Datenbank laufen lokal. Nur die Antwortformulierung nutzt die Claude-API; dabei werden ausschließlich die Frage und die drei gefundenen Abschnitte übertragen.
+1. **Hybride Suche:** Bedeutungssuche (Embeddings) und Stichwortsuche (BM25 über Transkript und Folientext),
+   zusammengeführt mit Reciprocal Rank Fusion. Die 5 besten Abschnitte werden zum Kontext.
+2. **Ähnlichkeit unter 0,80:** Die Frage liegt sicher außerhalb des Stoffs, Claude wird nicht gefragt.
+3. **Claude Haiku 5.5** antwortet nur aus den Abschnitten, mit Fundstellen. Steht nur ein Teil der Antwort
+   in den Vorlesungen, sagt Claude, was fehlt. Steht gar nichts drin, beginnt die Antwort mit
+   „Dazu habe ich in den Vorlesungen nichts gefunden.“
 
-## Modelle
+Transkription, Folienerkennung, Embeddings und Datenbank laufen lokal. An die Claude-API werden nur die Frage
+und die 5 gefundenen Abschnitte übertragen.
 
-| Modell | Aufgabe | Modellart | Läuft |
+## Modelle und Verfahren
+
+| Modell / Verfahren | Aufgabe | Art | Läuft |
 |---|---|---|---|
-| Whisper small (via faster-whisper) | Sprache → Text mit Zeitstempeln | Speech-to-Text | lokal |
+| Whisper large-v3-turbo (faster-whisper) | Sprache → Text mit Wort-Zeitstempeln | Speech-to-Text | lokal |
+| Tesseract 5 (Sprache Deutsch) | Folientext und Foliennummer lesen | OCR | lokal |
+| OpenCV | Folienwechsel im Video erkennen | klassische Bildverarbeitung | lokal |
 | intfloat/multilingual-e5-small | Text → Vektor für die Suche | Feature Extraction | lokal |
+| BM25 (eigene Umsetzung) | Stichwortsuche | Information Retrieval | lokal |
 | Claude Haiku 5.5 (Anthropic) | Antwort aus den Fundstellen formulieren | Text Generation | API |
 
-Alle Modelle sind vortrainiert, es findet kein eigenes Training statt.
+Alle Modelle sind vortrainiert, es findet kein eigenes Training statt. Die Leistung entsteht durch die Kombination:
+Folien als Hinweise und zur Korrektur, Qualitätskontrolle, hybride Suche und Regeln für die Antwort.
 
 ## Setup
 
@@ -35,6 +63,12 @@ python -m venv .venv
 # macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+**Tesseract** ist kein Python-Paket und muss separat installiert werden (nur für `--folien`):
+- Windows: Installer der UB Mannheim, dabei die Sprache „German“ auswählen
+  (erwarteter Pfad: `C:\Program Files\Tesseract-OCR\tesseract.exe`)
+- Linux: `sudo apt install tesseract-ocr tesseract-ocr-deu`
+- macOS: `brew install tesseract tesseract-lang`
 
 Für die Antworten wird ein API-Schlüssel von Anthropic benötigt. Dazu im Projektordner eine Datei `.env` anlegen:
 
@@ -46,18 +80,19 @@ Die `.env` ist in der `.gitignore` eingetragen und wird nie committet.
 
 ## Nutzung
 
-**Vorlesung einlesen** (Link oder lokale Video-/Audiodatei):
+**Vorlesung einlesen** (empfohlen: mit Folien und großem Whisper-Modell):
 
 ```bash
-python src/pipeline.py "https://www.youtube.com/watch?v=..."
+python src/pipeline.py "https://www.youtube.com/watch?v=..." --folien --model large-v3-turbo
 ```
 
-Bereits erledigte Schritte (Download, Transkript) werden bei einem erneuten Lauf übersprungen.
+Ohne `--folien` läuft die einfache Variante (nur Ton, Whisper `small`, Abschnitte à 60 s).
+Bereits erledigte Schritte (Download, Folien, Transkript) werden bei einem erneuten Lauf übersprungen.
 
 **Fragen im Terminal:**
 
 ```bash
-python src/answer.py "Was ist eine Teilmenge?"
+python src/answer.py "Was passiert bei ON DELETE SET NULL?"
 ```
 
 **Weboberfläche:**
@@ -68,41 +103,108 @@ streamlit run src/app.py
 
 Danach im Browser `http://localhost:8501` öffnen.
 
+**Evaluation** (siehe Abschnitt „Ergebnisse“):
+
+```bash
+python src/check_spots.py --variants small small-hints large-v3-turbo-hints          # Transkription
+python src/evaluate_search.py --datei eval/testfragen_extern.csv                     # Suche (ohne API)
+python src/evaluate_answers.py --datei eval/testfragen_extern.csv                    # Antworten (mit API)
+```
+
 ## Projektstruktur
 
 ```
 src/
-  ingest.py       Audio holen (URL oder lokale Datei) + Metadaten
-  transcribe.py   Whisper-Transkription mit Zeitstempeln
-  chunk.py        Transkript in Abschnitte zerlegen
-  index.py        Embeddings berechnen und in ChromaDB speichern
-  search.py       Semantische Suche mit Fundstellen-Links
-  answer.py       Antwort mit Claude (RAG)
-  pipeline.py     Alle Schritte vom Link bis zur Datenbank in einem Befehl
-  app.py          Weboberfläche mit Streamlit
-.streamlit/
-  config.toml     Streamlit-Konfiguration
-data/             (nicht im Repo) Audio, Transkripte, Abschnitte, Datenbank
+  pipeline.py          Alle Schritte vom Link bis zur Datenbank in einem Befehl
+  ingest.py            Audio holen (URL oder lokale Datei) + Metadaten
+  video.py             Video holen (für die Folienerkennung)
+  slides.py            Folienwechsel erkennen (OpenCV)
+  ocr.py               Folientext, Foliennummer und unsichere Wörter (Tesseract)
+  transcribe.py        Whisper-Transkription ohne Folien
+  transcribe_hints.py  Whisper je Folie mit Fachbegriff-Hinweisen und Qualitätskontrolle
+  correct.py           Folien-gestützte Nachkorrektur des Transkripts
+  chunk.py             Abschnitte à 60 s (Variante ohne Folien)
+  attach_slides.py     Abschnitte entlang der Folienwechsel
+  index.py             Embeddings berechnen und in ChromaDB speichern
+  search.py            Hybride Suche (Embeddings + BM25)
+  answer.py            Antwort mit Claude (RAG), Erkennung von Fragen außerhalb des Stoffs
+  app.py               Weboberfläche mit Streamlit
+  evaluate_terms.py    Messung: Fachbegriff-Trefferquote der Transkripte
+  check_spots.py       Messung: Stichprobe schwieriger Stellen, Wiederholungen, Lücken
+  evaluate_search.py   Messung: Trefferquote der Suche
+  evaluate_answers.py  Messung: Fundstellen und Ablehnungen in Claudes Antworten
+eval/
+  stichproben.csv      18 schwierige Stellen für die Transkription
+  testfragen.csv       30 eigene Testfragen + 6 Fragen außerhalb des Stoffs
+  testfragen_extern.csv  38 Testfragen aus dem Team (stoff / teilweise / fremd)
+results/               Messergebnisse (CSV) und alle Antworten zum Nachlesen (MD)
+.streamlit/config.toml Streamlit-Konfiguration
+data/                  (nicht im Repo) Audio, Video, Folien, Transkripte, Abschnitte, Datenbank
 ```
 
-## Erste Messwerte (Mid-Term)
+## Ergebnisse
 
-Testdaten: zwei öffentliche Vorlesungen (LinADI 1a und 1b, zusammen 69 Minuten), Laptop ohne GPU.
+Testdaten: vier öffentliche Datenbank-Vorlesungen mit Folien (zusammen 63,5 Minuten), Laptop ohne GPU.
 
-| Messgröße | Wert |
-|---|---|
-| Transkriptionszeit relativ zur Videolänge | 0,84 (1a) bzw. 0,63 (1b) |
-| Pipeline gesamt für 43 min Video | ca. 28 min, erneuter Lauf ca. 13 s |
-| Antwortzeit pro Frage | 3–7 s |
-| Tokens pro Frage (Eingabe) | ca. 1.700–2.000 |
+### Transkription
+
+Stichprobe an 18 Stellen mit schwierigen Fachbegriffen (z. B. „SET NULL“, „IDEF1X“, „atomar“, „Matrikelnummer“):
+
+| Variante | richtig | Wiederholungsschleifen |
+|---|---|---|
+| Whisper small | 5 / 18 | 1 |
+| Whisper small + Folien-Hinweise | 5 / 18 | 1 |
+| large-v3-turbo + Hinweise | 13 / 18 | 30 |
+| + Qualitätskontrolle je Folie | 15 / 18 | 1 |
+| + Nachkorrektur mit den Folien | **18 / 18** | 1 |
+
+Die Stellen wurden aus beobachteten Fehlern ausgewählt, und die Nachkorrektur wurde danach entwickelt.
+Das letzte Ergebnis ist daher optimistisch. Die Regeln nutzen aber nur den Folientext und keine Wortlisten.
+
+Rechenzeit relativ zur Videolänge: `small` ca. 0,4–0,5, `large-v3-turbo` ca. 1,1–1,5 (CPU, 8 Threads).
+
+### Suche (ohne API)
+
+| Testfragen | Verfahren | Treffer@1 | Treffer@3 | Treffer@5 |
+|---|---|---|---|---|
+| eigene (30) | nur Embeddings | 93 % | 100 % | 100 % |
+| eigene (30) | hybrid | 93 % | 100 % | 100 % |
+| Team, im Stoff (27) | nur Embeddings | 59 % | 74 % | 81 % |
+| Team, im Stoff (27) | **hybrid** | **81 %** | **96 %** | **100 %** |
+
+### Antworten mit Claude
+
+| Testfragen | Version | richtige Fundstelle (im Stoff) | Teilfragen beantwortet | Fragen außerhalb abgelehnt |
+|---|---|---|---|---|
+| eigene | Endstand | 30 / 30 | – | 6 / 6 |
+| Team | erste Version (3 Abschnitte, strenge Ablehnung) | 16 / 27 (59 %) | 1 / 9 | 2 / 2 |
+| Team | **Endstand** (hybrid, 5 Abschnitte, Teilantworten) | **27 / 27 (100 %)** | 6 / 9 | 2 / 2 |
+
+Claude Haiku 5.5 „denkt“ standardmäßig vor der Antwort. Für RAG brachte das keinen Vorteil bei Fragen im Stoff
+(27/27 mit und ohne Denken), verdoppelte aber die Antwortzeit (5,9 s statt 2,8 s) und die Ausgabe-Tokens.
+Das Denken ist deshalb ausgeschaltet.
+
+Antwortzeit pro Frage: ca. 2–3 s; Eingabe pro Frage: ca. 3.600 Tokens.
+
+## Grenzen
+
+- Die Bildbereiche für Foliennummer, Logo und Fußzeile in `ocr.py` sind auf das Folienlayout der getesteten
+  Vorlesungen abgestimmt und müssen für andere Layouts angepasst werden.
+- `large-v3-turbo` braucht auf der CPU etwa so lange wie das Video selbst; mit GPU deutlich weniger.
+- Die Testfragen aus dem Team wurden auch zur Fehleranalyse genutzt; die Werte nach der Verbesserung sind
+  daher nicht mehr völlig unabhängig.
+- Einzelne Erkennungsfehler bleiben (z. B. „Tschenn-Notation“ statt „Chen-Notation“).
 
 ## Ausblick
 
-- Folienerkennung im Video (OpenCV) und Folientext per OCR
-- Fachbegriffe aus den Folien (spaCy) als Hinweis für Whisper
-- Evaluation: Word Error Rate gegen Referenztranskript, Testfragen mit erwarteten Antworten
-- Mindest-Ähnlichkeit, damit Fragen außerhalb des Stoffs ohne API-Aufruf beantwortet werden
+- Fachfremde Frageformulierungen vor der Suche von Claude in Fachbegriffe übersetzen lassen
+- Reranking der Suchtreffer mit einem Cross-Encoder
+- Auswahl einzelner Kurse in der Weboberfläche
+- Word Error Rate gegen ein manuell erstelltes Referenztranskript
+- Rückmeldung von Studierenden und Lehrenden im echten Einsatz
 
 ## Hinweise
 
-Die verwendeten Vorlesungsvideos sind öffentlich zugänglich und dienen nur als Testdaten für dieses Studienprojekt. Videos, Audio, Transkripte und Datenbank liegen ausschließlich lokal im Ordner `data/` und sind nicht Teil des Repositorys.
+Die verwendeten Vorlesungsvideos sind öffentlich zugänglich und dienen nur als Testdaten für dieses Studienprojekt.
+Videos, Audio, Folienbilder, Transkripte und Datenbank liegen ausschließlich lokal im Ordner `data/` und sind
+nicht Teil des Repositorys.

@@ -1,0 +1,39 @@
+frage;art;ergebnis;score;claude_gefragt;tokens_rein;tokens_raus
+Was ist eigentlich der Unterschied zwischen einer Datenbank, einem Datenbankmanagementsystem und einem Datenbanksystem?;stoff;Fundstelle richtig;0.919;1;3008;1324
+Warum sollte ich eine relationale Datenbank verwenden, wenn ich meine Daten auch einfach in einer Excel-Tabelle speichern kann?;teilweise;Fundstelle richtig;0.881;1;4009;1678
+Was bedeutet es, wenn Daten persistent und konsistent gespeichert werden?;stoff;Fundstelle richtig;0.847;1;4031;1246
+Was ist der Unterschied zwischen einer Entität, einem Entitätstyp und einem Attribut? Kannst du mir das anhand einer Studentendatenbank erklären?;stoff;Fundstelle richtig;0.898;1;4560;1075
+Wie unterscheiden sich das konzeptuelle, das logische und das physische Datenbankschema voneinander?;stoff;Fundstelle richtig;0.886;1;4231;1363
+Warum haben Datenmodelle meistens eine längere Lebensdauer als die Software, die darauf zugreift?;stoff;Fundstelle richtig;0.897;1;4228;604
+Was ist der Unterschied zwischen Selektion und Projektion in der Relationenalgebra?;stoff;Fundstelle richtig;0.903;1;3483;523
+Wie hängen SQL und die CRUD-Operationen zusammen? Welche SQL-Befehle entsprechen den einzelnen Operationen?;teilweise;Fundstelle richtig;0.897;1;3236;1566
+Wenn ich mein Datenbankmanagementsystem wechsle, muss ich dann mein komplettes Datenmodell neu erstellen?;teilweise;Fundstelle richtig;0.866;1;3419;1251
+Woher weiß ich bei der Erstellung eines ER-Diagramms, ob etwas ein eigener Entitätstyp oder nur ein Attribut sein sollte?;teilweise;Fundstelle richtig;0.908;1;4814;1816
+Warum braucht man bei einer N:M-Beziehung eigentlich eine zusätzliche Tabelle?;stoff;Fundstelle richtig;0.863;1;4298;1104
+Was ist der Unterschied zwischen einem Primärschlüssel, einem Fremdschlüssel und einem Schlüsselkandidaten?;stoff;Fundstelle richtig;0.904;1;3454;1898
+Warum sollte man eine 1:1-Beziehung möglichst vermeiden und wann wäre sie trotzdem sinnvoll?;stoff;Fundstelle richtig;0.861;1;3134;616
+Wie würde ich eine Datenbank modellieren, in der Studierende mehrere Vorlesungen besuchen und für jede Vorlesung eine individuelle Note erhalten?;stoff;Fundstelle richtig;0.887;1;4030;1279
+Was ist ein schwacher Entitätstyp und warum kann dieser nicht unabhängig von einem starken Entitätstyp existieren?;stoff;Fundstelle richtig;0.917;1;4044;918
+Was passiert mit den Bestellungen eines Kunden, wenn ich den Kunden aus der Datenbank lösche? Welche Möglichkeiten habe ich dabei?;stoff;Fundstelle richtig;0.855;1;3455;1465
+Kann eine Tabelle gleichzeitig mehrere Fremdschlüssel besitzen, die auf dieselbe Tabelle verweisen? Wie würde man beispielsweise eine Vorgesetztenbeziehung modellieren?;stoff;Fundstelle richtig;0.899;1;3748;1497
+Was unterscheidet die Chen-Notation von der Krähenfußnotation und kann man mit beiden dieselben Sachverhalte darstellen?;stoff;Fundstelle richtig;0.867;1;4176;1747
+Warum muss man Datenbanken überhaupt normalisieren? Was wäre so schlimm daran, alles in einer großen Tabelle zu speichern?;stoff;Fundstelle richtig;0.890;1;3143;1006
+Kannst du mir den Unterschied zwischen der ersten, zweiten und dritten Normalform anhand eines einfachen Beispiels erklären?;stoff;Fundstelle richtig;0.865;1;3128;2362
+Was bedeutet es, dass ein Attribut atomar sein muss? Darf ich mehrere Telefonnummern in einer einzigen Zelle speichern?;stoff;Fundstelle richtig;0.859;1;3519;897
+Was ist der Unterschied zwischen einer partiellen und einer transitiven Abhängigkeit?;stoff;Fundstelle richtig;0.852;1;2724;1388
+Wenn meine Tabelle nur einen einfachen Primärschlüssel besitzt und bereits in der ersten Normalform ist, befindet sie sich dann automatisch in der zweiten Normalform?;teilweise;Fundstelle richtig;0.908;1;3401;1359
+Welche konkreten Probleme können entstehen, wenn die Adresse eines Kunden bei jeder seiner Bestellungen erneut gespeichert wird?;stoff;Fundstelle richtig;0.862;1;3087;1332
+Wenn ich alle Tabellen normalisiere und dadurch immer mehr Tabellen entstehen, wird meine Datenbank dann nicht irgendwann langsamer?;stoff;Fundstelle richtig;0.884;1;3284;886
+In der Vorlesung wurde erwähnt, dass man die zweite Normalform teilweise schon durch die Erstellung eines ER-Diagramms erreicht. Bedeutet das, dass ein gutes ER-Diagramm die Normalisierung überflüssig macht?;stoff;Fundstelle richtig;0.886;1;3362;1253
+Gibt es Situationen, in denen es sinnvoll ist, bewusst gegen eine Normalform zu verstoßen, beispielsweise bei einem Data Warehouse?;teilweise;ABGELEHNT;0.854;1;2750;501
+Warum verwendet man bei der Datenmodellierung UML-Klassendiagramme, obwohl UML eigentlich auch zur Softwaremodellierung gedacht ist?;stoff;Fundstelle richtig;0.894;1;3759;1239
+Was ist der Unterschied zwischen einer Assoziation, einer Aggregation und einer Komposition?;stoff;Fundstelle richtig;0.890;1;3267;2127
+Ich verstehe die Multiplizitäten nicht ganz. Was ist der Unterschied zwischen 0..*, 1..* und 0..1?;stoff;Fundstelle richtig;0.873;1;3105;1641
+Was bedeutet die Navigierbarkeit einer Assoziation und welchen Einfluss hat sie auf die spätere Implementierung?;stoff;Fundstelle richtig;0.888;1;3485;1548
+Wann benötigt man eine Assoziationsklasse anstelle einer gewöhnlichen Assoziation?;stoff;Fundstelle richtig;0.870;1;3475;594
+Wie würde man einen Kunden modellieren, der entweder Privatkunde oder Geschäftskunde sein kann? Wäre hier eine Vererbung sinnvoll?;stoff;Fundstelle richtig;0.866;1;2810;2130
+Wie lässt sich eine Komposition aus einem UML-Klassendiagramm mithilfe von Fremdschlüsseln und Löschregeln in einer relationalen Datenbank umsetzen?;teilweise;Fundstelle fehlt/falsch;0.872;1;3812;1569
+Kann man jede Vererbung aus einem UML-Klassendiagramm auch in einem relationalen Datenbankmodell abbilden?;teilweise;Fundstelle richtig;0.881;1;3658;1247
+Wann sollte ich lieber ein ER-Diagramm und wann ein UML-Klassendiagramm zur Datenmodellierung verwenden?;teilweise;Fundstelle richtig;0.902;1;4259;1689
+Wie funktioniert eine Vektordatenbank und warum wird sie bei RAG-Systemen in Verbindung mit Large Language Models eingesetzt?;fremd;richtig abgelehnt;0.849;1;3662;372
+Wie funktioniert der CAP-Satz bei verteilten Datenbanksystemen und warum kann man bei einer Netzwerkpartition nicht gleichzeitig vollständige Konsistenz und Verfügbarkeit garantieren?;fremd;richtig abgelehnt;0.853;1;3717;385

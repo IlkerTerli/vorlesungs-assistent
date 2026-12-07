@@ -4,11 +4,13 @@ Für jede Testfrage wird answer() aufgerufen und geprüft (Formate siehe evaluat
 - stoff / teilweise: Wird geantwortet (nicht abgelehnt) und nennt die Antwort mindestens
   eine der richtigen Fundstellen [Vorlesung, ..., Folie N]?
 - fremd: Wird mit "nichts gefunden" abgelehnt?
+Zusätzlich wird gezählt, wie viele Antworten wegen des Token-Limits abgeschnitten wurden.
 Alle Antworten landen zum Nachlesen in results/antworten*.md.
 
 Beispiele:
     python src/evaluate_answers.py
     python src/evaluate_answers.py --datei eval/testfragen_extern.csv
+    python src/evaluate_answers.py --datei eval/testfragen_extern.csv --denken
 """
 import argparse
 import csv
@@ -45,6 +47,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Antwortqualität messen")
     parser.add_argument("--datei", type=Path, default=DEFAULT_FILE, help="CSV mit Testfragen")
     parser.add_argument("-k", type=int, default=5, help="Anzahl der Abschnitte als Kontext")
+    parser.add_argument("--denken", action="store_true", help="Claude vor der Antwort denken lassen")
     args = parser.parse_args()
 
     questions = load_questions(args.datei)
@@ -53,12 +56,16 @@ if __name__ == "__main__":
     rows, report = [], [f"# Antworten auf die Testfragen ({args.datei.name})\n"]
     stats = {g: {"n": 0, "answered": 0, "cited": 0} for g in GROUPS}
     foreign = {"n": 0, "refused": 0}
-    asked = tokens_in = tokens_out = 0
+    asked = tokens_in = tokens_out = truncated = 0
+    seconds = []
     start = time.time()
 
     for i, q in enumerate(questions, start=1):
-        result = answer(q["frage"], args.k, model=model)
+        result = answer(q["frage"], args.k, model=model, thinking=args.denken)
         asked += result["asked_claude"]
+        truncated += result["stop_reason"] == "max_tokens"
+        if result["asked_claude"]:
+            seconds.append(result["seconds"])
         tokens_in += result["input_tokens"]
         tokens_out += result["output_tokens"]
 
@@ -73,6 +80,8 @@ if __name__ == "__main__":
             verdict = "richtig abgelehnt" if not result["found"] else "NICHT abgelehnt"
 
         claude = "Claude" if result["asked_claude"] else "ohne Claude"
+        if result["stop_reason"] == "max_tokens":
+            verdict += " (abgeschnitten)"
         print(f"{i:2}. {q['art']:<9} {verdict:<24} {result['best_score']:.3f}  {claude:<11}  {q['frage'][:80]}")
         rows.append([q["frage"], q["art"], verdict, f"{result['best_score']:.3f}",
                      int(result["asked_claude"]), result["input_tokens"], result["output_tokens"]])
@@ -86,10 +95,12 @@ if __name__ == "__main__":
                   f" ({100 * s['cited'] / s['n']:3.0f} %), abgelehnt {s['n'] - s['answered']}")
     if foreign["n"]:
         print(f"fremd     ({foreign['n']:2}):  richtig abgelehnt {foreign['refused']} / {foreign['n']}")
-    print(f"Kontext: {args.k} Abschnitte | Claude gefragt: {asked} von {len(questions)} | Tokens: {tokens_in} rein, {tokens_out} raus"
-          f" | Dauer: {time.time() - start:.0f} s")
+    print(f"Kontext: {args.k} Abschnitte | Denken: {'an' if args.denken else 'aus'} | "
+          f"Claude gefragt: {asked} von {len(questions)} | abgeschnitten: {truncated}")
+    print(f"Tokens: {tokens_in} rein, {tokens_out} raus | Antwortzeit im Schnitt "
+          f"{sum(seconds) / max(len(seconds), 1):.1f} s | Dauer gesamt: {time.time() - start:.0f} s")
 
-    out_csv = result_path(args.datei, "antworten")
+    out_csv = result_path(args.datei, "antworten_denken" if args.denken else "antworten")
     out_md = out_csv.with_suffix(".md")
     out_csv.parent.mkdir(parents=True, exist_ok=True)
     with out_csv.open("w", newline="", encoding="utf-8") as f:

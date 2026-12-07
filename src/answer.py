@@ -8,6 +8,11 @@ Zweistufige Prüfung, ob eine Frage zum Stoff gehört:
    Den Satz kann man automatisch erkennen (is_not_found).
 Gesucht wird hybrid (Bedeutung + Stichwörter, siehe search.py), Kontext sind K Abschnitte.
 
+Claude Haiku 5.5 "denkt" standardmäßig vor der Antwort (adaptive thinking). Diese Denk-Tokens
+zählen zu max_tokens; bei knappem Limit bricht die Antwort sonst mitten im Satz ab. Für RAG
+mit fertigem Kontext schalten wir das Denken standardmäßig aus (schneller, günstiger);
+mit thinking=True bzw. --denken lässt es sich zum Vergleich einschalten.
+
 Beispiel:
     python src/answer.py "Was ist eine Menge?"
 """
@@ -27,6 +32,7 @@ load_dotenv()  # liest ANTHROPIC_API_KEY aus der .env
 MODEL = "claude-haiku-5-5"
 MIN_SCORE = 0.80  # gemessen mit evaluate_search.py: Fragen im Stoff lagen alle über 0,81
 K = 5  # Abschnitte als Kontext; mehrteilige Fragen brauchen mehr als 3
+MAX_TOKENS = 4000  # Obergrenze für Denken + Antwort
 NOT_FOUND = "Dazu habe ich in den Vorlesungen nichts gefunden."
 
 SYSTEM_PROMPT = f"""Du bist ein Lernassistent für Studierende und beantwortest Fragen zu Vorlesungen.
@@ -38,9 +44,9 @@ Regeln:
 - Nur wenn die Ausschnitte gar nichts zur Frage enthalten, beginne deine Antwort genau mit
   dem Satz "{NOT_FOUND}" und erfinde nichts. Danach darfst du in einem Satz
   nennen, welche verwandten Themen in den Ausschnitten vorkommen.
-- Gib bei jeder Aussage die Fundstelle in eckigen Klammern an: Vorlesung und Zeitstempel,
-  und wenn eine Folie angegeben ist, auch die Folie, z. B. [LinADI 1a, 00:08:09] oder
-  [Normalisierung und Normalformen, 00:10:01, Folie 17].
+- Gib bei jeder Aussage die Fundstelle in eckigen Klammern an. Übernimm sie genau so, wie sie
+  über dem jeweiligen Ausschnitt steht (Vorlesung, Zeitraum, Folie), ohne den Namen der
+  Vorlesung abzukürzen, z. B. [Normalisierung und Normalformen, 00:10:01 - 00:11:01, Folie 17].
 - Das Transkript wurde automatisch erstellt und kann Erkennungsfehler enthalten.
   Wenn ein Folientext vorhanden ist, nutze ihn, um Fachbegriffe richtig zu schreiben.
   Korrigiere offensichtliche Fehler in deiner Antwort stillschweigend.
@@ -80,7 +86,7 @@ def build_context(hits: list[dict]) -> str:
     return "\n\n---\n\n".join(parts)
 
 
-def answer(question: str, k: int = K, model=None) -> dict:
+def answer(question: str, k: int = K, model=None, thinking: bool = False) -> dict:
     start = time.time()
     hits = search(question, k, model)  # hybride Suche (Bedeutung + Stichwörter)
     best_score = max((h["score"] for h in hits), default=0.0)  # Ähnlichkeit der Bedeutungssuche
@@ -104,9 +110,10 @@ def answer(question: str, k: int = K, model=None) -> dict:
     client = anthropic.Anthropic()  # nutzt automatisch ANTHROPIC_API_KEY
     response = client.messages.create(
         model=MODEL,
-        max_tokens=1500,
+        max_tokens=MAX_TOKENS,
         system=SYSTEM_PROMPT,
         messages=[{"role": "user", "content": prompt}],
+        thinking={"type": "adaptive"} if thinking else {"type": "disabled"},
     )
     text = "".join(block.text for block in response.content if block.type == "text")
     found = not is_not_found(text)
@@ -128,12 +135,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Fragen zur Vorlesung beantworten")
     parser.add_argument("question", help="Deine Frage in Anführungszeichen")
     parser.add_argument("-k", type=int, default=K, help="Anzahl der Abschnitte als Kontext")
+    parser.add_argument("--denken", action="store_true", help="Claude vor der Antwort denken lassen")
     args = parser.parse_args()
 
     if not os.getenv("ANTHROPIC_API_KEY"):
         sys.exit("Kein API-Schlüssel gefunden. Prüfe die Datei .env im Projektordner.")
 
-    result = answer(args.question, args.k)
+    result = answer(args.question, args.k, thinking=args.denken)
 
     print("\n=== Antwort ===\n")
     print(result["answer"])

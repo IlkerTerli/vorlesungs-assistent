@@ -1,37 +1,37 @@
 frage;art;ergebnis;score;claude_gefragt;tokens_rein;tokens_raus
-Aus welchen zwei Teilen besteht ein Datenbanksystem?;stoff;Fundstelle richtig;0.905;1;3437;549
-Welche Aufgaben übernimmt ein Datenbankmanagementsystem?;stoff;Fundstelle richtig;0.915;1;3595;1291
-Wofür ist der Recovery-Manager zuständig?;stoff;Fundstelle richtig;0.848;1;3610;641
-Was macht der Lock-Manager in einem DBMS?;stoff;Fundstelle richtig;0.908;1;3545;388
-Was ist ein Skalarwert?;stoff;Fundstelle richtig;0.842;1;3605;452
-Welche Grundoperationen gibt es in der Relationenalgebra?;stoff;Fundstelle richtig;0.876;1;3484;653
-Warum leben Datenmodelle länger als Programme?;stoff;Fundstelle richtig;0.913;1;4079;538
-Was passiert in der Designphase mit dem logischen Modell?;stoff;Fundstelle richtig;0.872;1;4120;710
-Wer standardisiert SQL?;stoff;Fundstelle richtig;0.888;1;3259;381
-Wofür steht die Abkürzung CRUD?;stoff;Fundstelle richtig;0.879;1;3448;384
-Wer hat das ER-Modell erfunden und wann?;stoff;Fundstelle richtig;0.905;1;4684;480
-Was ist ein Schlüsselkandidat?;stoff;Fundstelle richtig;0.877;1;3629;720
-Wie bildet man eine N:M-Beziehung in Tabellen ab?;stoff;Fundstelle richtig;0.873;1;3690;1098
-Was ist eine reflexive Beziehung?;stoff;Fundstelle richtig;0.863;1;3477;784
-Woran erkennt man eine schwache Entität?;stoff;Fundstelle richtig;0.901;1;4208;949
-Was ist die Krähenfuß-Notation?;stoff;Fundstelle richtig;0.871;1;3579;698
-Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?;stoff;Fundstelle richtig;0.924;1;4156;651
-Was ist der Unterschied zwischen NO ACTION und RESTRICT?;stoff;Fundstelle richtig;0.930;1;3517;870
-Was bewirkt ON UPDATE CASCADE?;stoff;Fundstelle richtig;0.878;1;3749;781
-Was ist das Ziel der Normalisierung?;stoff;Fundstelle richtig;0.864;1;3157;834
-Wann ist eine Tabelle in der ersten Normalform?;stoff;Fundstelle richtig;0.893;1;4069;726
-Was ist eine partielle Abhängigkeit?;stoff;Fundstelle richtig;0.817;1;2948;694
-Was versteht man unter einer transitiven Abhängigkeit?;stoff;Fundstelle richtig;0.870;1;2686;1198
-Warum lagert man Adressen in eine eigene Tabelle aus?;stoff;Fundstelle richtig;0.862;1;2999;1288
-Welche Nachteile hat die Normalisierung?;stoff;Fundstelle richtig;0.875;1;3190;878
-Was bedeutet Navigierbarkeit bei einer Assoziation?;stoff;Fundstelle richtig;0.905;1;3437;1407
-Was ist eine Assoziationsklasse?;stoff;Fundstelle richtig;0.877;1;3466;678
-Wozu braucht man einen Diskriminator bei der Vererbung?;stoff;Fundstelle richtig;0.891;1;3233;752
-Was ist der Unterschied zwischen Aggregation und Komposition?;stoff;Fundstelle richtig;0.900;1;3144;1333
-Welche Java-Datentypen nutzt man im UML-Klassendiagramm?;stoff;Fundstelle richtig;0.941;1;3614;887
-Wie funktioniert ein Transformer-Modell?;fremd;richtig abgelehnt;0.817;1;4513;359
+Aus welchen zwei Teilen besteht ein Datenbanksystem?;stoff;Fundstelle richtig;0.905;1;3461;307
+Welche Aufgaben übernimmt ein Datenbankmanagementsystem?;stoff;Fundstelle richtig;0.915;1;3619;781
+Wofür ist der Recovery-Manager zuständig?;stoff;Fundstelle richtig;0.848;1;3634;272
+Was macht der Lock-Manager in einem DBMS?;stoff;Fundstelle richtig;0.908;1;3569;227
+Was ist ein Skalarwert?;stoff;Fundstelle richtig;0.842;1;3629;301
+Welche Grundoperationen gibt es in der Relationenalgebra?;stoff;Fundstelle richtig;0.876;1;3508;552
+Warum leben Datenmodelle länger als Programme?;stoff;Fundstelle richtig;0.913;1;4103;288
+Was passiert in der Designphase mit dem logischen Modell?;stoff;Fundstelle richtig;0.872;1;4144;313
+Wer standardisiert SQL?;stoff;Fundstelle richtig;0.888;1;3283;361
+Wofür steht die Abkürzung CRUD?;stoff;Fundstelle richtig;0.879;1;3472;387
+Wer hat das ER-Modell erfunden und wann?;stoff;Fundstelle richtig;0.905;1;4708;194
+Was ist ein Schlüsselkandidat?;stoff;Fundstelle richtig;0.877;1;3653;339
+Wie bildet man eine N:M-Beziehung in Tabellen ab?;stoff;Fundstelle richtig;0.873;1;3714;671
+Was ist eine reflexive Beziehung?;stoff;Fundstelle richtig;0.863;1;3501;411
+Woran erkennt man eine schwache Entität?;stoff;Fundstelle richtig;0.901;1;4232;393
+Was ist die Krähenfuß-Notation?;stoff;Fundstelle richtig;0.871;1;3603;336
+Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?;stoff;Fundstelle richtig;0.924;1;4180;478
+Was ist der Unterschied zwischen NO ACTION und RESTRICT?;stoff;Fundstelle richtig;0.930;1;3541;439
+Was bewirkt ON UPDATE CASCADE?;stoff;Fundstelle richtig;0.878;1;3773;289
+Was ist das Ziel der Normalisierung?;stoff;Fundstelle richtig;0.864;1;3181;467
+Wann ist eine Tabelle in der ersten Normalform?;stoff;Fundstelle richtig;0.893;1;4093;311
+Was ist eine partielle Abhängigkeit?;stoff;Fundstelle richtig;0.817;1;2972;366
+Was versteht man unter einer transitiven Abhängigkeit?;stoff;Fundstelle richtig;0.870;1;2710;705
+Warum lagert man Adressen in eine eigene Tabelle aus?;stoff;Fundstelle richtig;0.862;1;3023;709
+Welche Nachteile hat die Normalisierung?;stoff;Fundstelle richtig;0.875;1;3214;494
+Was bedeutet Navigierbarkeit bei einer Assoziation?;stoff;Fundstelle richtig;0.905;1;3461;624
+Was ist eine Assoziationsklasse?;stoff;Fundstelle richtig;0.877;1;3490;429
+Wozu braucht man einen Diskriminator bei der Vererbung?;stoff;Fundstelle richtig;0.891;1;3257;296
+Was ist der Unterschied zwischen Aggregation und Komposition?;stoff;Fundstelle richtig;0.900;1;3168;629
+Welche Java-Datentypen nutzt man im UML-Klassendiagramm?;stoff;Fundstelle richtig;0.941;1;3638;310
+Wie funktioniert ein Transformer-Modell?;fremd;richtig abgelehnt;0.817;1;4537;74
 Was ist der Unterschied zwischen TCP und UDP?;fremd;richtig abgelehnt;0.787;0;0;0
-Wie schreibt man eine for-Schleife in Python?;fremd;richtig abgelehnt;0.820;1;3286;240
+Wie schreibt man eine for-Schleife in Python?;fremd;richtig abgelehnt;0.820;1;3310;124
 Wer hat die Fußball-WM 2014 gewonnen?;fremd;richtig abgelehnt;0.721;0;0;0
-Wie berechnet man die Mehrwertsteuer auf eine Rechnung?;fremd;richtig abgelehnt;0.835;1;3493;378
+Wie berechnet man die Mehrwertsteuer auf eine Rechnung?;fremd;richtig abgelehnt;0.835;1;3517;94
 Was ist ein neuronales Netz?;fremd;richtig abgelehnt;0.789;0;0;0
