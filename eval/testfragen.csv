@@ -1,0 +1,37 @@
+frage;video_id;folie
+Aus welchen zwei Teilen besteht ein Datenbanksystem?;ySidRjdu7tM;2|3
+Welche Aufgaben übernimmt ein Datenbankmanagementsystem?;ySidRjdu7tM;5
+Wofür ist der Recovery-Manager zuständig?;ySidRjdu7tM;6
+Was macht der Lock-Manager in einem DBMS?;ySidRjdu7tM;6
+Was ist ein Skalarwert?;ySidRjdu7tM;7
+Welche Grundoperationen gibt es in der Relationenalgebra?;ySidRjdu7tM;8
+Warum leben Datenmodelle länger als Programme?;ySidRjdu7tM;10
+Was passiert in der Designphase mit dem logischen Modell?;ySidRjdu7tM;12
+Wer standardisiert SQL?;ySidRjdu7tM;16
+Wofür steht die Abkürzung CRUD?;ySidRjdu7tM;17|18
+Wer hat das ER-Modell erfunden und wann?;Fwy8igvfOuo;3
+Was ist ein Schlüsselkandidat?;Fwy8igvfOuo;10|6
+Wie bildet man eine N:M-Beziehung in Tabellen ab?;Fwy8igvfOuo;14|17
+Was ist eine reflexive Beziehung?;Fwy8igvfOuo;18
+Woran erkennt man eine schwache Entität?;Fwy8igvfOuo;20
+Was ist die Krähenfuß-Notation?;Fwy8igvfOuo;22|23
+Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?;Fwy8igvfOuo;27
+Was ist der Unterschied zwischen NO ACTION und RESTRICT?;Fwy8igvfOuo;31
+Was bewirkt ON UPDATE CASCADE?;Fwy8igvfOuo;29
+Was ist das Ziel der Normalisierung?;dCqkA1jC3UI;2
+Wann ist eine Tabelle in der ersten Normalform?;dCqkA1jC3UI;6|7|8
+Was ist eine partielle Abhängigkeit?;dCqkA1jC3UI;9|10
+Was versteht man unter einer transitiven Abhängigkeit?;dCqkA1jC3UI;17|18
+Warum lagert man Adressen in eine eigene Tabelle aus?;dCqkA1jC3UI;20|21|22
+Welche Nachteile hat die Normalisierung?;dCqkA1jC3UI;23
+Was bedeutet Navigierbarkeit bei einer Assoziation?;Pf3yTz8OZ7U;7|8
+Was ist eine Assoziationsklasse?;Pf3yTz8OZ7U;9
+Wozu braucht man einen Diskriminator bei der Vererbung?;Pf3yTz8OZ7U;13
+Was ist der Unterschied zwischen Aggregation und Komposition?;Pf3yTz8OZ7U;14|15|16
+Welche Java-Datentypen nutzt man im UML-Klassendiagramm?;Pf3yTz8OZ7U;3
+Wie funktioniert ein Transformer-Modell?;;
+Was ist der Unterschied zwischen TCP und UDP?;;
+Wie schreibt man eine for-Schleife in Python?;;
+Wer hat die Fußball-WM 2014 gewonnen?;;
+Wie berechnet man die Mehrwertsteuer auf eine Rechnung?;;
+Was ist ein neuronales Netz?;;

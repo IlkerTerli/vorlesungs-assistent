@@ -1,0 +1,37 @@
+frage;video_id;folie;bester_treffer;score;treffer@1;treffer@3
+Aus welchen zwei Teilen besteht ein Datenbanksystem?;ySidRjdu7tM;2|3;ySidRjdu7tM F2;0.905;1;1
+Welche Aufgaben übernimmt ein Datenbankmanagementsystem?;ySidRjdu7tM;5;ySidRjdu7tM F5;0.915;1;1
+Wofür ist der Recovery-Manager zuständig?;ySidRjdu7tM;6;ySidRjdu7tM F6;0.848;1;1
+Was macht der Lock-Manager in einem DBMS?;ySidRjdu7tM;6;ySidRjdu7tM F6;0.908;1;1
+Was ist ein Skalarwert?;ySidRjdu7tM;7;ySidRjdu7tM F7;0.842;1;1
+Welche Grundoperationen gibt es in der Relationenalgebra?;ySidRjdu7tM;8;ySidRjdu7tM F8;0.876;1;1
+Warum leben Datenmodelle länger als Programme?;ySidRjdu7tM;10;ySidRjdu7tM F10;0.913;1;1
+Was passiert in der Designphase mit dem logischen Modell?;ySidRjdu7tM;12;ySidRjdu7tM F12;0.872;1;1
+Wer standardisiert SQL?;ySidRjdu7tM;16;ySidRjdu7tM F16;0.888;1;1
+Wofür steht die Abkürzung CRUD?;ySidRjdu7tM;17|18;ySidRjdu7tM F17;0.879;1;1
+Wer hat das ER-Modell erfunden und wann?;Fwy8igvfOuo;3;Fwy8igvfOuo F3;0.905;1;1
+Was ist ein Schlüsselkandidat?;Fwy8igvfOuo;10|6;Fwy8igvfOuo F10;0.877;1;1
+Wie bildet man eine N:M-Beziehung in Tabellen ab?;Fwy8igvfOuo;14|17;Fwy8igvfOuo F18;0.873;0;1
+Was ist eine reflexive Beziehung?;Fwy8igvfOuo;18;Fwy8igvfOuo F18;0.863;1;1
+Woran erkennt man eine schwache Entität?;Fwy8igvfOuo;20;Fwy8igvfOuo F20;0.901;1;1
+Was ist die Krähenfuß-Notation?;Fwy8igvfOuo;22|23;Fwy8igvfOuo F23;0.871;1;1
+Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?;Fwy8igvfOuo;27;Fwy8igvfOuo F27;0.924;1;1
+Was ist der Unterschied zwischen NO ACTION und RESTRICT?;Fwy8igvfOuo;31;Fwy8igvfOuo F31;0.930;1;1
+Was bewirkt ON UPDATE CASCADE?;Fwy8igvfOuo;29;Fwy8igvfOuo F29;0.878;1;1
+Was ist das Ziel der Normalisierung?;dCqkA1jC3UI;2;dCqkA1jC3UI F2;0.864;1;1
+Wann ist eine Tabelle in der ersten Normalform?;dCqkA1jC3UI;6|7|8;dCqkA1jC3UI F4;0.893;0;1
+Was ist eine partielle Abhängigkeit?;dCqkA1jC3UI;9|10;dCqkA1jC3UI F10;0.817;1;1
+Was versteht man unter einer transitiven Abhängigkeit?;dCqkA1jC3UI;17|18;dCqkA1jC3UI F18;0.870;1;1
+Warum lagert man Adressen in eine eigene Tabelle aus?;dCqkA1jC3UI;20|21|22;dCqkA1jC3UI F21;0.862;1;1
+Welche Nachteile hat die Normalisierung?;dCqkA1jC3UI;23;dCqkA1jC3UI F23;0.875;1;1
+Was bedeutet Navigierbarkeit bei einer Assoziation?;Pf3yTz8OZ7U;7|8;Pf3yTz8OZ7U F7;0.905;1;1
+Was ist eine Assoziationsklasse?;Pf3yTz8OZ7U;9;Pf3yTz8OZ7U F9;0.877;1;1
+Wozu braucht man einen Diskriminator bei der Vererbung?;Pf3yTz8OZ7U;13;Pf3yTz8OZ7U F13;0.891;1;1
+Was ist der Unterschied zwischen Aggregation und Komposition?;Pf3yTz8OZ7U;14|15|16;Pf3yTz8OZ7U F14;0.900;1;1
+Welche Java-Datentypen nutzt man im UML-Klassendiagramm?;Pf3yTz8OZ7U;3;Pf3yTz8OZ7U F3;0.941;1;1
+Wie funktioniert ein Transformer-Modell?;;;b68PKSQwgtE FNone;0.817;;
+Was ist der Unterschied zwischen TCP und UDP?;;;ySidRjdu7tM F6;0.804;;
+Wie schreibt man eine for-Schleife in Python?;;;dCqkA1jC3UI F7;0.835;;
+Wer hat die Fußball-WM 2014 gewonnen?;;;b68PKSQwgtE FNone;0.721;;
+Wie berechnet man die Mehrwertsteuer auf eine Rechnung?;;;dCqkA1jC3UI F15;0.835;;
+Was ist ein neuronales Netz?;;;Fwy8igvfOuo F19;0.795;;
