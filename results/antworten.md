@@ -6,148 +6,153 @@
 
 Ein Datenbanksystem besteht aus zwei Teilen:
 
-1. **Dem Datenbankmanagementsystem (DBMS):** Die Verwaltungssoftware, die als Vermittler zwischen der Datenbasis und den Programmen bzw. Benutzenden dient und dafür sorgt, dass Daten korrekt gespeichert, gelesen, verändert oder gelöscht werden [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2]; [Grundlegende Definitionen, 00:01:15 - 00:01:39, Folie 3].
+1. **Dem Datenbankmanagementsystem (DBMS)**, also der Verwaltungssoftware [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
+2. **Der Datenbank (DB)**, also der Menge der zu verwaltenden Daten, auch „Datenbasis“ genannt [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
 
-2. **Der Datenbank (DB) im engeren Sinn:** Die Menge der zu verwaltenden Daten, zum Teil auch „Datenbasis“ genannt [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
+Das DBMS vermittelt zwischen der Datenbasis und den Programmen bzw. Benutzenden und sorgt dafür, dass Daten korrekt gespeichert, gelesen, verändert oder gelöscht werden [Grundlegende Definitionen, 00:01:15 - 00:01:39, Folie 3].
 
 ## 2. Welche Aufgaben übernimmt ein Datenbankmanagementsystem?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.915 · Claude*
 
-Ein Datenbankmanagementsystem (DBMS) ist die Verwaltungssoftware eines Datenbanksystems. Seine wesentlichen Aufgaben sind:
+Ein Datenbankmanagementsystem (DBMS) ist die Verwaltungssoftware eines Datenbanksystems. Seine Aufgaben sind:
 
 - **Strukturierte Speicherung:** Es organisiert intern die Speicherung der Daten [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
-- **Zugriffskontrolle:** Es kontrolliert alle lesenden und schreibenden Zugriffe auf die Datenbank und sorgt dafür, dass nur zulässige Operationen ausgeführt werden [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
-- **Festlegung des Datenmodells:** Es legt das zugrunde liegende Datenbankmodell fest, etwa das relationale Modell [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
+- **Zugriffskontrolle:** Es kontrolliert alle lesenden und schreibenden Zugriffe auf die Datenbank [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
+- **Festlegung des Datenbankmodells:** Es legt das zugrunde liegende Modell fest, etwa das relationale Modell [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
 - **Sicherung der Anforderungen:** Es hat einen Großteil der Anforderungen an eine Datenbank zu sichern [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
-- **Transaktions- und Wiederherstellung:** Der Recovery-Manager protokolliert alle Änderungen und sorgt dafür, dass entweder alles gespeichert oder bei Fehlern alles zurückgesetzt wird [Grundlegende Definitionen, 00:06:31 - 00:06:41, Folie 6].
+- **Transaktionsverwaltung und Wiederherstellung:** Der Recovery-Manager protokolliert alle Änderungen, sodass entweder alles gespeichert oder bei Fehlern alles zurückgesetzt wird [Grundlegende Definitionen, 00:06:31 - 00:06:41, Folie 6].
 
-Außerdem bestimmt das DBMS maßgeblich Funktionalität und Geschwindigkeit des Systems [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5]. Intern ist es in Schichten gegliedert, die von der SQL-Anfrage über Compiler/Optimizer und Executor bis zum Disk-Manager reichen [Grundlegende Definitionen, 00:02:58 - 00:04:11, Folie 6].
+Außerdem bestimmt das DBMS maßgeblich Funktionalität und Geschwindigkeit des Systems [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5]. Zur Verarbeitung von SQL-Anfragen gehören der Compiler/Optimierer, der die effizienteste Ausführungsstrategie plant, und der Executor, der diese ausführt [Grundlegende Definitionen, 00:02:58 - 00:04:11, Folie 6].
 
-Zu den Aufgaben des Transaktions-Managers und des Lock-Managers liegen in den Ausschnitten nur Stichworte vor; die genaue Funktionsweise dieser Komponenten wird darin nicht behandelt.
+Zu den verwandten Themen in den Ausschnitten gehören außerdem der Lock-Manager, der Datenbankpuffer und der Disk-Manager (Zugriffssystem, Tabellen und Indizes) [Grundlegende Definitionen, 00:04:11 - 00:05:19, Folie 6].
 
 ## 3. Wofür ist der Recovery-Manager zuständig?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.848 · Claude*
 
-Der Recovery-Manager ist dafür zuständig, dass das System nach einem Fehler, zum Beispiel einem Stromausfall, wieder in einen korrekten Zustand zurückkehren kann. Er protokolliert alle Änderungen und sorgt dafür, dass entweder alles gespeichert oder alles zurückgesetzt wird, falls etwas schiefläuft [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6]. Dabei arbeitet er mit dem Transaktionsmanager zusammen, der sicherstellt, dass zusammenhängende Befehle vollständig oder gar nicht ausgeführt werden [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
+Der Recovery-Manager ist dafür zuständig, dass das System nach einem Fehler, etwa einem Stromausfall, wieder in einen korrekten Zustand zurückkehrt. Er protokolliert alle Änderungen und sorgt dafür, dass entweder alles gespeichert oder alles zurückgesetzt wird, falls etwas schiefläuft [Grundlegende Definitionen, 00:06:31 - 00:06:41, Folie 6]. Er arbeitet damit eng mit dem Transaktionsmanager zusammen, der sicherstellt, dass zusammenhängende Befehle vollständig und korrekt ausgeführt werden. Wenn nur ein Teil der Befehle funktioniert hat, wird alles rückgängig gemacht [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
 
 ## 4. Was macht der Lock-Manager in einem DBMS?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.908 · Claude*
 
-Der Lock-Manager sorgt dafür, dass mehrere Nutzer oder Programme nicht gleichzeitig dieselben Daten ändern. Dazu vergibt er Sperren (Locks), um Kollisionen zu vermeiden [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
+Der Lock-Manager sorgt dafür, dass mehrere Nutzer oder Programme nicht gleichzeitig dieselben Daten ändern. Dazu vergibt er Sperren, um Kollisionen zu vermeiden [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
 
-Er ist eine Komponente, die neben dem Transaktionsmanager auf der Seite der Mengenzugriffe liegt und damit den parallelen Zugriff auf die Datenbank koordiniert [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
+Er gehört zusammen mit dem Transaktionsmanager zu den Zusatzmodulen im DBMS-Aufbau. Während der Transaktionsmanager überwacht, dass zusammenhängende Befehle vollständig und korrekt ausgeführt werden, verhindert der Lock-Manager gleichzeitige Änderungskonflikte [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
 
 ## 5. Was ist ein Skalarwert?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.842 · Claude*
 
-Ein Skalarwert ist ein konkreter, einzelner Wert in einem bestimmten Feld bzw. der Wert eines Attributs in einem Tupel, z. B. der Vorname „Anna“ [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7]. Ein Tupel ist dabei eine Zeile einer Tabelle, also ein Datensatz, und ein Attribut die zugehörige Spalte [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7].
+Ein Skalarwert ist ein konkreter, einzelner Wert in einem bestimmten Feld eines Tupels, also der Wert eines Attributs in einer Zeile. Als Beispiel wird der Vorname „Anna“ genannt [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7]. Im Folientext wird der Skalarwert als „Wert eines Attributes in einem Tupel“ beschrieben [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7].
 
-Die Vorlesungsausschnitte zu Mengen, Zahlen und algebraischen Strukturen [LinADI 1a, 00:01:54 - 00:02:55] enthalten dagegen keine Erklärung des Begriffs „Skalarwert“ im Sinne von Datenbanken.
+Zum Wertebereich: Der Wertebereich legt fest, welche Art von Werten ein Attribut annehmen darf, etwa Zahlen, Texte oder Datumsangaben. Der Skalarwert ist dann der konkrete Eintrag innerhalb dieses Bereichs [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7].
 
 ## 6. Welche Grundoperationen gibt es in der Relationenalgebra?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.876 · Claude*
 
-Laut den Vorlesungsausschnitten besteht ein übliches minimales System der Relationenalgebra aus sechs Grundoperationen: Projektion, Selektion, Kreuzprodukt, Vereinigung, Differenz und Umbenennung [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+In der Relationenalgebra gibt es sechs Grundoperationen, die ein übliches minimales System bilden [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8]:
 
-Kurz erklärt:
-- **Projektion**: Auswahl bestimmter Spalten [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
-- **Selektion**: Auswahl bestimmter Zeilen, die einem Kriterium entsprechen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
-- **Kreuzprodukt**: Kombination aller möglichen Zeilenpaare aus zwei Tabellen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
-- **Vereinigung** und **Differenz**: Vergleich von Tabellen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
-- **Umbenennung**: Änderung von Tabellen- oder Attributnamen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Projektion**: Auswahl bestimmter Spalten einer Tabelle [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Selektion**: Auswahl der Zeilen, die einem Kriterium entsprechen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Kreuzprodukt**: Kombination aller möglichen Zeilenkombinationen zweier Tabellen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Vereinigung**: Zusammenfassung zweier Tabellen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Differenz**: Vergleich zweier Tabellen, bei dem Zeilen der einen Tabelle entfernt werden, die in der anderen vorkommen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Umbenennung**: Änderung der Namen von Tabellen oder Attributen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
 
-Die Ausschnitte erläutern die Operationen nur kurz und gehen nicht auf ihre formalen Definitionen oder Schreibweisen ein; dazu finden sich in den bereitgestellten Ausschnitten keine Angaben.
+Die Vorlesungsausschnitte erklären die Operationen nur kurz. Die genaue formale Definition der Differenz und der Vereinigung, also welche Voraussetzungen die Tabellen erfüllen müssen, wird in den Ausschnitten nicht behandelt.
 
 ## 7. Warum leben Datenmodelle länger als Programme?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.913 · Claude*
 
-Datenmodelle leben länger als Programme, weil Daten auch dann weiter genutzt werden, wenn die Software, die sie einst verarbeitet hat, ersetzt wird. Daher sollten Daten grundsätzlich allen Anwendungen zur Verfügung stehen, die sie benötigen, und nicht nur einer bestimmten IT-Anwendung gehören. Die Kernaussage lautet: „Daten sind stabil, Funktionen sind es nicht.“ [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10]
+Datenmodelle leben in der Regel länger als Programme, weil Daten auch dann weiter genutzt werden, wenn die Software, die sie einst verarbeitet hat, ersetzt wird. Deshalb sollten Daten grundsätzlich allen Anwendungen zur Verfügung stehen, die sie benötigen, und nicht nur einer bestimmten IT-Anwendung gehören. Man sagt daher: „Daten sind stabil, Funktionen sind es nicht.“ [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10]
 
-Die Vorlesungsausschnitte gehen auf die Gründe für die längere Lebensdauer nicht weiter ein, sodass nicht erläutert wird, warum genau Funktionen und Prozesse schneller veralten als Daten.
+Dazu passt auch der Zweck der Datenmodellierung: Sie dient der eindeutigen Spezifikation der Objekte, ihrer Attribute und Zusammenhänge in einem Informationssystem, woraus letztlich einsatzfähige Datenbestände entstehen. [Grundlegende Definitionen, 00:08:37 - 00:09:18, Folie 9]
 
 ## 8. Was passiert in der Designphase mit dem logischen Modell?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.872 · Claude*
 
-In der Designphase wird das konzeptuelle Modell in ein logisches Datenbankmodell überführt. Dabei werden technische Details ergänzt, etwa wie die Daten gespeichert werden, welche Feldlängen erlaubt sind und welche Datentypen verwendet werden [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12]. Das logische Modell muss dabei den Regeln des gewählten Datenbankmodells entsprechen, in der Regel dem relationalen Modell mit Tabellen, Spalten und Schlüsseln [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12]. Diese Phase wird auch als Designphase bezeichnet und entspricht dem technischen Modell in der UML [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12].
+In der Designphase wird das konzeptuelle Modell in ein logisches Datenbankmodell überführt. Dabei kommen technische Details hinzu, etwa wie die Daten gespeichert werden, welche Feldlängen erlaubt sind und welche Datentypen verwendet werden [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12]. Das logische Modell muss den Regeln des gewählten Datenbankmodells entsprechen, in der Regel dem relationalen Modell mit Tabellen, Spalten und Schlüsseln [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12]. Diese Phase wird auch Designphase genannt [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12].
+
+Im Vergleich zur UML entspricht sie dem technischen Modell der Design-Phase (OOD) [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12].
+
+Erst im dritten Schritt wird das logische Modell mit einem konkreten Datenbanksystem umgesetzt, etwa in SQL, und ergibt das physische Datenbankschema [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12].
 
 ## 9. Wer standardisiert SQL?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.888 · Claude*
 
-Die Sprache SQL wird von einem gemeinsamen Gremium von ISO und IEC standardisiert, unter Mitwirkung nationaler Normungsgremien wie ANSI oder DIN [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16]. Im Transkript wird dieses Gremium etwas vereinfacht als „internationales Gremium, darunter die ISO und die DIN“ beschrieben [Grundlegende Definitionen, 00:13:17 - 00:13:44, Folie 15]. Die Folie ist hier genauer, weshalb sie maßgeblich ist.
+Die Sprache SQL wird von einem gemeinsamen Gremium von ISO und IEC standardisiert, unter Mitwirkung nationaler Normungsgremien wie ANSI oder DIN [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16]. Im Transkript wird dieses Gremium als „internationales Gremium, darunter die ISO und die DIN“ beschrieben, wobei die Folie die genaue Zusammensetzung angibt [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16].
 
-Ziel der Standardisierung ist, die Anwendungen unabhängig vom eingesetzten DBMS zu machen. Fast alle gängigen Datenbanksysteme unterstützen SQL, allerdings in unterschiedlichem Umfang und mit leicht abweichenden Dialekten [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16].
+Die Standardisierung soll dazu führen, dass Anwendungen möglichst unabhängig vom eingesetzten DBMS sind. Fast alle gängigen Datenbanksysteme unterstützen SQL, allerdings in unterschiedlichem Umfang und mit leicht voneinander abweichenden Dialekten [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16].
 
 ## 10. Wofür steht die Abkürzung CRUD?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.879 · Claude*
 
-CRUD steht für die vier grundlegenden Operationen persistenter Speicher: **C**reate (Datensatz anlegen), **R**ead (Datensatz auslesen), **U**pdate (Datensatz aktualisieren) und **D**elete (Datensatz löschen) [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17].
+CRUD steht für die vier grundlegenden Operationen persistenter Speicher: **C**reate, **R**ead, **U**pdate und **D**elete. Create bedeutet das Anlegen eines Datensatzes, Read das Auslesen, Update das Aktualisieren und Delete das Löschen [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17].
 
-Vielfach werden diese Operationen über eine Persistenz-Schicht umgesetzt, die die relationale Repräsentation der Informationen auf eine objektorientierte Ebene hebt [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17].
-
-Alle CRUD-Aktionen starten in der Benutzungsoberfläche, durchlaufen die logischen Ebenen der Anwendung und werden schließlich in der untersten Schicht, der Persistenz-Schicht, tatsächlich ausgeführt, da nur dort der direkte Zugriff auf die Datenbank erfolgt [Grundlegende Definitionen, 00:14:55 - 00:15:36, Folie 18].
+Häufig werden diese Operationen über eine Persistenz-Schicht umgesetzt, die die relationale Repräsentation der Informationen auf eine objektorientierte Ebene hebt [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17]. Alle CRUD-Aktionen starten in der Benutzungsoberfläche, durchlaufen die logischen Ebenen der Anwendung und werden schließlich in der Persistenz-Schicht tatsächlich ausgeführt, da nur dort der direkte Datenbankzugriff erfolgt [Grundlegende Definitionen, 00:14:55 - 00:15:36, Folie 18].
 
 ## 11. Wer hat das ER-Modell erfunden und wann?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.905 · Claude*
 
-Das ER-Modell wurde 1976 von Peter Chen vorgestellt; die Chen-Notation ist die klassische Form davon [Datenmodellierung mit ERD, 00:00:57 - 00:01:46, Folie 3]. Die Beschreibungsmittel für Generalisierung und Aggregation führte Smith 1977 ein, und Ende der 1980er Jahre folgten Weiterentwicklungen durch Wong und Katz [Datenmodellierung mit ERD, 00:00:57 - 00:01:46, Folie 3].
+Das ursprüngliche E/R-Modell wurde 1976 von Peter Chen vorgestellt; man spricht hier auch von der Chen-Notation [Datenmodellierung mit ERD, 00:00:57 - 00:01:46, Folie 3]. Die Beschreibungsmittel für Generalisierung und Aggregation wurden 1977 von Smith eingeführt, und Ende der 1980er Jahre folgten Weiterentwicklungen durch Wong und Katz [Datenmodellierung mit ERD, 00:00:57 - 00:01:46, Folie 3].
 
 ## 12. Was ist ein Schlüsselkandidat?
 
-*stoff · Fundstelle richtig · Ähnlichkeit 0.877 · Claude*
+*stoff · Fundstelle richtig · Ähnlichkeit 0.876 · Claude*
 
-Ein Schlüsselkandidat ist ein Attribut oder eine Attributkombination, die einen Datensatz eindeutig identifiziert. Er wäre prinzipiell in der Lage, einen Primärschlüssel zu bilden. In einer Tabelle gibt es oft mehrere gültige Schlüsselkandidaten, von denen man dann genau einen als Primärschlüssel auswählt [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
+Ein Schlüsselkandidat ist ein Attribut oder eine Attributkombination, die einen Datensatz eindeutig identifiziert. Er ist grundsätzlich geeignet, einen Primärschlüssel zu bilden. In einer Tabelle gibt es oft mehrere Schlüsselkandidaten, von denen einer als Primärschlüssel gewählt wird [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
 
-Ein Beispiel: In einer Tabelle Mitarbeiter wären sowohl die Mitarbeiternummer als auch der Name prinzipiell Schlüsselkandidaten. In der Praxis wählt man jedoch die Mitarbeiternummer als Primärschlüssel, da zwei Mitarbeiter denselben Namen haben könnten [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
+Beispiel: In der Entität Mitarbeiter sind sowohl die Mitarbeiternummer als auch die Kombination aus Namen mögliche Schlüsselkandidaten. In der Praxis wählt man die Mitarbeiternummer als Primärschlüssel, weil zwei Mitarbeiter denselben Namen tragen können [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
+
+Ein Primärschlüssel ist dabei eine minimale, eindeutige Attributkombination, und man legt sich auf genau einen fest [Datenmodellierung mit ERD, 00:03:53 - 00:04:32, Folie 6].
 
 ## 13. Wie bildet man eine N:M-Beziehung in Tabellen ab?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.873 · Claude*
 
-Eine N:M-Beziehung lässt sich in relationalen Datenbanken nicht direkt abbilden. Stattdessen wird eine separate Verknüpfungstabelle (Verbindungstabelle) angelegt [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
+Eine N:M-Beziehung lässt sich in relationalen Datenbanken nicht direkt abbilden. Sie wird über eine separate Verbindungstabelle (Verknüpfungsrelation) realisiert [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14]. Diese Tabelle enthält als Fremdschlüssel die Primärschlüssel der beiden beteiligten Tabellen R und S [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17]. Beide Fremdschlüssel zusammen bilden den zusammengesetzten Primärschlüssel der Verbindungstabelle [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14]. Die Verbindungstabelle kann zusätzlich beziehungsspezifische Attribute enthalten, etwa ein Anmelddatum oder eine Rollenbezeichnung [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
 
-Dabei gilt Folgendes:
+Ein Sonderfall ist die reflexive N:M-Beziehung, bei der eine Tabelle mit sich selbst in Beziehung steht. Hier enthält die Verbindungstabelle zwei Fremdschlüssel, die beide auf dieselbe Tabelle verweisen, wie im Beispiel der Tabelle IstChefVon mit Vorgesetzter und Untergebener [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
 
-- Die Verknüpfungstabelle enthält als Fremdschlüssel die Primärschlüssel beider beteiligten Tabellen R und S [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
-- Diese beiden Fremdschlüssel bilden zusammen den zusammengesetzten Primärschlüssel der Verknüpfungstabelle [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
-- Die Verknüpfungstabelle kann zusätzlich beziehungsspezifische Attribute enthalten, etwa ein Anmelde datum oder eine Rollenbezeichnung [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
-
-Daraus ergibt sich, dass eine N:M-Beziehung technisch aus zwei 1:N-Beziehungen besteht, nämlich jeweils von R bzw. S zur Verknüpfungstabelle [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
-
-Bei einer reflexiven N:M-Beziehung, bei der eine Tabelle mit sich selbst verknüpft ist (z. B. „ist Vorgesetzter von“ in einer Personaltabelle), verweisen beide Fremdschlüssel der Verknüpfungstabelle auf dieselbe Tabelle [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
+Die Vorlesungsausschnitte gehen nicht darauf ein, wie die Verbindungstabelle konkret per SQL definiert wird.
 
 ## 14. Was ist eine reflexive Beziehung?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.863 · Claude*
 
-Eine reflexive Beziehung liegt vor, wenn eine N:M-Beziehung innerhalb derselben Tabelle besteht [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18]. Da sich die Datensätze einer Tabelle dann selbst zuordnen, benötigt man in relationalen Datenbanken eine eigene Verknüpfungstabelle. Diese enthält zwei Fremdschlüssel, die beide auf dieselbe Tabelle verweisen [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
+Eine reflexive Beziehung liegt vor, wenn eine N:M-Beziehung innerhalb derselben Tabelle besteht. In relationalen Datenbanken wird sie über eine eigene Verknüpfungstabelle modelliert, die zwei Fremdschlüssel enthält, die beide auf dieselbe Tabelle verweisen. [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18]
 
-Beispiel aus der Vorlesung: Um die Beziehung „IstVorgesetzterVon“ in der Personaltabelle abzubilden, wird eine Tabelle „IstChefVon“ mit den Spalten Vorgesetzter und Untergebener eingeführt. Beide verweisen auf die Personalnummer. Der zusammengesetzte Primärschlüssel besteht aus der Kombination dieser beiden Spalten [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
+Als Beispiel dient die Beziehung „IstVorgesetzterVon“ in der Tabelle Personal: Die Tabelle IstChefVon enthält die Spalten Vorgesetzter und Untergebener, die beide als Fremdschlüssel auf die Personalnummer verweisen. Der zusammengesetzte Primärschlüssel dieser Tabelle besteht aus der Kombination von Vorgesetzter und Untergebener. [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18]
+
+Allgemein gilt für N:M-Beziehungen, dass sie nur über eine Verbindungstabelle realisiert werden können, deren Primärschlüssel aus den beiden Fremdschlüsseln gebildet wird. [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14]
 
 ## 15. Woran erkennt man eine schwache Entität?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.901 · Claude*
 
-Eine schwache Entität erkennt man daran, dass sie nicht allein durch ihre eigenen Attribute identifiziert werden kann. Sie benötigt einen Fremdschlüssel, der auf den Primärschlüssel der übergeordneten starken Entität verweist. Zusammen mit ihren eigenen Attributen bildet dieser Fremdschlüssel den Primärschlüssel der schwachen Entität [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
+Eine schwache Entität erkennt man daran, dass sie nicht allein durch ihre eigenen Attribute identifiziert werden kann. Sie benötigt einen Fremdschlüssel, der auf den Primärschlüssel der starken Entität verweist, und bildet gemeinsam mit diesem und den eigenen Attributen einen zusammengesetzten Primärschlüssel [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
 
-Im Diagramm wird die schwache Entität durch eine doppelte Umrahmung dargestellt [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
+Im ER-Diagramm wird sie durch eine doppelte Umrahmung dargestellt. Die Verbindung zur starken Entität ist existenziell notwendig: Die schwache Entität kann ohne die zugehörige starke Entität nicht existieren [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
 
-Außerdem kann eine schwache Entität nicht ohne die zugehörige starke Entität existieren. Die Beziehung ist daher existenziell notwendig. Dieser Zusammenhang ähnelt der Komposition oder einer Vererbungshierarchie in der Objektorientierung [Datenmodellierung mit ERD, 00:17:35 - 00:17:55, Folie 20].
+Dieses Verhältnis ähnelt der Komposition in der objektorientierten Modellierung, bei der ein Teil nur zusammen mit seinem Ganzen bestehen kann, oder einer Vererbungshierarchie, bei der die Unterklasse ohne die Oberklasse keinen Sinn ergibt [Datenmodellierung mit ERD, 00:17:35 - 00:17:55, Folie 20].
 
 ## 16. Was ist die Krähenfuß-Notation?
 
-*stoff · Fundstelle richtig · Ähnlichkeit 0.871 · Claude*
+*stoff · Fundstelle richtig · Ähnlichkeit 0.872 · Claude*
 
-Die Krähenfuß-Notation ist die Martin-Notation zur Darstellung von ER-Diagrammen. Sie wird als weit verbreitete Werkzeug-Diagramm-Sprache im Information Engineering eingesetzt und verwendet spezielle grafische Elemente für Beziehungstypen und Kardinalitäten. Ein Krähenfuß steht für „viele“, ein senkrechter Strich für „genau 1“ und ein kleiner Kreis für „optional“ [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22]; [Datenmodellierung mit ERD, 00:20:34 - 00:21:27, Folie 24]. Ein Beispiel ist die Beziehung „Person geboren in Ort“, bei der die Kardinalitäten an den Linien abzulesen sind [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23].
+Die Krähenfuß-Notation ist eine Notation zur Darstellung von Datenmodellen in Entity-Relationship-Diagrammen. Sie wird auch als Martin-Notation bezeichnet und ist weit verbreitet im Bereich des Information Engineering [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22].
+
+Sie verwendet spezielle grafische Elemente zur Darstellung von Kardinalitäten: Ein kleiner Kreis steht für „optional", ein senkrechter Strich für „genau 1" und ein Krähenfuß für „viele" [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23]. Beziehungstypen und Kardinalitäten werden damit visuell am Ende der Verbindungslinien zwischen den Entitäten dargestellt.
+
+Die Vorlesung nennt die Krähenfuß-Notation als eine von mehreren Alternativen zur Chen-Notation, neben UML-Klassendiagrammen, IDEF1X, der Bachman-Notation und der Min-Max-Notation [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22]. Zu Details der Krähenfuß-Darstellung, etwa der genauen Symbolik an den Linienenden, enthalten die Ausschnitte nur den oben genannten Überblick.
 
 ## 17. Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?
 
@@ -155,119 +160,108 @@ Die Krähenfuß-Notation ist die Martin-Notation zur Darstellung von ER-Diagramm
 
 Damit in MariaDB eine Verknüpfung zwischen Tabellen hergestellt werden kann, müssen laut Vorlesung folgende Voraussetzungen erfüllt sein:
 
-- **Primärschlüssel in der Zieltabelle:** Die Zieltabelle muss einen Primärschlüssel besitzen [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
-- **Fremdschlüssel in der Quelltabelle:** Die Spalte in der verknüpfenden Tabelle (Quelltabelle) muss als Fremdschlüssel ausgewiesen sein [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
-- **Indizierte Spalten:** Beide miteinander zu verknüpfenden Spalten müssen indiziert sein. Nur dann lassen sich Beziehungen effizient herstellen und performant abfragen [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
+- In der Zieltabelle muss ein Primärschlüssel definiert sein [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
+- Die Spalte in der verknüpfenden Quelltabelle muss als Fremdschlüssel ausgewiesen sein [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
+- Beide miteinander zu verknüpfenden Spalten müssen indiziert sein [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
 
-Erst wenn diese Bedingungen erfüllt sind, lässt sich im Designer von phpMyAdmin über „Erzeuge Verknüpfung" eine Beziehung manuell einrichten [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
+Nur unter diesen Bedingungen lassen sich Beziehungen effizient herstellen und performant abfragen. Erfüllt die Tabellenstruktur diese Voraussetzungen, kann im Designer über „Erzeuge Verknüpfung“ eine Beziehung manuell angelegt werden [Datenmodellierung mit ERD, 00:21:53 - 00:23:06, Folie 27].
 
 ## 18. Was ist der Unterschied zwischen NO ACTION und RESTRICT?
 
-*stoff · Fundstelle richtig · Ähnlichkeit 0.930 · Claude*
+*stoff · Fundstelle richtig · Ähnlichkeit 0.933 · Claude*
 
-Laut den Vorlesungsausschnitten beziehen sich beide Optionen ausschließlich auf Primärschlüssel, die in anderen Tabellen als Fremdschlüssel verwendet werden, und beide verhindern im Ergebnis eine Löschung oder Änderung, wenn dadurch eine Fremdschlüsselbeziehung verletzt würde [Datenmodellierung mit ERD, 00:25:26 - 00:26:22, Folie 31].
+Beide Optionen beziehen sich ausschließlich auf Primärschlüssel, die in anderen Tabellen als Fremdschlüssel verwendet werden, und beide verhindern eine Löschung oder Änderung, wenn dadurch eine Fremdschlüsselbeziehung verletzt würde [Datenmodellierung mit ERD, 00:25:26 - 00:26:22, Folie 31].
 
-Der Unterschied liegt im Zeitpunkt der Prüfung:
-- **NO ACTION** prüft die referenzielle Integrität erst nach Abschluss der SQL-Anweisung [Datenmodellierung mit ERD, 00:25:26 - 00:26:22, Folie 31].
-- **RESTRICT** nimmt diese Prüfung dagegen unmittelbar beim Ausführen der Anweisung vor [Datenmodellierung mit ERD, 00:25:26 - 00:26:22, Folie 31].
-
-Die beiden Aktionen gehören zu den Einstellungen für ON DELETE und ON UPDATE bei Fremdschlüsseln [Datenmodellierung mit ERD, 00:23:06 - 00:23:58, Folie 28].
+Der Unterschied liegt im Zeitpunkt der Prüfung: Bei NO ACTION wird die referenzielle Integrität erst nach Abschluss der SQL-Anweisung geprüft. RESTRICT nimmt diese Prüfung dagegen unmittelbar beim Ausführen der Anweisung vor [Datenmodellierung mit ERD, 00:25:26 - 00:26:22, Folie 31].
 
 ## 19. Was bewirkt ON UPDATE CASCADE?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.878 · Claude*
 
-ON UPDATE CASCADE bewirkt: Wird in der Elterntabelle der Inhalt eines Feldes geändert, das in der Kindtabelle als Fremdschlüssel definiert ist, werden die Fremdschlüsselwerte in der Kindtabelle automatisch angepasst. So bleibt die Verknüpfung erhalten und es entstehen keine verwaisten Einträge [Datenmodellierung mit ERD, 00:23:59 - 00:24:38, Folie 29]. Die Option wird beim Anlegen des Fremdschlüssels festgelegt, und ON UPDATE legt fest, was bei einer Änderung eines Primärschlüssels in der Elterntabelle passieren soll [Datenmodellierung mit ERD, 00:23:06 - 00:23:58, Folie 28].
+ON UPDATE CASCADE bewirkt, dass Änderungen des Werts eines Feldes in der Elterntabelle, das als Fremdschlüssel in der Kindtabelle definiert ist, automatisch auf die Kindtabelle übertragen werden. Die Fremdschlüsselwerte dort werden also ebenfalls angepasst [Datenmodellierung mit ERD, 00:23:59 - 00:24:38, Folie 29]. Dadurch bleiben die Verknüpfungen zwischen den Tabellen konsistent und es entstehen keine verwaisten Einträge, was zur Wahrung der referenziellen Integrität beiträgt [Datenmodellierung mit ERD, 00:24:38 - 00:25:26, Folie 30].
+
+Dazu habe ich in den Vorlesungen nichts gefunden, was über diesen Zusammenhang hinausgeht.
 
 ## 20. Was ist das Ziel der Normalisierung?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.864 · Claude*
 
-Das Ziel der Normalisierung ist es, eine Tabellenstruktur zu schaffen, die keine vermeidbaren Redundanzen mehr enthält.
+Das Ziel der Normalisierung ist es, eine Tabellenstruktur zu schaffen, die keine vermeidbaren Redundanzen mehr enthält. Dazu werden die Attribute (Tabellenspalten) gemäß bestimmter Normalisierungsregeln auf mehrere logisch getrennte Relationen (Tabellen) aufgeteilt [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
-Dazu werden die Attribute (Tabellenspalten) gemäß bestimmter Normalisierungsregeln auf mehrere logisch getrennte Relationen (Tabellen) aufgeteilt [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
+Der Hintergrund: Werden Daten mehrfach gespeichert, können sie bei Änderungen inkonsistent, nur teilweise oder unvollständig aktualisiert werden. Solche Datenbank-Anomalien führen zu veralteten oder widersprüchlichen Informationen. Außerdem belegt mehrfache Speicherung unnötig Speicherplatz [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
-Der Hintergrund: Bei redundanten Daten können Änderungen dazu führen, dass die mehrfach gespeicherten Informationen inkonsistent, unvollständig oder veraltet sind. Man spricht dann von Datenbank-Anomalien. Außerdem belegt die mehrfache Speicherung derselben Daten unnötig Speicherplatz [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
-
-Als Nebeneffekt entsteht eine größere Anzahl an Tabellen, die über Primär- und Fremdschlüssel verbunden sind. Das macht Suchanfragen komplexer, wird aber in Kauf genommen, weil die Struktur konsistenter und wartbarer ist [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23].
+Die Normalisierung hat also vor allem den Zweck, Redundanzen zu vermeiden und dadurch Anomalien zu verhindern. Der Preis dafür ist eine größere Anzahl von Tabellen, die über Primär- und Fremdschlüssel verbunden sind, was Suchanfragen komplexer macht [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23].
 
 ## 21. Wann ist eine Tabelle in der ersten Normalform?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.893 · Claude*
 
-Eine Tabelle ist in der ersten Normalform (1NF), wenn alle Informationen atomar vorliegen, d. h. jede Information eine eigene Spalte bekommt und jedes Datenfeld nur einen einzelnen, unteilbaren Wert enthält [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6]. Keine Listen in einer Zelle und keine zusammengesetzten Felder sind erlaubt.
+Eine Tabelle befindet sich in der ersten Normalform (1NF), wenn alle Informationen in ihr atomar vorliegen. Das bedeutet, dass jede Information eine eigene Tabellenspalte bekommt und keine Datenfelder mehr zusammengesetzte Werte oder Listen enthalten [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6].
 
-Ein Beispiel: Eine Kundenanschrift wie „Gartenweg 3, 50667 Köln“ wird in getrennte Spalten für Straße, Hausnummer, Postleitzahl und Ort aufgeteilt. Ebenso wird der Name in Vorname und Nachname getrennt [Normalisierung und Normalformen, 00:04:29 - 00:05:44, Folie 8].
+Beispiel: Ein zusammengesetztes Adressfeld wird in Straße, Hausnummer, Postleitzahl und Ort aufgeteilt. Ebenso wird ein Name in Vorname und Nachname getrennt [Normalisierung und Normalformen, 00:04:29 - 00:05:44, Folie 8].
+
+Die 1NF ist die Voraussetzung für die weiteren Normalisierungsstufen, insbesondere für die zweite Normalform [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9].
 
 ## 22. Was ist eine partielle Abhängigkeit?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.817 · Claude*
 
-Eine partielle Abhängigkeit liegt vor, wenn ein Nicht-Schlüssel-Attribut nur von einem Teil eines zusammengesetzten Primärschlüssels abhängt, nicht vom gesamten Schlüssel. Sie verletzt die zweite Normalform. Ist sie vorhanden, muss die Tabelle weiter zerlegt werden, damit jede Information dort liegt, wo sie logisch hingehört, und Redundanzen vermieden werden [Normalisierung und Normalformen, 00:06:04 - 00:06:37, Folie 10]. Dabei wird auch erklärt, dass die zweite Normalform verlangt, dass jedes Nicht-Schlüssel-Attribut vollständig vom gesamten Primärschlüssel abhängt; besteht der Schlüssel etwa aus zwei Spalten, dürfen die übrigen Spalten nicht nur von einer davon abhängen [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9].
+Eine partielle Abhängigkeit liegt vor, wenn ein Nicht-Schlüssel-Attribut nur von einem Teil eines zusammengesetzten Primärschlüssels abhängt, nicht aber vom vollen Schlüssel. Die Tabelle muss dann weiter zerlegt werden. Dies verletzt die zweite Normalform (2NF), die verlangt, dass jedes Nicht-Schlüssel-Attribut vom vollständigen Primärschlüssel abhängt [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Wichtig ist dabei: Ein Primärschlüssel kann aus mehreren Attributen bestehen, und sobald Abhängigkeiten nur von einem Teil des Schlüssels bestehen, wird die Tabelle weiter zerlegt [Normalisierung und Normalformen, 00:06:04 - 00:06:37, Folie 10]. Dadurch werden Redundanzen vermieden und jede Information liegt dort, wo sie logisch hingehört.
 
 ## 23. Was versteht man unter einer transitiven Abhängigkeit?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.870 · Claude*
 
-Eine transitive Abhängigkeit liegt vor, wenn ein Nicht-Schlüsselattribut nicht direkt vom Primärschlüssel abhängt, sondern über ein anderes Nicht-Schlüsselattribut. Sie verletzt die dritte Normalform (3NF).
+Eine transitive Abhängigkeit liegt vor, wenn ein Nichtschlüssel-Attribut nicht direkt vom Primärschlüssel abhängt, sondern über ein anderes Nichtschlüssel-Attribut. Sie verletzt die dritte Normalform.
 
-Ein Beispiel aus den Vorlesungen: In der Tabelle Kunde hängt die Frage, ob ein Name oder ein Firmenname eingetragen ist, nicht von der Kundennummer ab, sondern vom Kundentyp. Der Kundentyp bestimmt also, welches Attribut relevant ist [Normalisierung und Normalformen, 00:10:43 - 00:11:15, Folie 18]. Die Lösung besteht darin, die Abhängigkeit aufzulösen, indem man spezialisierte Tabellen wie Privatkunde und Geschäftskunde einführt, die über die Kundennummer verbunden sind [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19].
+Beispiel aus der Vorlesung: In der Kundentabelle hängt die Frage, ob ein Name oder ein Firmenname gespeichert wird, nicht direkt von der Kundennummer ab, sondern vom Kundentyp. Der Kundentyp bestimmt also, welches Attribut relevant ist. Die Auflösung besteht darin, Privatkunde und Geschäftskunde in eigene Tabellen auszulagern, die über die Kundennummer verbunden sind [Normalisierung und Normalformen, 00:10:43 - 00:11:15, Folie 18] und [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19].
 
-Eine ähnliche Situation zeigt sich bei den Adressdaten: Straße, Hausnummer, PLZ und Ort hängen nicht vom Primärschlüssel ab, sondern bilden ein eigenes Datenobjekt. Deshalb wird eine zentrale Adress-Tabelle eingeführt, auf die Kunde und Lieferant über eine Adress-ID verweisen [Normalisierung und Normalformen, 00:11:46 - 00:12:11, Folie 20] [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
-
-Zwischen PLZ und Ort besteht zudem eine weitere Abhängigkeit, die sich durch eine separate PLZ-Ort-Tabelle auflösen lässt. Diese Feinoptimierung geht über die klassische 3NF hinaus [Normalisierung und Normalformen, 00:12:37 - 00:13:07, Folie 22].
+Ein weiteres Beispiel sind die Adressdaten: Sie bilden ein eigenes Datenobjekt, tauchen gebündelt in mehreren Tabellen auf und führen zu Redundanz. Abhilfe schafft eine zentrale Adresstabelle, auf die Kunde und Lieferant über eine Adress-ID verweisen [Normalisierung und Normalformen, 00:11:46 - 00:12:11, Folie 20] und [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
 
 ## 24. Warum lagert man Adressen in eine eigene Tabelle aus?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.862 · Claude*
 
-Man lagert Adressen in eine eigene Tabelle aus, um Redundanzen zu vermeiden und die dritte Normalform (3NF) zu erfüllen.
+Adressen werden in eine eigene Tabelle ausgelagert, weil sie sonst mehrfach gespeichert würden und dadurch Redundanz entsteht. Die Adressfelder Straße, Hausnummer, PLZ und Ort tauchen bei Kunden und Lieferanten gleichermaßen auf, sind aber nicht direkt vom jeweiligen Primärschlüssel abhängig, sondern bilden ein eigenes Datenobjekt [Normalisierung und Normalformen, 00:11:46 - 00:12:11, Folie 20].
 
-Die Adressdaten (Straße, Hausnummer, PLZ, Ort) tauchen bei Kunden und Lieferanten gleichermaßen auf. Sie hängen nicht direkt vom Primärschlüssel der jeweiligen Tabelle ab, sondern bilden ein eigenes Datenobjekt. Dadurch treten dieselben Daten mehrfach auf, was zu Redundanz und damit zu einer Verletzung der 3NF führt [Normalisierung und Normalformen, 00:11:46 - 00:12:11, Folie 20].
+Die Auslagerung hat dabei folgende Wirkung:
+- Kunde und Lieferant verweisen nur noch auf eine Adress-ID. Jede Adresse wird damit nur einmal gespeichert [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
+- Alle Informationen hängen direkt vom Primärschlüssel ab, wie es die dritte Normalform verlangt [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
+- Ändert sich eine Adresse, muss sie nur an einer Stelle angepasst werden. Das verhindert Datenbank-Anomalien, also veraltete oder widersprüchliche Daten [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
-Die Lösung ist eine zentrale Adress-Tabelle: Kunde und Lieferant verweisen nur noch über eine Adress-ID auf ihre Adresse. So wird jede Adresse nur einmal gespeichert, doppelte Daten werden vermieden und alle Informationen hängen direkt vom Primärschlüssel ab [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
-
-Dies verhindert außerdem Datenbank-Anomalien: Ändert sich eine Adresse, muss sie nur an einer Stelle angepasst werden, sodass keine widersprüchlichen Daten entstehen und Speicherplatz gespart wird [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
-
-Eine weitere Optimierung ist möglich: Da PLZ und Ort in fester Beziehung stehen, könnte man in der Adresstabelle nur die PLZ speichern und den Ort über eine separate PLZ-Ort-Tabelle verwalten. Das geht über die klassische 3NF hinaus, kann aber bei sehr großen Datenmengen sinnvoll sein [Normalisierung und Normalformen, 00:12:37 - 00:13:07, Folie 22].
+Zusätzlich wird Speicherplatz gespart, da dieselben Daten nicht mehrfach abgelegt werden [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
 ## 25. Welche Nachteile hat die Normalisierung?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.875 · Claude*
 
-Die Vorlesungsausschnitte nennen zwar Auswirkungen der Normalisierung, aber keine ausdrücklichen „Nachteile“. Die Normalisierung führt laut [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23] zu einer erhöhten Anzahl an Tabellen, die über Primär-/Fremdschlüssel miteinander verbunden sind. Die Folie stellt dabei die Frage, welche Auswirkung dies auf Suchanfragen hat. Das Transkript dieser Stelle beantwortet sie: Die Abfragen werden komplexer, weil mehr Tabellen über Schlüssel verknüpft werden müssen.
+Die Vorlesungsausschnitte nennen nur einen Nachteil der Normalisierung: Sie führt zu einer erhöhten Anzahl an Tabellen, die über Primär- und Fremdschlüssel miteinander verbunden sind. Das wirkt sich bei Suchanfragen auf den Datenbestand aus, weil die Abfragen dadurch komplexer werden [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23]. Dass Abfragen komplexer werden, wird auch im Transkript erwähnt [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23].
 
-Als Ausgleich nennt die Vorlesung die dritte Normalform: Sie bietet nach [Normalisierung und Normalformen, 00:10:08 - 00:10:43, Folie 17] einen guten Kompromiss, da sie Anomalien und Redundanzen verhindert und dennoch genügend Performance für SQL-Abfragen bietet.
-
-Welche Nachteile genau gemeint sind oder wie stark sie ins Gewicht fallen, wird in den bereitgestellten Ausschnitten nicht weiter behandelt. Insbesondere fehlen Aussagen zu Performance-Einbußen im Detail oder zu Strategien, um diese zu vermeiden.
+Ein Nachteil, der in den Ausschnitten nicht näher behandelt wird, ist die Frage nach konkreten Performance-Einbußen bei Abfragen. Die Ausschnitte betonen allerdings, dass die dritte Normalform einen guten Kompromiss zwischen Konsistenz, Effizienz und Performance bietet [Normalisierung und Normalformen, 00:10:08 - 00:10:43, Folie 17].
 
 ## 26. Was bedeutet Navigierbarkeit bei einer Assoziation?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.905 · Claude*
 
-Navigierbarkeit beschreibt die Richtung, in der eine Assoziation durchlaufen werden kann. Ist eine Assoziation von A nach B navigierbar, können Objekte von A auf Objekte von B zugreifen, aber nicht notwendigerweise umgekehrt [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Jeder solche Zugriff erfolgt über einen Methodenaufruf, daher muss ein A-Objekt eine Referenz auf ein B-Objekt besitzen [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
+Navigierbarkeit beschreibt die Richtung, in der eine Assoziation durchlaufen werden kann: Ein Objekt der Klasse A kann auf Objekte der Klasse B zugreifen, aber nicht notwendigerweise umgekehrt [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Jeder Zugriff erfolgt über einen Methodenaufruf, daher muss ein A-Objekt eine Referenz auf ein B-Objekt besitzen [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Die Referenz muss nicht ausgeprägt sein, sie kann auch null sein; das Kennen eines anderen Objekts ist damit bereits realisiert [Datenmodellierung mit UML, 00:03:20 - 00:04:00, Folie 8].
 
-Die Referenz muss nicht immer belegt sein, sie kann auch null sein. Die Kenntnis eines anderen Objekts ist damit bereits realisiert, etwa bei „Jedes Tier hat einen Namen“: Jedes Tier-Objekt besitzt bei seiner Erstellung eine Referenz „name“ auf ein String-Objekt [Datenmodellierung mit UML, 00:03:20 - 00:04:00, Folie 8].
-
-In der UML wird die Richtung durch Pfeile dargestellt. Ist eine Assoziation nur einseitig navigierbar, trägt die Gegenseite ein X; bei einer bidirektionalen Assoziation sind beide Richtungen navigierbar [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7; Transkript 00:02:26 - 00:03:20].
-
-Zur Frage, wie die Navigierbarkeit bei Assoziationsklassen oder mehrgliedrigen Assoziationen genau behandelt wird, finde ich in den bereitgestellten Ausschnitten keine Angaben.
+Die Richtung wird durch Pfeile dargestellt. Ist die Assoziation nur in eine Richtung navigierbar, wird auf der anderen Seite ein X am Pfeilende notiert. Ist sie bidirektional, können beide Objekte aufeinander zugreifen [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Ist die Navigierbarkeit nicht angegeben, trifft das Diagramm keine Aussage über die Zugriffsrichtung [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
 
 ## 27. Was ist eine Assoziationsklasse?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.877 · Claude*
 
-Eine Assoziationsklasse wird verwendet, wenn eine Assoziation zwischen zwei Klassen eigene Attribute besitzt. Diese Zusatzinformationen gehören weder zur einen noch zur anderen Klasse, sondern zur Verbindung selbst, und werden deshalb in einer eigenen Klasse hinterlegt, die die beiden Objekte miteinander verbindet [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
+Eine Assoziationsklasse ist eine eigene Klasse, die dann verwendet wird, wenn eine Assoziation zwischen zwei Klassen selbst Attribute besitzt. Die Zusatzinformationen gehören dann weder zur einen noch zur anderen Klasse, sondern zur Verbindung dazwischen, daher wird die Assoziation als eigene Klasse modelliert, die beide Klassen miteinander verbindet [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
 
-Beispiel: Ein Lieferant liefert ein Produkt zu einem individuellen Rabatt, der von der bestellten Menge abhängt. Dieser Rabatt gehört weder zum Lieferanten noch zum Produkt, sondern zur Beziehung zwischen beiden. Man modelliert ihn daher als Assoziationsklasse [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
+Das Beispiel aus der Vorlesung: Ein Lieferant liefert ein Produkt zu einem individuellen Rabatt, der von der bestellten Menge abhängt. Der Rabatt ist weder eine Eigenschaft des Lieferanten noch des Produkts, sondern der konkreten Beziehung zwischen beiden. Diese Beziehung (attributierte Assoziation) wird deshalb als Assoziationsklasse dargestellt [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
 
-In der UML wird eine solche Klasse über eine gestrichelte Linie mit der Assoziation verbunden; man spricht dann von einer attributierten Assoziation [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
+Zu den linearen Algebra-Themen, die in den Ausschnitten vorkommen, kann ich zu Ihrer Frage nichts sagen, da sie nicht zur Frage passen.
 
 ## 28. Wozu braucht man einen Diskriminator bei der Vererbung?
 
-*stoff · Fundstelle richtig · Ähnlichkeit 0.891 · Claude*
+*stoff · Fundstelle richtig · Ähnlichkeit 0.885 · Claude*
 
-Ein Diskriminator gibt bei der Vererbung das eindeutige Kriterium an, nach dem die Unterklassen unterschieden werden. Im Beispiel der Angestellten werden die Unterklassen einmal nach der Arbeitszeit (Vollzeit-/Teilzeitkraft) und einmal nach der Tätigkeit (z. B. Aushilfe) gebildet [Datenmodellierung mit UML, 00:05:45 - 00:06:17, Folie 13]. Dadurch vermeidet man, dass sich verschiedene Unterscheidungsmerkmale vermischen. Würden mehrere Kriterien ungeordnet kombiniert, entstünde eine fehleranfällige Mehrfachvererbung [Datenmodellierung mit UML, 00:05:45 - 00:06:17, Folie 13].
+Ein Diskriminator gibt an, nach welchem eindeutigen Kriterium die Vererbung unterschieden wird. Im Beispiel werden Angestellte einmal nach der Arbeitszeit (Vollzeitkraft, Teilzeitkraft, Aushilfe) und ein anderes Mal nach der Tätigkeit unterschieden [Datenmodellierung mit UML, 00:05:45 - 00:06:17, Folie 13]. Der Zweck ist, dass sich verschiedene Unterscheidungsmerkmale nicht überlagern. Ohne Diskriminator würden die Kriterien vermischt, was zu einer fehleranfälligen Mehrfachvererbung führen würde [Datenmodellierung mit UML, 00:05:45 - 00:06:17, Folie 13].
 
 ## 29. Was ist der Unterschied zwischen Aggregation und Komposition?
 
@@ -275,26 +269,24 @@ Ein Diskriminator gibt bei der Vererbung das eindeutige Kriterium an, nach dem d
 
 Bei beiden handelt es sich um eine Teil-Ganzes-Beziehung. Der Unterschied liegt in der Existenzabhängigkeit des Teils:
 
-- **Aggregation:** Das Teil kann auch ohne das Ganze existieren. Beispiele: Ein Punkt gehört zu beliebig vielen Dreiecken, kann aber auch allein existieren, und ein Rad kann einzeln gelagert sein, ohne an einem Auto montiert zu sein [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14; 00:07:10 - 00:07:28, Folie 15].
-- **Komposition:** Das Teil ist zwingend vom Ganzen abhängig. Wird das Ganze gelöscht, wird auch das Teil gelöscht. Beispiele: Eine Rechnung und ihre Rechnungspositionen, ein Haus und seine Räume [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14]. Ein Verzeichnis und seine Dateien sind ein weiteres Beispiel; wird das Verzeichnis gelöscht, verschwinden auch alle darin enthaltenen Dateien [Datenmodellierung mit UML, 00:07:32 - 00:07:56, Folie 16].
+- **Aggregation:** Das Teil kann auch ohne das Ganze existieren. Beispiele sind Student und Übungsgruppe [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14] sowie Punkt und Dreieck oder Rad und Auto [Datenmodellierung mit UML, 00:07:10 - 00:07:28, Folie 15].
+- **Komposition:** Das Teil ist zwingend vom Ganzen abhängig. Wird das Ganze gelöscht, wird auch das Teil gelöscht [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14]. Beispiele sind Haus und Raum sowie Verzeichnis und Datei [Datenmodellierung mit UML, 00:07:28 - 00:07:56, Folie 16].
 
-Die Komposition wird in UML mit einer ausgefüllten Raute dargestellt, die Aggregation mit einer leeren Raute.
-
-Im Zusammenhang mit dem ERD gilt Ähnliches für schwache Entitätstypen: Sie können nicht ohne den zugehörigen starken Entitätstyp existieren, was an die Komposition erinnert [Datenmodellierung mit ERD, 00:17:35 - 00:17:55, Folie 20].
+Eine Datei existiert also nur innerhalb eines Verzeichnisses, während ein Rad auch einzeln gelagert sein kann [Datenmodellierung mit UML, 00:07:10 - 00:07:28, Folie 15].
 
 ## 30. Welche Java-Datentypen nutzt man im UML-Klassendiagramm?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.941 · Claude*
 
-Im UML-Klassendiagramm werden den Attributen typische Java-Datentypen zugewiesen. Neben den primitiven Typen wie `int`, `long`, `float`, `double`, `byte` und `short` werden auch komplexere Typen wie `String`, `Date` und `BigDecimal` verwendet [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3]. Die Typen sind so gewählt, dass sich die spätere Umsetzung in Java oder relationalen Datenbanken erleichtert [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3].
+Im UML-Klassendiagramm werden den Attributen typische Java-Datentypen zugewiesen. Neben den primitiven Typen wie `int`, `long`, `float`, `double`, `byte`, `short` und `boolean` werden auch komplexere Typen wie `String`, `Date` und `BigDecimal` verwendet [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3]. Die Datentypen werden im Klassendiagramm eingesetzt, um die spätere Umsetzung in Java oder in relationalen Datenbanken zu erleichtern [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3].
 
-Die Attribute stehen im unteren Teil des Klassenrechtecks, jeweils in der Form `attribut: Datentyp` [Datenmodellierung mit UML, 00:00:00 - 00:00:53, Folie 2].
+Zu den primitiven Typen gibt es außerdem Wrapper-Klassen wie `java.lang.Integer` oder `java.lang.Double` [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3].
 
 ## 31. Wie funktioniert ein Transformer-Modell?
 
 *fremd · richtig abgelehnt · Ähnlichkeit 0.817 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. In den Ausschnitten kommen nur Datenbankmodellierung, DBMS-Architektur sowie Mengenlehre vor.
+Dazu habe ich in den Vorlesungen nichts gefunden. In den Ausschnitten kommen Datenbankmanagementsysteme, Datenmodellierung sowie Mengen und Mengenlehre vor.
 
 ## 32. Was ist der Unterschied zwischen TCP und UDP?
 
@@ -306,7 +298,7 @@ Dazu habe ich in den Vorlesungen nichts gefunden.
 
 *fremd · richtig abgelehnt · Ähnlichkeit 0.820 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. Die Ausschnitte behandeln Mengenlehre (Mengenschreibweise, Vereinigung, Schnitt, Differenzmenge) und Zahlenmengen wie die reellen Zahlen; das Thema Programmierung mit Python kommt darin nicht vor.
+Dazu habe ich in den Vorlesungen nichts gefunden. In den Ausschnitten kommen lediglich Mengen, Vereinigung, Differenzmenge und Zahlenmengen (z. B. ganze und reelle Zahlen) vor.
 
 ## 34. Wer hat die Fußball-WM 2014 gewonnen?
 
@@ -318,7 +310,7 @@ Dazu habe ich in den Vorlesungen nichts gefunden.
 
 *fremd · richtig abgelehnt · Ähnlichkeit 0.835 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. In den Ausschnitten kommen Rechnungen, Rechnungspositionen, Rabatte, Mengen und Mengenlehre vor, aber nicht die Mehrwertsteuer.
+Dazu habe ich in den Vorlesungen nichts gefunden. Die Ausschnitte behandeln Normalisierung und Normalformen bei Datenbanken (Rechnungs- und Lieferantentabellen, Rechnungspositionen) sowie Grundlagen der Mengenlehre und Zahlenbereiche.
 
 ## 36. Was ist ein neuronales Netz?
 

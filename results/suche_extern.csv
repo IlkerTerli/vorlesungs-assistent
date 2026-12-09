@@ -16,7 +16,7 @@ Wie würde ich eine Datenbank modellieren, in der Studierende mehrere Vorlesunge
 Was ist ein schwacher Entitätstyp und warum kann dieser nicht unabhängig von einem starken Entitätstyp existieren?;stoff;Fwy8igvfOuo F20;0.917;1;1;1
 Was passiert mit den Bestellungen eines Kunden, wenn ich den Kunden aus der Datenbank lösche? Welche Möglichkeiten habe ich dabei?;stoff;Pf3yTz8OZ7U F6;0.855;0;0;1
 Kann eine Tabelle gleichzeitig mehrere Fremdschlüssel besitzen, die auf dieselbe Tabelle verweisen? Wie würde man beispielsweise eine Vorgesetztenbeziehung modellieren?;stoff;Fwy8igvfOuo F18;0.899;1;1;1
-Was unterscheidet die Chen-Notation von der Krähenfußnotation und kann man mit beiden dieselben Sachverhalte darstellen?;stoff;Fwy8igvfOuo F23;0.867;1;1;1
+Was unterscheidet die Chen-Notation von der Krähenfußnotation und kann man mit beiden dieselben Sachverhalte darstellen?;stoff;Fwy8igvfOuo F23;0.869;1;1;1
 Warum muss man Datenbanken überhaupt normalisieren? Was wäre so schlimm daran, alles in einer großen Tabelle zu speichern?;stoff;dCqkA1jC3UI F2;0.890;1;1;1
 Kannst du mir den Unterschied zwischen der ersten, zweiten und dritten Normalform anhand eines einfachen Beispiels erklären?;stoff;dCqkA1jC3UI F17;0.865;1;1;1
 Was bedeutet es, dass ein Attribut atomar sein muss? Darf ich mehrere Telefonnummern in einer einzigen Zelle speichern?;stoff;ySidRjdu7tM F7;0.859;0;1;1

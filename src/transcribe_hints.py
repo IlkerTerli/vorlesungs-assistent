@@ -13,10 +13,13 @@ Auswahl der Hinweise:
   auf den Folien derselben Vorlesung steht ("Normaltorm" -> "Normalform")
 - Reihenfolge bei Platzmangel: Abkürzungen, Substantive, dann übrige Wörter
 
-Qualitätskontrolle je Folie: Gerät Whisper in eine Schleife ("der Logmanager, der
-Logmanager, ...") oder fehlt ein Teil des Gesprochenen (zu wenige Wörter pro Sekunde),
-wird die Folie erneut transkribiert (ohne Hinweise bzw. mit etwas Zufall) und das
-beste Ergebnis behalten.
+Qualitätskontrolle je Folie: Die Folie wird erneut transkribiert (ohne Hinweise,
+mit etwas Zufall bzw. ohne VAD-Filter) und das Ergebnis mit den wenigsten Problemen
+behalten, wenn
+- Whisper in eine Schleife gerät ("der Logmanager, der Logmanager, ..."),
+- insgesamt zu wenige Wörter pro Sekunde erkannt werden (ein größerer Teil fehlt) oder
+- ein Satz mitten im Satz abbricht und danach eine Pause folgt
+  ("..., bedeutet, dass jedes" + 7 s ohne Text): dort fehlt Gesprochenes.
 
 Beispiele:
     python src/transcribe_hints.py dCqkA1jC3UI
@@ -46,11 +49,14 @@ UMLAUTS = {"a": "ä", "o": "ö", "u": "ü", "A": "Ä", "O": "Ö", "U": "Ü"}
 CPU_THREADS = max(4, (os.cpu_count() or 8) // 2)  # etwa die Zahl der echten Kerne (faster-whisper nutzt sonst nur 4)
 MIN_WORDS_PER_S = 1.0  # weniger Wörter pro Sekunde: wahrscheinlich fehlt ein Teil (normal sind etwa 2,5)
 CHECK_MIN_S = 10       # kürzere Folien werden nicht auf Lücken geprüft
+CUT_GAP_S = 3.0        # Pause nach einem abgebrochenen Satz, ab der Text als fehlend gilt
+SENTENCE_END = (".", "!", "?", ":")
 # Versuche je Folie, bis das Ergebnis unauffällig ist (temperature None = Standard von faster-whisper)
 ATTEMPTS = (
-    {"use_hints": True, "temperature": None, "label": "mit Hinweisen"},
-    {"use_hints": False, "temperature": None, "label": "ohne Hinweise"},
-    {"use_hints": True, "temperature": 0.4, "label": "mit Hinweisen und etwas Zufall"},
+    {"use_hints": True, "temperature": None, "vad": True, "label": "mit Hinweisen"},
+    {"use_hints": False, "temperature": None, "vad": True, "label": "ohne Hinweise"},
+    {"use_hints": True, "temperature": 0.4, "vad": True, "label": "mit Hinweisen und etwas Zufall"},
+    {"use_hints": True, "temperature": None, "vad": False, "label": "mit Hinweisen, ohne VAD-Filter"},
 )
 
 
@@ -164,7 +170,7 @@ def transcribe_clip(model, clip, clip_start: float, start: float, end: float,
                     language: str, hints: str, attempt: dict) -> list[dict]:
     """Ein Transkriptionsversuch für eine Folie. Ergebnis: Segmente in Video-Zeit."""
     options = {"temperature": attempt["temperature"]} if attempt["temperature"] is not None else {}
-    result, _ = model.transcribe(clip, language=language, vad_filter=True,
+    result, _ = model.transcribe(clip, language=language, vad_filter=attempt["vad"],
                                  hotwords=(hints or None) if attempt["use_hints"] else None,
                                  condition_on_previous_text=False,  # verhindert, dass sich Fehler fortsetzen
                                  word_timestamps=True, **options)
@@ -180,12 +186,30 @@ def transcribe_clip(model, clip, clip_start: float, start: float, end: float,
     return segments
 
 
-def find_problems(segments: list[dict], start: float, end: float) -> tuple[bool, int]:
-    """(Lücke?, Anzahl Wiederholungen): beides deutet auf einen Fehler von Whisper hin."""
+def count_cuts(segments: list[dict]) -> int:
+    """Sätze, die mitten im Satz abbrechen und nach denen eine Pause folgt: dort fehlt Text."""
+    return sum(1 for prev, nxt in zip(segments, segments[1:])
+               if nxt["start"] - prev["end"] >= CUT_GAP_S
+               and not prev["text"].strip().endswith(SENTENCE_END))
+
+
+def find_problems(segments: list[dict], start: float, end: float) -> tuple[bool, int, int]:
+    """(Lücke?, Anzahl Satzabbrüche, Anzahl Wiederholungen): alles deutet auf einen Fehler von Whisper hin."""
     text = " ".join(s["text"] for s in segments)
     duration = end - start
     gap = duration >= CHECK_MIN_S and len(re.findall(r"\w+", text)) / duration < MIN_WORDS_PER_S
-    return gap, repeated_phrases(text)
+    return gap, count_cuts(segments), repeated_phrases(text)
+
+
+def problem_count(problems: tuple[bool, int, int]) -> int:
+    gap, cuts, repeats = problems
+    return int(gap) + cuts + repeats
+
+
+def describe(problems: tuple[bool, int, int]) -> str:
+    gap, cuts, repeats = problems
+    parts = (["Lücke"] if gap else []) + [f"{cuts} Satzabbruch/-brüche", f"{repeats} Wiederholung(en)"]
+    return ", ".join(parts)
 
 
 def transcribe_slide(model, clip, clip_start: float, start: float, end: float,
@@ -195,16 +219,15 @@ def transcribe_slide(model, clip, clip_start: float, start: float, end: float,
     for number, attempt in enumerate(ATTEMPTS, start=1):
         segments = transcribe_clip(model, clip, clip_start, start, end, language, hints, attempt)
         problems = find_problems(segments, start, end)
-        if best is None or problems < best[0]:
+        if best is None or problem_count(problems) < problem_count(best[0]):
             best = (problems, segments, number)
-        if problems == (False, 0):
+        if problem_count(problems) == 0:
             break
-        gap, repeats = problems
-        print(f"  ! Versuch {number} ({attempt['label']}): "
-              f"{'Lücke, ' if gap else ''}{repeats} Wiederholung(en)")
+        print(f"  ! Versuch {number} ({attempt['label']}): {describe(problems)}")
     problems, segments, number = best
-    if number > 1 or problems != (False, 0):
-        print(f"  -> behalten: Versuch {number}")
+    if number > 1 or problem_count(problems) > 0:
+        print(f"  -> behalten: Versuch {number}"
+              + (f" (bleibt: {describe(problems)})" if problem_count(problems) > 0 else ""))
     return segments, number
 
 

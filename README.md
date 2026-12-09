@@ -24,7 +24,9 @@ Projektteam: Akif Güngör, Burak Kahraman, Ilker Terli
 3. **Transkribieren** mit Whisper `large-v3-turbo`, Folie für Folie. Die seltenen Fachbegriffe der jeweiligen Folie
    gehen als Hinweis (`hotwords`) an Whisper. OCR-Lesefehler werden vorher herausgefiltert oder korrigiert
    (Worthäufigkeit mit `wordfreq`, Ähnlichkeit zu anderen Wörtern der Vorlesung).
-   Eine Qualitätskontrolle erkennt Wiederholungsschleifen und Lücken und transkribiert die Folie dann erneut.
+   Eine **Qualitätskontrolle** prüft jede Folie auf Wiederholungsschleifen, fehlende Teile und Sätze, die mitten
+   im Satz abbrechen und denen eine Pause folgt. Ist etwas auffällig, wird die Folie erneut transkribiert
+   (ohne Hinweise, mit etwas Zufall bzw. ohne VAD-Filter) und das Ergebnis mit den wenigsten Problemen behalten.
 4. **Nachkorrektur mit den Folien:** z. B. „SET 0“ → „SET NULL“, „Idefix“ → „IDEF1X“, doppelte Wörter an Segmentgrenzen.
 5. **Abschnitte** entlang der Folienwechsel bilden (je Folie ein Abschnitt, lange Folien in Stücke von höchstens 75 s).
 6. **Embeddings** (multilingual-e5-small) in die Vektordatenbank (ChromaDB) schreiben.
@@ -57,12 +59,18 @@ Folien als Hinweise und zur Korrektur, Qualitätskontrolle, hybride Suche und Re
 
 ## Setup
 
+Getestet mit Python 3.13 unter Windows.
+
 ```bash
 python -m venv .venv
 # Windows:      .venv\Scripts\activate
 # macOS/Linux:  source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+Die Paketversionen in `requirements.txt` sind festgelegt: Andere Versionen von faster-whisper bzw. ctranslate2
+liefern leicht andere Transkripte und damit andere Messwerte. Nur yt-dlp hat eine Mindestversion,
+weil ältere Versionen nach Änderungen bei YouTube nicht mehr funktionieren.
 
 **Tesseract** ist kein Python-Paket und muss separat installiert werden (nur für `--folien`):
 - Windows: Installer der UB Mannheim, dabei die Sprache „German“ auswählen
@@ -106,9 +114,10 @@ Danach im Browser `http://localhost:8501` öffnen.
 **Evaluation** (siehe Abschnitt „Ergebnisse“):
 
 ```bash
-python src/check_spots.py --variants small small-hints large-v3-turbo-hints          # Transkription
-python src/evaluate_search.py --datei eval/testfragen_extern.csv                     # Suche (ohne API)
-python src/evaluate_answers.py --datei eval/testfragen_extern.csv                    # Antworten (mit API)
+python src/check_spots.py --variants small small-hints large-v3-turbo-hints-korr      # Transkription: Stichprobe
+python src/find_gaps.py ySidRjdu7tM Fwy8igvfOuo dCqkA1jC3UI Pf3yTz8OZ7U               # Transkription: Satzabbrüche
+python src/evaluate_search.py --datei eval/testfragen_extern.csv                      # Suche (ohne API)
+python src/evaluate_answers.py --datei eval/testfragen_extern.csv                     # Antworten (mit API)
 ```
 
 ## Projektstruktur
@@ -131,6 +140,7 @@ src/
   app.py               Weboberfläche mit Streamlit
   evaluate_terms.py    Messung: Fachbegriff-Trefferquote der Transkripte
   check_spots.py       Messung: Stichprobe schwieriger Stellen, Wiederholungen, Lücken
+  find_gaps.py         Messung: Sätze, die abbrechen und denen eine Pause folgt (fehlender Text)
   evaluate_search.py   Messung: Trefferquote der Suche
   evaluate_answers.py  Messung: Fundstellen und Ablehnungen in Claudes Antworten
 eval/
@@ -150,18 +160,25 @@ Testdaten: vier öffentliche Datenbank-Vorlesungen mit Folien (zusammen 63,5 Min
 
 Stichprobe an 18 Stellen mit schwierigen Fachbegriffen (z. B. „SET NULL“, „IDEF1X“, „atomar“, „Matrikelnummer“):
 
-| Variante | richtig | Wiederholungsschleifen |
-|---|---|---|
-| Whisper small | 5 / 18 | 1 |
-| Whisper small + Folien-Hinweise | 5 / 18 | 1 |
-| large-v3-turbo + Hinweise | 13 / 18 | 30 |
-| + Qualitätskontrolle je Folie | 15 / 18 | 1 |
-| + Nachkorrektur mit den Folien | **18 / 18** | 1 |
+| Variante | richtig | Wiederholungsschleifen | Satzabbrüche mit Pause |
+|---|---|---|---|
+| Whisper small | 5 / 18 | 1 | – |
+| Whisper small + Folien-Hinweise | 5 / 18 | 1 | – |
+| large-v3-turbo + Hinweise | 13 / 18 | 30 | – |
+| + Qualitätskontrolle je Folie | 15 / 18 | 1 | – |
+| + Nachkorrektur mit den Folien | 18 / 18 | 1 | 2 |
+| + Prüfung auf Satzabbrüche | **17 / 18** | 1 | **0** |
 
 Die Stellen wurden aus beobachteten Fehlern ausgewählt, und die Nachkorrektur wurde danach entwickelt.
-Das letzte Ergebnis ist daher optimistisch. Die Regeln nutzen aber nur den Folientext und keine Wortlisten.
+Die Werte ab der Nachkorrektur sind daher optimistisch. Die Regeln nutzen aber nur den Folientext und keine Wortlisten.
 
-Rechenzeit relativ zur Videolänge: `small` ca. 0,4–0,5, `large-v3-turbo` ca. 1,1–1,5 (CPU, 8 Threads).
+Die Prüfung auf Satzabbrüche hat zwei echte Lücken geschlossen (7 s bzw. 3 s fehlender Text). Im dafür nötigen
+neuen Lauf hat Whisper an einer anderen Stelle „SET NULL, NO ACTION“ als „SET, NO, NO ACTION“ erkannt;
+diese Stelle der Stichprobe ging dadurch verloren. Eine Sonderregel nur für diese Stelle haben wir bewusst
+nicht ergänzt, weil sie die Stichprobe wertlos machen würde.
+
+Rechenzeit relativ zur Videolänge: `small` ca. 0,4–0,5, `large-v3-turbo` ca. 1,1–1,6 (CPU, 8 Threads;
+der höhere Wert bei Folien, die erneut transkribiert werden).
 
 ### Suche (ohne API)
 
@@ -178,7 +195,7 @@ Rechenzeit relativ zur Videolänge: `small` ca. 0,4–0,5, `large-v3-turbo` ca. 
 |---|---|---|---|---|
 | eigene | Endstand | 30 / 30 | – | 6 / 6 |
 | Team | erste Version (3 Abschnitte, strenge Ablehnung) | 16 / 27 (59 %) | 1 / 9 | 2 / 2 |
-| Team | **Endstand** (hybrid, 5 Abschnitte, Teilantworten) | **27 / 27 (100 %)** | 6 / 9 | 2 / 2 |
+| Team | **Endstand** (hybrid, 5 Abschnitte, Teilantworten) | **27 / 27 (100 %)** | 7 / 9 | 2 / 2 |
 
 Claude Haiku 5.5 „denkt“ standardmäßig vor der Antwort. Für RAG brachte das keinen Vorteil bei Fragen im Stoff
 (27/27 mit und ohne Denken), verdoppelte aber die Antwortzeit (5,9 s statt 2,8 s) und die Ausgabe-Tokens.
@@ -191,6 +208,10 @@ Antwortzeit pro Frage: ca. 2–3 s; Eingabe pro Frage: ca. 3.600 Tokens.
 - Die Bildbereiche für Foliennummer, Logo und Fußzeile in `ocr.py` sind auf das Folienlayout der getesteten
   Vorlesungen abgestimmt und müssen für andere Layouts angepasst werden.
 - `large-v3-turbo` braucht auf der CPU etwa so lange wie das Video selbst; mit GPU deutlich weniger.
+- Zwei Whisper-Läufe liefern nicht immer exakt dasselbe Transkript. Bei gleichem Audio, gleichem Code und
+  gleichen Paketversionen waren die Ergebnisse in unseren Tests gleich, deshalb sind die Versionen festgelegt.
+- Bricht ein Satz direkt am Folienwechsel ab, ohne dass eine Pause folgt, erkennt die Qualitätskontrolle
+  das nicht (Beispiel: UML-Vorlesung, Folie 12, ca. 2 s fehlen).
 - Die Testfragen aus dem Team wurden auch zur Fehleranalyse genutzt; die Werte nach der Verbesserung sind
   daher nicht mehr völlig unabhängig.
 - Einzelne Erkennungsfehler bleiben (z. B. „Tschenn-Notation“ statt „Chen-Notation“).
@@ -205,6 +226,9 @@ Antwortzeit pro Frage: ca. 2–3 s; Eingabe pro Frage: ca. 3.600 Tokens.
 
 ## Hinweise
 
-Die verwendeten Vorlesungsvideos sind öffentlich zugänglich und dienen nur als Testdaten für dieses Studienprojekt.
-Videos, Audio, Folienbilder, Transkripte und Datenbank liegen ausschließlich lokal im Ordner `data/` und sind
-nicht Teil des Repositorys.
+- yt-dlp gibt ohne JavaScript-Laufzeit die Warnung „No supported JavaScript runtime“ aus. Der Download
+  funktionierte in unseren Tests trotzdem. Sollte er künftig scheitern, hilft die Installation von
+  [deno](https://deno.com) (siehe yt-dlp-Wiki, Abschnitt „EJS“).
+- Die verwendeten Vorlesungsvideos sind öffentlich zugänglich und dienen nur als Testdaten für dieses Studienprojekt.
+  Videos, Audio, Folienbilder, Transkripte und Datenbank liegen ausschließlich lokal im Ordner `data/` und sind
+  nicht Teil des Repositorys.

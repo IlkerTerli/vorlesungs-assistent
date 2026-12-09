@@ -1,20 +1,20 @@
-video_id;zeit;begriff;small-hints;large-v3-turbo-hints;large-v3-turbo-hints-korr
-ySidRjdu7tM;10:58;Syntax;ja;ja;ja
-ySidRjdu7tM;13:45;Relationenalgebra;-;ja;ja
-ySidRjdu7tM;14:48;Persistenzschicht;ja;ja;ja
-Fwy8igvfOuo;04:22;Datenintegrität;ja;ja;ja
-Fwy8igvfOuo;13:42;hört;-;ja;ja
-Fwy8igvfOuo;13:46;Matrikelnummer;-;ja;ja
-Fwy8igvfOuo;17:48;Vererbungshierarchie;-;ja;ja
-Fwy8igvfOuo;18:31;IDEF1X;-;-;ja
-Fwy8igvfOuo;19:05;Abrial;ja;ja;ja
-Fwy8igvfOuo;20:35;IDEF1X;-;-;ja
-Fwy8igvfOuo;23:52;SET NULL;ja;ja;ja
-Fwy8igvfOuo;24:37;SET NULL;-;-;ja
-dCqkA1jC3UI;02:26;nullten|0. Normalform;-;ja;ja
-dCqkA1jC3UI;02:55;atomar;-;ja;ja
-dCqkA1jC3UI;04:40;atomar;-;ja;ja
-dCqkA1jC3UI;08:37;Normalform;-;ja;ja
-dCqkA1jC3UI;12:57;PLZ-Ort;-;ja;ja
-Pf3yTz8OZ7U;04:48;Raute;-;ja;ja
-;;Richtig;5;15;18
+video_id;zeit;begriff;large-v3-turbo-hints-v2-korr;large-v3-turbo-hints-korr
+ySidRjdu7tM;10:58;Syntax;ja;ja
+ySidRjdu7tM;13:45;Relationenalgebra;ja;ja
+ySidRjdu7tM;14:48;Persistenzschicht;ja;ja
+Fwy8igvfOuo;04:22;Datenintegrität;ja;ja
+Fwy8igvfOuo;13:42;hört;ja;ja
+Fwy8igvfOuo;13:46;Matrikelnummer;ja;ja
+Fwy8igvfOuo;17:48;Vererbungshierarchie;ja;ja
+Fwy8igvfOuo;18:31;IDEF1X;ja;ja
+Fwy8igvfOuo;19:05;Abrial;ja;ja
+Fwy8igvfOuo;20:35;IDEF1X;ja;ja
+Fwy8igvfOuo;23:52;SET NULL;ja;-
+Fwy8igvfOuo;24:37;SET NULL;ja;ja
+dCqkA1jC3UI;02:26;nullten|0. Normalform;ja;ja
+dCqkA1jC3UI;02:55;atomar;ja;ja
+dCqkA1jC3UI;04:40;atomar;ja;ja
+dCqkA1jC3UI;08:37;Normalform;ja;ja
+dCqkA1jC3UI;12:57;PLZ-Ort;ja;ja
+Pf3yTz8OZ7U;04:48;Raute;ja;ja
+;;Richtig;18;17

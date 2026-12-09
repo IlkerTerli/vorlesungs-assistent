@@ -4,413 +4,424 @@
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.919 · Claude*
 
-Laut den Vorlesungen besteht ein Datenbanksystem (DBS) aus zwei Teilen: dem Datenbankmanagementsystem (DBMS) und der Datenbank (DB).
+Laut den Vorlesungen besteht der Unterschied wie folgt:
 
-- **Datenbank (DB):** Die Menge der zu verwaltenden Daten selbst, auch „Datenbasis“ genannt [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
-- **Datenbankmanagementsystem (DBMS):** Die Verwaltungssoftware. Es organisiert die strukturierte Speicherung der Daten, kontrolliert alle lesenden und schreibenden Zugriffe und legt das Datenbankmodell fest. Es vermittelt zwischen der Datenbasis und den Programmen oder Benutzenden [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5; Grundlegende Definitionen, 00:01:15 - 00:01:39, Folie 3].
-- **Datenbanksystem (DBS):** Das Gesamtsystem zur elektronischen Datenverwaltung, also DBMS und DB zusammen. Seine Aufgabe ist es, große Datenmengen effizient, konsistent und dauerhaft zu speichern und benötigte Teilmengen bedarfsgerecht bereitzustellen [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
+- **Datenbank (DB)** ist die Menge der zu verwaltenden Daten selbst, auch „Datenbasis“ genannt [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
+- **Datenbankmanagementsystem (DBMS)** ist die Verwaltungssoftware. Es organisiert die strukturierte Speicherung, kontrolliert alle lesenden und schreibenden Zugriffe, legt das Datenbankmodell fest und bestimmt maßgeblich Funktionalität und Geschwindigkeit [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5]. Es vermittelt zwischen der Datenbasis und den Programmen bzw. Benutzenden [Grundlegende Definitionen, 00:01:15 - 00:01:39, Folie 3].
+- **Datenbanksystem (DBS)** ist das Gesamtsystem zur elektronischen Datenverwaltung. Es besteht aus dem DBMS und der Datenbank (DB) [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
 
-Kurz gesagt: Die Datenbank sind die Daten, das DBMS ist die Software, die sie verwaltet, und das Datenbanksystem ist das Ganze aus beidem.
+Kurz gesagt: Das DBS ist das Ganze, es besteht aus dem DBMS (Software) und der DB (Daten). Die Datenbank ist also nur ein Teil des Datenbanksystems.
 
 ## 2. Warum sollte ich eine relationale Datenbank verwenden, wenn ich meine Daten auch einfach in einer Excel-Tabelle speichern kann?
 
 *teilweise · Fundstelle richtig · Ähnlichkeit 0.881 · Claude*
 
-Die Ausschnitte beantworten nur einen Teil dieser Frage. Sie erklären, wie eine relationale Datenbank aufgebaut ist: Daten liegen in Tabellen (Relationen), Zeilen sind Tupel, Spalten sind Attribute, und Primär- und Fremdschlüssel verknüpfen Tabellen miteinander [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7]. Außerdem wird das DBMS als System beschrieben, das alle lesenden und schreibenden Zugriffe kontrolliert und maßgeblich über Funktionalität und Geschwindigkeit entscheidet [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
+Die Vorlesungen beantworten diese Frage nur teilweise. Sie erklären, dass eine relationale Datenbank Informationen in Tabellen (Relationen) speichert, die über Primär- und Fremdschlüssel miteinander verknüpft sind, und dass ein Datenbankmanagementsystem Lese- und Schreibzugriffe kontrolliert und die Leistung des Systems bestimmt [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7] [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5].
 
-Ein zentraler Vorteil wird ebenfalls genannt: Eine ungeeignete Tabellenstruktur mit Redundanzen führt dazu, dass Daten bei Änderungen nur teilweise angepasst werden, was zu widersprüchlichen Informationen (sogenannten Datenbank-Anomalien) und unnötigem Speicherplatzverbrauch führt. Durch Normalisierung lassen sich vermeidbare Redundanzen beseitigen [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
+Ein zentraler Vorteil ergibt sich aus der Normalisierung: Ein Datenbankschema mit Redundanzen kann dazu führen, dass Änderungen nur teilweise durchgeführt werden und dadurch widersprüchliche Daten (sogenannte Datenbank-Anomalien) entstehen. Durch die Aufteilung der Attribute in mehrere Tabellen nach Normalisierungsregeln lassen sich vermeidbare Redundanzen beseitigen [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
-Dazu habe ich in den Vorlesungen keinen direkten Vergleich zwischen relationalen Datenbanken und Excel-Tabellen gefunden. Auch Aspekte wie Mehrbenutzerzugriff, Datensicherheit oder die Möglichkeit, Daten mit Abfragen über die Relationenalgebra zu verknüpfen und zu filtern, werden in den Ausschnitten nur angedeutet bzw. nicht im Vergleich zu Tabellenkalkulationen behandelt [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+Außerdem erlaubt die Relationenalgebra, Tabellen zu verknüpfen, zu filtern und komplexere Abfragen zu formulieren [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+
+Nicht behandelt wird in den Vorlesungen der direkte Vergleich mit Excel, etwa hinsichtlich Benutzerfreundlichkeit, Mehrbenutzerzugriff oder Datenmengen.
 
 ## 3. Was bedeutet es, wenn Daten persistent und konsistent gespeichert werden?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.847 · Claude*
 
-Die Ausschnitte beantworten die Frage teilweise:
+Die Ausschnitte beantworten die Frage nur teilweise: Sie erklären, was Konsistenz und Persistenz im Rahmen eines Datenbanksystems bedeuten, gehen aber nicht ausdrücklich auf beide Begriffe in Bezug auf ihre genaue Umsetzung ein.
 
-Ein Datenbanksystem hat die Aufgabe, Daten **widerspruchsfrei (konsistent)** und **dauerhaft (persistent)** zu speichern [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2]. Konsistent bedeutet also, dass die Daten keine Widersprüche enthalten. Persistent bedeutet, dass die Daten dauerhaft verfügbar bleiben.
+Laut Vorlesung soll ein Datenbanksystem große Datenmengen **widerspruchsfrei (konsistent)** und **dauerhaft (persistent)** speichern [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
 
-Zur Konsistenz ergänzen die Ausschnitte: Redundante, mehrfach gespeicherte Daten können bei Änderungen inkonsistent werden, weil sie nur teilweise angepasst werden. Dadurch entstehen Datenbank-Anomalien mit veralteten oder widersprüchlichen Informationen [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
+- **Konsistent** bedeutet, dass die Daten keine Widersprüche enthalten. Ein Beispiel dafür sind Redundanzen: Wird dieselbe Information mehrfach gespeichert und nur teilweise geändert, können Daten veraltet oder widersprüchlich werden [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
+- **Persistent** bedeutet, dass die Daten dauerhaft verfügbar bleiben, also über den Zeitpunkt der Speicherung hinaus erhalten bleiben [Grundlegende Definitionen, 00:00:18 - 00:01:15, Folie 2].
 
-Zur Sicherung der Konsistenz hilft der Transaktionsmanager, indem er überwacht, dass zusammenhängende Befehle vollständig und korrekt ausgeführt werden; schlägt ein Teil fehl, wird alles rückgängig gemacht [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6]. Der Lock-Manager verhindert, dass mehrere Nutzer gleichzeitig dieselben Daten ändern. Der Recovery-Manager sorgt nach einem Fehler, etwa einem Stromausfall, dafür, dass das System wieder in einen korrekten Zustand kommt [Grundlegende Definitionen, 00:04:11 - 00:05:19, Folie 6].
+Zur Sicherung von Konsistenz bei Transaktionen überwacht der Transaktionsmanager, dass zusammenhängende Befehle vollständig und korrekt ausgeführt werden, und macht bei Teilfehlern alles rückgängig [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6]. Der Recovery-Manager sorgt dafür, dass das System nach einem Fehler, etwa einem Stromausfall, wieder in einen korrekten Zustand zurückkehren kann [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6].
 
-Was Persistenz genau technisch bedeutet, also wie die Daten konkret dauerhaft gespeichert werden, wird in den Ausschnitten nur angedeutet: Die Daten liegen auf einem dauerhaften Speichermedium wie einer Festplatte, das über den Disk-Manager angesprochen wird [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6]. Dazu finden sich in den Ausschnitten keine weiteren Details.
+In den vorliegenden Ausschnitten nicht behandelt wird, wie genau Persistenz technisch auf Speichermedien wie Festplatten umgesetzt wird.
 
 ## 4. Was ist der Unterschied zwischen einer Entität, einem Entitätstyp und einem Attribut? Kannst du mir das anhand einer Studentendatenbank erklären?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.898 · Claude*
 
-Ein **Entitätstyp** ist die Klasse bzw. Tabelle, z. B. „Student“. Er beschreibt eine Gruppe gleichartiger Objekte [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4].
+Die Vorlesungsausschnitte erklären alle drei Begriffe, und die Studentendatenbank lässt sich daran gut veranschaulichen.
 
-Eine **Entität** ist ein einzelnes, individuell identifizierbares Objekt dieser Klasse, also eine konkrete Tabellenzeile, auch Tupel oder Datensatz genannt [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4]. Im Beispiel wäre das der Student „Fichte“ mit der Matrikelnummer 26120 [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19].
+**Entitätstyp (Entitätsklasse):** Ein Entitätstyp entspricht einer Klasse von individuell identifizierbaren Objekten, also einer Tabelle. [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4] In der Studentendatenbank ist „Student“ der Entitätstyp.
 
-Ein **Attribut** ist eine Eigenschaft einer Entität und entspricht einer Spalte der Tabelle [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4]. Bei den Studenten sind das etwa Matrikelnummer und Name [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19].
+**Entität (Tupel, Datensatz):** Eine Entität ist ein konkretes Objekt dieser Klasse, also eine einzelne Tabellenzeile. [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4] Zum Beispiel ist der Studierende „Fichte“ mit der Matrikelnummer 26120 eine Entität. [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19]
 
-**Zusammengefasst an der Studentendatenbank:**
-- Entitätstyp: Student (die Tabelle)
-- Entität: Student Fichte, Matrikelnummer 26120 (eine Zeile)
-- Attribute: Matrikelnummer, Name (die Spalten)
+**Attribut:** Ein Attribut ist eine Eigenschaft einer Entität und entspricht einer Tabellenspalte. [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7] Bei den Studierenden sind das Matrikelnummer und Name. [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19]
 
-Die Matrikelnummer dient dabei als Primärschlüssel, weil sie jeden Studierenden eindeutig identifiziert [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19].
+**Kurz zusammengefasst:** Student (Entitätstyp) ist die Tabelle, Fichte (Entität) ist eine Zeile darin, und Name (Attribut) ist eine Spalte darin.
 
 ## 5. Wie unterscheiden sich das konzeptuelle, das logische und das physische Datenbankschema voneinander?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.886 · Claude*
 
-Das konzeptuelle, das logische und das physische Datenbankschema unterscheiden sich in ihrem Detaillierungsgrad und Zweck:
+Das konzeptuelle, das logische und das physische Datenbankschema unterscheiden sich in ihrem Abstraktionsgrad und in dem, was sie festlegen:
 
-- **Konzeptuelles Datenbankschema** (auch Semantisches Datenmodell, SDM): Es entsteht im fachlichen Entwurf. Relevante Objekte der realen Welt, ihre Eigenschaften und Beziehungen werden erhoben und grafisch sowie textuell beschrieben. Es entspricht dem fachlichen Modell aus der objektorientierten Analyse [Grundlegende Definitionen, 00:09:50 - 00:10:27, Folie 11].
+- **Konzeptuelles Schema (Semantisches Datenmodell, SDM):** Es entsteht im fachlichen Entwurf. Relevante Objekte der realen Welt, ihre Eigenschaften und Beziehungen werden erhoben und grafisch sowie textuell beschrieben, z. B. als ERD [Grundlegende Definitionen, 00:09:50 - 00:10:27, Folie 11]. Es ist unabhängig von jeder Technik.
 
-- **Logisches Datenbankschema**: Das konzeptuelle Modell wird um datentechnische Angaben wie Feldformate, Feldlängen und Datentypen erweitert. Es muss den Regeln des gewählten Datenbankmodells folgen, meist dem relationalen Modell mit Tabellen, Spalten und Schlüsseln. Diese Phase wird auch Designphase genannt [Grundlegende Definitionen, 00:10:01 - 00:11:01, Folie 12].
+- **Logisches Schema:** Das konzeptuelle Modell wird um datentechnische Angaben wie Feldformate, Feldlängen, Datentypen und Speicherung erweitert. Es muss den Regeln des gewählten Datenmodells folgen, meist dem relationalen Modell mit Tabellen, Spalten und Schlüsseln [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12]. Diese Phase wird auch Designphase genannt.
 
-- **Physisches Datenbankschema**: Das logische Modell wird in der Syntax des konkreten Datenbanksystems formuliert, z. B. in SQL. Es ist die Grundlage für die tatsächliche technische Erzeugung und Befüllung der Datenbank [Grundlegende Definitionen, 00:10:01 - 00:11:01, Folie 12].
+- **Physisches Schema:** Das logische Modell wird in der Syntax des konkreten DBMS formuliert, etwa in SQL. Das Ergebnis ist das physische Datenbankschema, mit dem die Datenbank tatsächlich erzeugt und befüllt werden kann [Grundlegende Definitionen, 00:10:27 - 00:11:23, Folie 12]. Zusätzlich gehören dazu Maßnahmen wie Zugriffsoptimierung (Indexe) und Datensicherheit [Grundlegende Definitionen, 00:12:15 - 00:13:17, Folie 14].
 
-Zusammengefasst: Das konzeptuelle Schema beschreibt *was* gespeichert wird, das logische Schema *wie* es datenmodellgerecht strukturiert wird, und das physische Schema *womit* (in welchem DBMS-Dialekt) es technisch umgesetzt wird.
+**Kurz zusammengefasst:** Vom konzeptuellen über das logische zum physischen Schema wird die Beschreibung immer konkreter: von der fachlichen Sicht über die Datenmodellsicht bis zur systemspezifischen Umsetzung.
 
 ## 6. Warum haben Datenmodelle meistens eine längere Lebensdauer als die Software, die darauf zugreift?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.897 · Claude*
 
-Datenmodelle haben in der Regel eine wesentlich längere Lebensdauer als Funktionen, Prozesse und die Software selbst. Der Grund: Daten sind stabil, Funktionen sind es nicht. Daten werden auch dann weiter genutzt, wenn die Software, die sie ursprünglich verarbeitet hat, ersetzt wird [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10].
-
-Daraus folgt, dass Daten grundsätzlich allen Anwendungen zur Verfügung stehen sollten, die sie benötigen, und nicht nur einer bestimmten IT-Anwendung gehören sollten [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10].
+Datenmodelle haben in der Regel eine wesentlich längere Lebensdauer als Funktionen, Prozesse und die zugehörige Software. Der Grund: Daten bleiben auch dann erhalten und werden weiter genutzt, wenn die Software ersetzt wird. Deshalb sollten Daten grundsätzlich allen Anwendungen zur Verfügung stehen, die sie benötigen, und nicht nur einer bestimmten IT-Anwendung gehören. Man sagt daher: „Daten sind stabil, Funktionen sind es nicht.“ [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10]
 
 ## 7. Was ist der Unterschied zwischen Selektion und Projektion in der Relationenalgebra?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.903 · Claude*
 
-Die Vorlesungsausschnitte behandeln die Relationenalgebra nur kurz: Projektion und Selektion werden dort als zwei der sechs Grundoperationen genannt, und im Transkript wird erklärt, dass die Projektion bestimmte Spalten auswählt, die Selektion dagegen bestimmte Zeilen, die einem Kriterium entsprechen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+Die Vorlesung zur Relationenalgebra erklärt die beiden Operationen wie folgt:
 
-Der Unterschied liegt also darin, was ausgewählt wird:
-- **Projektion:** Auswahl von Spalten (Attributen) einer Relation.
-- **Selektion:** Auswahl von Zeilen (Tupeln), die eine Bedingung erfüllen.
+- **Projektion**: Man wählt nur bestimmte **Spalten** einer Tabelle aus [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
+- **Selektion**: Man wählt bestimmte **Zeilen** aus, die einem Kriterium entsprechen [Grundlegende Definitionen, 00:07:43 - 00:08:36, Folie 8].
 
-Eine genauere Definition der Operatoren mit Formelschreibweise oder Beispielen ist in den bereitgestellten Ausschnitten nicht enthalten. Die übrigen Ausschnitte aus der Linearen Algebra behandeln Mengen und Mengenoperationen und haben keinen Bezug zu diesen Operationen.
+Der Unterschied liegt also darin, ob man Attribute (Spalten) oder Tupel (Zeilen) herausfiltert.
 
 ## 8. Wie hängen SQL und die CRUD-Operationen zusammen? Welche SQL-Befehle entsprechen den einzelnen Operationen?
 
 *teilweise · Fundstelle richtig · Ähnlichkeit 0.897 · Claude*
 
-SQL ist die Sprache, mit der sich die CRUD-Operationen in relationalen Datenbanken umsetzen lassen. Die Vorlesung nennt SQL als Mittel zum Definieren von Datenstrukturen sowie zum Einfügen, Verändern, Löschen und Abfragen von Datenbeständen [Grundlegende Definitionen, 00:13:17 - 00:13:44, Folie 15]. Die CRUD-Operationen selbst sind create (Datensatz anlegen), read (Datensatz auslesen), update (Datensatz aktualisieren) und delete (Datensatz löschen) [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17].
+Die CRUD-Operationen (Create, Read, Update, Delete) sind die vier Grundfunktionen persistenter Speicher [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17]. SQL ist die Datenbanksprache, mit der sich genau diese Operationen in relationalen Datenbanken umsetzen lassen: Sie dient zur Definition von Datenstrukturen sowie zum Einfügen, Verändern, Löschen und Abfragen von Datenbeständen [Grundlegende Definitionen, 00:13:17 - 00:13:44, Folie 15].
 
-Die Zuordnung zu konkreten SQL-Befehlen wird in den Ausschnitten nicht ausdrücklich genannt. Aus der Beschreibung ergibt sich aber folgende Entsprechung:
-- create entspricht dem Einfügen (INSERT)
-- read entspricht dem Abfragen (SELECT)
-- update entspricht dem Verändern (UPDATE)
-- delete entspricht dem Löschen (DELETE)
+Die Zuordnung zu den SQL-Befehlen wird in den Ausschnitten nicht ausdrücklich genannt. Sie ergibt sich aber aus den dort beschriebenen Funktionen von SQL:
 
-Diese Zuordnung beruht auf meiner Ableitung aus den Begriffen der Vorlesung, nicht auf einer Fundstelle.
+- **Create** entspricht dem Einfügen neuer Datensätze, also `INSERT`.
+- **Read** entspricht dem Abfragen bzw. Auslesen von Daten, also `SELECT`.
+- **Update** entspricht dem Verändern bestehender Datensätze, also `UPDATE`.
+- **Delete** entspricht dem Löschen von Datensätzen, also `DELETE`.
 
-Die Vorlesung erläutert außerdem, dass SQL auf der relationalen Algebra basiert und standardisiert ist, sodass viele Datenbanksysteme sie unterstützen, wenn auch mit kleinen Dialektunterschieden [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16]. Die CRUD-Operationen werden häufig über eine Persistenz-Schicht umgesetzt, und an deren unterstem Ende werden sie tatsächlich ausgeführt, nämlich dort, wo der direkte Datenbankzugriff erfolgt [Grundlegende Definitionen, 00:14:55 - 00:15:36, Folie 18].
+Die Ausschnitte zeigen außerdem, wie der Weg einer solchen Operation verläuft: Sie startet in der Benutzungsoberfläche, durchläuft die logischen Ebenen der Anwendung und wird schließlich in der Persistenz-Schicht ausgeführt, wo der direkte Zugriff auf die Datenbank erfolgt [Grundlegende Definitionen, 00:14:55 - 00:15:36, Folie 18]. Die Persistenz-Schicht übersetzt dabei die objektorientierte Sicht der Anwendung in die relationale Darstellung der Daten [Grundlegende Definitionen, 00:14:19 - 00:14:55, Folie 17].
+
+Ein Hinweis zur Einordnung: Da SQL weitgehend standardisiert ist, aber in den Datenbanksystemen leicht unterschiedliche Dialekte verwendet werden, unterscheiden sich die Befehle im Detail je nach System [Grundlegende Definitionen, 00:13:44 - 00:14:19, Folie 16]. Die oben genannte Zuordnung gilt aber grundsätzlich für alle gängigen Systeme.
 
 ## 9. Wenn ich mein Datenbankmanagementsystem wechsle, muss ich dann mein komplettes Datenmodell neu erstellen?
 
-*teilweise · ABGELEHNT · Ähnlichkeit 0.866 · Claude*
+*teilweise · Fundstelle richtig · Ähnlichkeit 0.866 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. Verwandte Themen in den Ausschnitten sind das Datenbankmanagementsystem als Komponente, die das Datenbankmodell festlegt [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5], sowie die Langlebigkeit von Datenmodellen gegenüber Software [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10].
+Die Vorlesungsausschnitte beantworten nur einen Teil dieser Frage: Sie sagen, dass Datenmodelle in der Regel eine wesentlich längere Lebensdauer haben als Software und dass Daten auch dann weiterhin genutzt werden, wenn Software ersetzt wird [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10]. Daraus lässt sich ableiten, dass ein Datenmodell nicht zwingend mit einem Software- oder Systemwechsel verworfen werden muss, da Daten stabil sind und allen Anwendungen zur Verfügung stehen sollten.
 
-Der Vollständigkeit halber: Laut den Ausschnitten legt das DBMS das Datenbankmodell fest und entscheidet maßgeblich über Funktionalität und Geschwindigkeit des Systems [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5]. Außerdem gilt, dass Daten in der Regel länger leben als Software und deshalb allen Anwendungen zur Verfügung stehen sollten [Grundlegende Definitionen, 00:09:17 - 00:09:49, Folie 10]. Ob und wie sich ein Wechsel des DBMS auf das Datenmodell auswirkt, wird in den Ausschnitten jedoch nicht behandelt.
+Ob und wie das Datenmodell bei einem Wechsel des DBMS konkret angepasst werden muss, wird in den Ausschnitten nicht behandelt. Dort steht lediglich, dass das DBMS das Datenbankmodell festlegt und maßgeblich über Funktionalität und Geschwindigkeit entscheidet [Grundlegende Definitionen, 00:02:15 - 00:02:57, Folie 5]. Welche Modelleigenschaften beim Wechsel erhalten bleiben oder angepasst werden müssen, geht aus den Ausschnitten nicht hervor.
 
 ## 10. Woher weiß ich bei der Erstellung eines ER-Diagramms, ob etwas ein eigener Entitätstyp oder nur ein Attribut sein sollte?
 
 *teilweise · Fundstelle richtig · Ähnlichkeit 0.908 · Claude*
 
-Die Ausschnitte behandeln zwar die Bausteine des ER-Modells, aber nicht ausdrücklich das Abgrenzungskriterium zwischen Entitätstyp und Attribut. Dazu habe ich in den Vorlesungen nichts gefunden.
+Die Vorlesungsausschnitte behandeln zwar, was Entitätstypen, Attribute und Beziehungen sind, enthalten aber keine Regel, wie man beim Entwurf entscheidet, ob ein Sachverhalt ein eigener Entitätstyp oder ein Attribut wird.
 
-Verwandte Themen in den Ausschnitten sind die Definitionen von Entitätstyp, Beziehung und Attribut [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4] sowie die Unterscheidung zwischen starken und schwachen Entitätstypen [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
+Immerhin lassen sich die Definitionen als Orientierung nutzen: Ein Entitätstyp steht für eine Klasse von individuell identifizierbaren Objekten, ein Attribut dagegen für eine Eigenschaft einer Entität [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4]. Ein Attribut ist also eine Eigenschaft, die im Kontext zu einer Entität steht, während ein Entitätstyp Objekte beschreibt, die selbst Eigenschaften haben und zueinander in Beziehung stehen können [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7].
 
-Was sich aus den Definitionen ableiten lässt: Ein Attribut ist eine Eigenschaft einer Entität und entspricht einer Spalte einer Tabelle [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7]. Ein Entitätstyp ist dagegen eine Klasse von individuell identifizierbaren Objekten [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4]. Eine Faustregel, die daraus folgt, ist daher: Wenn es sich um eine Eigenschaft handelt, die einfach einen Wert beschreibt, ist es ein Attribut. Wenn es sich um Objekte handelt, die man eindeutig identifizieren will und die mit anderen Objekten in Beziehung stehen, ist es ein Entitätstyp. Das Kriterium, wann genau welches Vorgehen gewählt wird, wird in den Ausschnitten nicht näher erläutert.
+Die Entscheidung, welche Seite eines Sachverhalts zutrifft, wird in den Ausschnitten aber nicht behandelt.
 
 ## 11. Warum braucht man bei einer N:M-Beziehung eigentlich eine zusätzliche Tabelle?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.863 · Claude*
 
-Bei einer N:M-Beziehung kann jeder Datensatz in Tabelle R keinem, einem oder mehreren Datensätzen in Tabelle S zugeordnet sein – und umgekehrt. Eine solche Beziehung lässt sich in einer relationalen Datenbank nicht direkt abbilden, weil ein Fremdschlüssel in einer Tabelle immer nur einen Bezugswert aufnehmen kann.
+Bei einer N:M-Beziehung kann jeder Datensatz in Tabelle R keinem, einem oder mehreren Datensätzen in Tabelle S zugeordnet sein und umgekehrt [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17]. Eine solche Zuordnung lässt sich in einer relationalen Datenbank nicht direkt abbilden: Ein Fremdschlüssel in einer der beiden Tabellen könnte nur auf einen einzigen Datensatz verweisen, bei vielen Zuordnungen wären also Mehrfachwerte nötig.
 
-Deshalb wird eine separate Verknüpfungstabelle erstellt. Sie enthält die Primärschlüssel beider Tabellen als Fremdschlüssel, und die Kombination dieser beiden Attribute bildet ihren zusammengesetzten Primärschlüssel [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17]. Technisch betrachtet ergibt sich dadurch, dass eine N:M-Beziehung in Wirklichkeit zwei 1:N-Beziehungen ist [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
+Deshalb wird eine separate Verbindungstabelle angelegt. Diese enthält die Primärschlüssel beider Tabellen jeweils als Fremdschlüssel, und deren Kombination bildet den zusammengesetzten Primärschlüssel [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14]. Die Verbindungstabelle kann außerdem beziehungsspezifische Attribute enthalten, etwa ein Anmeldedatum oder eine Rollenbezeichnung [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
 
-Die Verknüpfungstabelle kann zusätzlich Attribute enthalten, die nur die Beziehung selbst betreffen, etwa ein Anmelddatum oder eine Rollenbezeichnung [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
+Technisch gesehen wird eine N:M-Beziehung damit durch zwei 1:N-Beziehungen dargestellt [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
 
-Die Vorlesungsausschnitte behandeln Verknüpfungstabellen zwar ausführlich, aber nicht, wie sich daraus Einschränkungen bei Änderungen oder Abfragen ergeben.
+Die Vorlesungsausschnitte enthalten keine Angaben dazu, wie solche Verbindungstabellen in einem konkreten Datenbanksystem umgesetzt werden.
 
 ## 12. Was ist der Unterschied zwischen einem Primärschlüssel, einem Fremdschlüssel und einem Schlüsselkandidaten?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.904 · Claude*
 
-Ein **Schlüsselkandidat** ist ein Attribut oder eine Attributkombination, die einen Datensatz eindeutig identifiziert und daher prinzipiell als Primärschlüssel infrage kommt. Eine Tabelle kann mehrere solcher Kandidaten haben [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
+Die Ausschnitte behandeln alle drei Begriffe, sodass die Frage vollständig beantwortet werden kann:
 
-Der **Primärschlüssel** ist der eine Schlüssel, auf den man sich aus den Kandidaten festlegt. Er ist minimal, identifiziert jede Entität eindeutig und wird in der Praxis oft als künstliches, einfaches Attribut gewählt, etwa eine Mitarbeiternummer oder eine ID [Datenmodellierung mit ERD, 00:03:53 - 00:04:32, Folie 6]. Ein Beispiel: In einer Mitarbeitertabelle wären Mitarbeiternummer und Name Kandidaten, gewählt wird aber die Mitarbeiternummer, weil zwei Mitarbeiter denselben Namen haben können [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
+**Schlüsselkandidat:** Ein Attribut oder eine Attributkombination, die einen Datensatz eindeutig identifiziert. Eine Tabelle kann mehrere Schlüsselkandidaten haben, aus denen einer ausgewählt wird [Datenmodellierung mit ERD, 00:06:34 - 00:07:18, Folie 10].
 
-Ein **Fremdschlüssel** ist dagegen kein Identifikationsmerkmal der eigenen Tabelle, sondern verweist auf den Primärschlüssel einer anderen Tabelle und realisiert so Beziehungen. Bei einer 1:N-Beziehung übernimmt die N-Seite den Primärschlüssel der 1-Seite als Fremdschlüssel, behält aber einen eigenen Primärschlüssel [Datenmodellierung mit ERD, 00:10:49 - 00:11:27, Folie 16]. Bei einer 1:1-Beziehung wird der Fremdschlüssel zusätzlich als Primärschlüssel der Tabelle verwendet [Datenmodellierung mit ERD, 00:09:57 - 00:10:49, Folie 15].
+**Primärschlüssel:** Der eine Schlüssel, auf den man sich festlegt. Er ist eine minimale Attributkombination, die jede Entität eindeutig identifiziert. In der Praxis wählt man häufig ein einfaches, oft künstliches Attribut wie eine Mitarbeiternummer oder eine ID [Datenmodellierung mit ERD, 00:03:53 - 00:04:32, Folie 6].
 
-Zusammengefasst: Schlüsselkandidaten sind mögliche Primärschlüssel, der Primärschlüssel ist der final gewählte Schlüssel einer Tabelle, und der Fremdschlüssel ist ein Verweis auf den Primärschlüssel einer anderen Tabelle.
+**Fremdschlüssel:** Ein Attribut in einer Tabelle, das auf den Primärschlüssel einer anderen Tabelle verweist. Bei einer 1:1-Beziehung übernimmt Tabelle S den Primärschlüssel aus R als Fremdschlüssel, der dort zugleich Primärschlüssel wird [Datenmodellierung mit ERD, 00:09:57 - 00:10:49, Folie 15]. Bei einer 1:N-Beziehung enthält die N-Seite den Fremdschlüssel, behält aber einen eigenen Primärschlüssel [Datenmodellierung mit ERD, 00:10:49 - 00:11:27, Folie 16].
+
+**Kurz zusammengefasst:** Schlüsselkandidaten sind alle möglichen eindeutigen Identifikatoren einer Tabelle. Der Primärschlüssel ist der gewählte davon, und der Fremdschlüssel ist ein Verweis auf den Primärschlüssel einer anderen Tabelle.
 
 ## 13. Warum sollte man eine 1:1-Beziehung möglichst vermeiden und wann wäre sie trotzdem sinnvoll?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.861 · Claude*
 
-Eine 1:1-Beziehung sollte man möglichst vermeiden, weil die Informationen, die auf diese Weise in Beziehung stehen, meist problemlos in einer einzigen Tabelle untergebracht werden können [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12].
+Eine 1:1-Beziehung sollte man möglichst vermeiden, weil die Informationen, die so zueinander in Beziehung stehen, meist ohnehin in einer einzigen Tabelle Platz finden [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12]. Die Aufteilung auf zwei Tabellen bringt dann nur zusätzlichen Aufwand ohne Nutzen.
 
-Sinnvoll ist sie trotzdem in zwei Fällen:
-- **Aufteilung wegen Komplexität:** Wenn eine Tabelle sehr umfangreich wird, kann man sie in zwei Tabellen aufteilen [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12].
-- **Isolation aus Zugriffsgründen:** Ein Teil der Tabelle kann getrennt werden, etwa aus Gründen der Zugriffsrechte oder des Datenschutzes [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12].
+Sinnvoll ist eine 1:1-Beziehung in zwei Fällen:
+- um eine Tabelle aufgrund ihrer Komplexität zu teilen [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12],
+- um einen Teil der Daten aus Gründen der Zugriffsrechte, etwa des Datenschutzes, zu isolieren [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12].
 
-Im gesprochenen Transkript werden als Gründe Performance bzw. Berechtigungen genannt [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12].
+Der Sprecher nennt im Transkript zusätzlich Performance-Gründe für die Trennung [Datenmodellierung mit ERD, 00:07:57 - 00:08:20, Folie 12].
 
 ## 14. Wie würde ich eine Datenbank modellieren, in der Studierende mehrere Vorlesungen besuchen und für jede Vorlesung eine individuelle Note erhalten?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.887 · Claude*
 
-Die Vorlesungen behandeln die Modellierung einer N-zu-M-Beziehung zwischen Studierenden und Vorlesungen: Ein Student kann mehrere Vorlesungen hören und eine Vorlesung von mehreren Studierenden besucht werden. Dafür wird eine eigenständige Relationstabelle mit den Attributen Matrikelnummer und Vorlesungsnummer verwendet [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19]; [Datenmodellierung mit ERD, 00:14:25 - 00:15:35, Folie 19]. Ein Beispiel dafür ist die Tabelle „hört“, in der etwa Jonas (25403) die Vorlesung 5001 hört und Fichte (26120) die Vorlesungen 5001 und 5045 [Datenmodellierung mit ERD, 00:15:36 - 00:16:24, Folie 19].
+Die Vorlesungen behandeln die Modellierung einer Beziehung zwischen Studierenden und Vorlesungen als N-zu-M-Beziehung, die durch eine eigenständige Relationstabelle umgesetzt wird. Die Entität Student hat dabei die Matrikelnummer als Primärschlüssel und den Namen, die Entität Vorlesung die Vorlesungsnummer als Primärschlüssel und den Titel [Datenmodellierung mit ERD, 00:13:24 - 00:14:25, Folie 19]. Die Beziehung „hört“ wird in einer eigenen Tabelle mit den Attributen Matrikelnummer und Vorlesungsnummer abgebildet, etwa so, dass Student 26120 die Vorlesungen 5001 und 5045 hört [Datenmodellierung mit ERD, 00:14:25 - 00:15:35, Folie 19] [Datenmodellierung mit ERD, 00:15:35 - 00:16:24, Folie 19].
 
-Zur Frage nach einer individuellen Note pro Vorlesung ist in den Ausschnitten nichts enthalten. Dazu habe ich in den Vorlesungen nichts gefunden. Verwandte Themen in den Ausschnitten sind Entitätstypen, Beziehungen, Attribute sowie Primär- und Fremdschlüssel [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4].
+Wie man dort zusätzlich eine Note pro Vorlesung speichert, wird in den Ausschnitten nicht behandelt. Nach dem Muster der Vorlesung ließe sich das Attribut Note jedoch sinnvoll in die Relationstabelle „hört“ aufnehmen, da es sowohl vom Studierenden als auch von der Vorlesung abhängt.
 
-Ein sinnvoller Ansatz auf Basis des Gezeigten: Die Note ist eine Eigenschaft der konkreten Verbindung zwischen Student und Vorlesung. Sie könnte daher als zusätzliches Attribut in der Relationstabelle „hört“ ergänzt werden, deren Primärschlüssel sich aus Matrikelnummer und Vorlesungsnummer zusammensetzt. Ob dieser Ansatz in den Vorlesungen so behandelt wird, lässt sich aus den Ausschnitten nicht entnehmen.
+Dazu, wie die Vorlesungen die Konzepte Entitätstyp, Beziehung und Attribut in der Chen-Notation erklären, siehe [Datenmodellierung mit ERD, 00:01:46 - 00:02:39, Folie 4].
 
 ## 15. Was ist ein schwacher Entitätstyp und warum kann dieser nicht unabhängig von einem starken Entitätstyp existieren?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.917 · Claude*
 
-Ein schwacher Entitätstyp kann nicht allein durch seine eigenen Attribute identifiziert werden. Deshalb benötigt er einen Fremdschlüssel, der auf den Primärschlüssel des starken Entitätstyps verweist. Zusammen mit den übrigen Attributen bildet dieser Fremdschlüssel den (zusammengesetzten) Primärschlüssel des schwachen Entitätstyps [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
+Ein schwacher Entitätstyp kann nicht allein durch seine eigenen Attribute identifiziert werden. Deshalb benötigt er einen Fremdschlüssel, der auf den Primärschlüssel des starken Entitätstyps verweist. Gemeinsam mit seinen restlichen Attributen bildet dieser Fremdschlüssel den Primärschlüssel des schwachen Entitätstyps [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20]. Im ERD erkennt man ihn an der doppelten Umrahmung [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
 
 Er kann nicht unabhängig existieren, weil er logisch und funktional an den starken Entitätstyp gebunden ist, von dem er strukturell abhängt. Der starke Entitätstyp ist ihm übergeordnet [Datenmodellierung mit ERD, 00:16:24 - 00:17:35, Folie 20].
 
-Zum Vergleich aus der Objektorientierung: Dies ähnelt einer Komposition, bei der ein Teil nur zusammen mit seinem Ganzen bestehen kann, oder einer Vererbungshierarchie, bei der die Unterklasse ohne die Oberklasse keinen Sinn ergibt [Datenmodellierung mit ERD, 00:17:35 - 00:17:55, Folie 20].
+Zur Veranschaulichung lässt sich dieser Zusammenhang mit der Komposition aus der Objektorientierung vergleichen, bei der ein Teil nur gemeinsam mit seinem Ganzen bestehen kann. Ebenso ähnelt er einer Vererbungshierarchie, in der die Unterklasse ohne die Oberklasse keinen Sinn ergibt [Datenmodellierung mit ERD, 00:17:35 - 00:17:55, Folie 20].
 
 ## 16. Was passiert mit den Bestellungen eines Kunden, wenn ich den Kunden aus der Datenbank lösche? Welche Möglichkeiten habe ich dabei?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.855 · Claude*
 
-Beim Löschen eines Kunden hängt das Verhalten von der Einstellung ON DELETE beim Fremdschlüssel ab. Die Vorlesung nennt dafür vier Aktionen: CASCADE, SET NULL, NO ACTION und RESTRICT [Datenmodellierung mit ERD, 00:23:06 - 00:23:58, Folie 28]. Welche davon konkret für Bestellungen gilt, wird in den Ausschnitten nicht erläutert. Dort steht nur allgemein, was die Aktionen auslösen sollen, nicht aber, wie sie sich bei Bestellungen auswirken.
+Die Frage lässt sich nur teilweise beantworten. Die Ausschnitte behandeln zwar das Löschverhalten bei Fremdschlüsseln, aber nicht konkret Bestellungen.
 
-Die Ausschnitte erklären jedoch, was die Löschregel im Bankbeispiel bedeutet: Wird ein Kunde gelöscht, müssen auch seine Konten bzw. Depots gelöscht werden [Datenmodellierung mit UML, 00:01:58 - 00:02:26, Folie 6]. Das entspricht dem Verhalten CASCADE, also dem Mitlöschen abhängiger Datensätze. Bei Bestellungen wäre dies analog die Möglichkeit, sie zusammen mit dem Kunden zu löschen.
+**Möglichkeiten beim Löschen:** Über ON DELETE legt man fest, was passiert, wenn ein Eintrag in der Elterntabelle gelöscht wird, auf den sich Fremdschlüssel in der Kindtabelle beziehen [Datenmodellierung mit ERD, 00:23:06 - 00:23:58, Folie 28]. Dafür stehen die Aktionen CASCADE, SET NULL, NO ACTION und RESTRICT zur Verfügung [Datenmodellierung mit ERD, 00:23:06 - 00:23:58, Folie 28]. Die Ausschnitte nennen diese Aktionen nur auf, erklären sie aber nicht im Einzelnen.
 
-Zur Wahrung der referenziellen Integrität legt man diese Verhalten beim Anlegen des Fremdschlüssels fest, damit keine verwaisten Datensätze entstehen [Datenmodellierung mit ERD, 00:23:06 - 00:23:58, Folie 28].
+**Beispiel aus der Bankdatenbank:** Dort wird das Löschverhalten im Zusammenhang mit Kunden erläutert. Wird ein Kunde gelöscht, müssen auch die zugehörigen Konten bzw. Depots gelöscht werden [Datenmodellierung mit UML, 00:01:58 - 00:02:26, Folie 6]. Das entspricht dem Prinzip einer Kaskadierung.
 
-Welche Aktion für Bestellungen konkret sinnvoll ist, wird in den Ausschnitten nicht behandelt.
+**Nicht behandelt:** Welche konkrete Aktion für Bestellungen sinnvoll ist, also ob man sie mitlöschen, auf NULL setzen oder das Löschen des Kunden verhindern sollte, wird in den Ausschnitten nicht behandelt.
 
 ## 17. Kann eine Tabelle gleichzeitig mehrere Fremdschlüssel besitzen, die auf dieselbe Tabelle verweisen? Wie würde man beispielsweise eine Vorgesetztenbeziehung modellieren?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.899 · Claude*
 
-Ja, eine Tabelle kann mehrere Fremdschlüssel besitzen, die auf dieselbe Tabelle verweisen. Das ist der Fall bei einer reflexiven Beziehung, also wenn eine Beziehung innerhalb derselben Tabelle besteht [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
+Ja, eine Tabelle kann mehrere Fremdschlüssel besitzen, die auf dieselbe Tabelle verweisen. Das ist typisch für reflexive Beziehungen.
 
-Bei einer Vorgesetztenbeziehung (IstVorgesetzterVon) gilt: Jeder Mitarbeitende kann mehrere Untergebene haben, und jeder Untergebene kann mehrere Vorgesetzte haben. Es handelt sich also um eine N:M-Beziehung innerhalb der Tabelle Personal. Dafür wird eine eigene Verknüpfungstabelle IstChefVon angelegt [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18]:
+Bei einer reflexiven N:M-Beziehung innerhalb einer Tabelle wird eine eigene Verknüpfungstabelle benötigt, die zwei Fremdschlüssel enthält, beide mit Verweis auf dieselbe Tabelle [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
 
-- Die Tabelle enthält zwei Spalten, Vorgesetzter und Untergebener.
-- Beide sind Fremdschlüssel, die auf die Spalte Personalnummer der Tabelle Personal verweisen.
-- Die Kombination aus Vorgesetzter und Untergebener bildet den zusammengesetzten Primärschlüssel.
+Für eine Vorgesetztenbeziehung bedeutet das konkret:
+- Die Personaltabelle enthält die Mitarbeitenden mit Personalnummer, Vorname und Nachname [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
+- Eine separate Tabelle `IstChefVon` enthält die beiden Spalten `Vorgesetzter` und `Untergebener`. Beide sind Fremdschlüssel auf die Spalte Personalnummer der Personaltabelle [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
+- Die Kombination aus `Vorgesetzter` und `Untergebener` bildet den zusammengesetzten Primärschlüssel dieser Tabelle [Datenmodellierung mit ERD, 00:12:27 - 00:13:24, Folie 18].
 
-Allgemein gilt für N:M-Beziehungen, dass die Verbindungstabelle die Primärschlüssel beider Partner als Fremdschlüssel enthält und diese gemeinsam den Primärschlüssel bilden [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
+Begründung: Eine Person kann mehrere Untergebene haben und ein Untergebener kann unter Umständen mehrere Vorgesetzte haben. Daher handelt es sich um eine N:M-Beziehung, die nur über eine Verknüpfungstabelle abgebildet werden kann [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
+
+Die Vorlesungsausschnitte gehen nicht darauf ein, wie sich die Rollenbezeichnung oder Hierarchieebenen einer Vorgesetztenbeziehung über die reine Verknüpfung hinaus modellieren lassen.
 
 ## 18. Was unterscheidet die Chen-Notation von der Krähenfußnotation und kann man mit beiden dieselben Sachverhalte darstellen?
 
-*stoff · Fundstelle richtig · Ähnlichkeit 0.867 · Claude*
+*stoff · Fundstelle richtig · Ähnlichkeit 0.869 · Claude*
 
-**Unterschied:** Bei der Chen-Notation werden Entitäten als Rechtecke, Beziehungen als Rauten und Attribute als eigene Elemente dargestellt; Kardinalitäten stehen direkt an den Verbindungslinien, z. B. "1" und "N" [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23]. In der Krähenfuß-Notation (Martin-Notation) werden Beziehungen als einfache Linien dargestellt, und die Kardinalität wird über grafische Symbole an den Linienenden ausgedrückt: ein kleiner Kreis für "optional", ein senkrechter Strich für "genau 1" und ein Krähenfuß für "viele" [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23].
+Die Chen-Notation und die Krähenfuß-Notation unterscheiden sich vor allem in der grafischen Darstellung der Kardinalitäten:
 
-**Gleiche Sachverhalte:** Ja, beide Notationen können dieselben Inhalte darstellen, nämlich Entitäten, Beziehungen und Kardinalitäten. Die Vorlesung zeigt dies am Beispiel "Person geboren in Geburtsort", das in Chen-, UML- und Krähenfuß-Notation dargestellt wird [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23]. Die Krähenfuß-Notation gilt dabei als weit verbreitete Werkzeug-Notation im Information Engineering [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22].
+- **Chen-Notation:** Entitäten sind Rechtecke, Beziehungen sind Rauten. Die Kardinalitäten (z. B. 1 und N) werden direkt an die Verbindungslinien geschrieben [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23].
+- **Krähenfuß-Notation (Martin):** Kardinalitäten werden über Symbole an den Linienenden dargestellt: ein Kreis für „optional“, ein senkrechter Strich für „genau 1“ und ein Krähenfuß für „viele“ [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23].
 
-Zu den Attributen, die in der Krähenfuß-Notation typischerweise nicht als eigene Elemente erscheinen, finden sich in den vorliegenden Ausschnitten keine Angaben.
+Ja, mit beiden Notationen lassen sich dieselben Sachverhalte darstellen. Entitäten, Beziehungen und Kardinalitäten finden sich in allen Notationen wieder, nur in unterschiedlicher grafischer Form [Datenmodellierung mit ERD, 00:19:24 - 00:20:34, Folie 23]. Das Beispiel „Mitarbeiter leitet Projekt“ mit einer 1:N-Beziehung kann also in beiden Notationen gleichwertig modelliert werden [Datenmodellierung mit ERD, 00:02:39 - 00:03:53, Folie 5].
 
 ## 19. Warum muss man Datenbanken überhaupt normalisieren? Was wäre so schlimm daran, alles in einer großen Tabelle zu speichern?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.890 · Claude*
 
-Die Ausschnitte beantworten die Frage nur teilweise.
+Die Vorlesungsausschnitte zur Normalisierung beantworten die Frage teilweise: Warum man normalisiert, aber nicht ausdrücklich, was an einer großen Tabelle konkret schlecht wäre.
 
-Normalisierung dient dazu, eine Tabellenstruktur so aufzuteilen, dass keine vermeidbaren Redundanzen mehr vorhanden sind [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2]. Bei redundanter Speicherung können Daten bei Änderungen nur teilweise und unvollständig angepasst werden, wodurch sie obsolet oder widersprüchlich werden. Diese Effekte nennt man Datenbank-Anomalien. Außerdem belegt mehrfache Speicherung derselben Daten unnötig Speicherplatz [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2]. Als Beispiel: Ist die Adresse eines Kunden in mehreren Datensätzen gespeichert, müssten bei einer Änderung alle Vorkommen angepasst werden [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Transkript].
+Normalisierung dient dazu, Attribute auf mehrere logisch getrennte Relationen aufzuteilen, und ihr Ziel ist eine Struktur ohne vermeidbare Redundanzen [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2]. Redundante Daten führen dazu, dass Änderungen nicht konsistent durchgeführt werden: Wenn etwa die Adresse eines Kunden in mehreren Datensätzen gespeichert ist, müssen alle Vorkommen angepasst werden, und bleibt das unvollständig, entstehen veraltete oder widersprüchliche Informationen, sogenannte Datenbank-Anomalien. Außerdem belegt die mehrfache Speicherung derselben Daten unnötig Speicherplatz [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
-Nicht behandelt wird in den Ausschnitten, wie genau eine große Tabelle konkret zu Anomalien führt (etwa Einfüge-, Lösch- oder Änderungsanomalien im Detail).
+Die Normalisierung hat also vor allem den Zweck, redundante Speicherung und die daraus folgenden Anomalien zu vermeiden [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23].
+
+Der Nachteil der Normalisierung wird ebenfalls genannt: Sie führt zu mehr Tabellen, die über Primär- und Fremdschlüssel verbunden sind, wodurch Abfragen komplexer werden [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23]. Ob dieser Effekt für Suchanfragen gravierend ist, wird im Vortrag als Frage aufgeworfen, aber nicht abschließend beantwortet. Die dritte Normalform gilt dabei als guter Kompromiss zwischen Konsistenz und Effizienz [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23].
+
+Was genau bei einer einzigen großen Tabelle konkret schiefgeht, etwa welche Abhängigkeiten dafür verantwortlich sind, wird in den vorliegenden Ausschnitten nicht behandelt.
 
 ## 20. Kannst du mir den Unterschied zwischen der ersten, zweiten und dritten Normalform anhand eines einfachen Beispiels erklären?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.865 · Claude*
 
-Die Ausschnitte erklären die 2NF und 3NF, zur 1NF gibt es jedoch keinen Ausschnitt. Die Erklärung der 1NF kann ich daher nicht aus den Vorlesungen belegen. Das folgende Beispiel zur 2NF und 3NF stützt sich auf die Ausschnitte:
+Die drei Normalformen bauen aufeinander auf:
 
-**Zweite Normalform (2NF):** Jedes Nichtschlüsselattribut muss vom *gesamten* Primärschlüssel abhängen, nicht nur von einem Teil davon [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Die Vorlesung nennt dafür das Beispiel eines zusammengesetzten Schlüssels: Hängt ein Attribut nur von einer der beiden Schlüsselspalten ab, liegt eine partielle Abhängigkeit vor, die gegen die 2NF verstößt.
+**1NF:** Alle Attributwerte sind atomar, es gibt also keine Listen oder Wiederholungsgruppen in einer Zelle. Dazu habe ich in den Ausschnitten keine genaue Fundstelle mit Beispiel gefunden; die 1NF wird nur als Voraussetzung der 2NF erwähnt [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9].
 
-**Dritte Normalform (3NF):** Die 3NF baut auf der 2NF auf und verbietet zusätzlich transitive Abhängigkeiten. Kein Nichtschlüsselattribut darf von einem anderen Nichtschlüsselattribut abhängen [Normalisierung und Normalformen, 00:10:08 - 00:10:43, Folie 17].
+**2NF:** Ein Relationstyp ist in der 2NF, wenn er in der 1NF ist und jedes Nichtschlüsselattribut vom *vollen* Primärschlüssel abhängt, nicht nur von einem Teil davon [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Bei einem zusammengesetzten Schlüssel wäre z. B. eine Spalte, die nur von einer der beiden Schlüsselspalten abhängt, eine partielle Abhängigkeit und verletzt die 2NF.
 
-**Beispiel Kundentabelle** [Normalisierung und Normalformen, 00:10:43 - 00:11:15, Folie 18]: Enthält die Tabelle Kundennummer, Kundentyp, Vor- und Nachname sowie Firmenname, ist das Vorhandensein eines Namens oder Firmennamens vom Kundentyp abhängig, nicht direkt vom Primärschlüssel. Das ist eine transitive Abhängigkeit und verletzt die 3NF.
+**3NF:** Ein Relationstyp ist in der 3NF, wenn er in der 2NF ist und kein Nichtschlüsselattribut transitiv von einem anderen Nichtschlüsselattribut abhängt [Normalisierung und Normalformen, 00:10:08 - 00:10:43, Folie 17]. Ein Beispiel aus den Vorlesungen: In einer Kundentabelle hängt die Frage, ob ein Name oder ein Firmenname eingetragen wird, vom Kundentyp ab und nicht direkt von der Kundennummer. Diese transitive Abhängigkeit verletzt die 3NF [Normalisierung und Normalformen, 00:10:43 - 00:11:15, Folie 18].
 
-Kurz gesagt: Die 2NF betrifft die Abhängigkeit vom *ganzen* Schlüssel, die 3NF die Abhängigkeit *direkt* vom Schlüssel statt über Umwege.
+Ein einfaches Beispiel zur Verdeutlichung: Eine Tabelle Bestellung(Bestellnr, Kundennr, Kundenort) mit Kundenort als Attribut ist in der 2NF, verletzt aber die 3NF, weil Kundenort von Kundennr und nicht direkt von Bestellnr abhängt. Auslagern in eine eigene Kundentabelle löst das. Dieses Beispiel ist eine eigene Ergänzung und nicht aus den Vorlesungsausschnitten.
 
 ## 21. Was bedeutet es, dass ein Attribut atomar sein muss? Darf ich mehrere Telefonnummern in einer einzigen Zelle speichern?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.859 · Claude*
 
-Atomar bedeutet, dass jeder Wert in einem Datenfeld genau eine, nicht weiter zerlegbare Information enthält. Die Erste Normalform verlangt, dass alle Informationen einer Tabelle atomar vorliegen, sodass jede Information eine eigene Spalte bekommt [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6]. Zusammengesetzte Felder wie ganze Adressen oder Listen in einer Zelle sind daher nicht zulässig; Straße, Hausnummer, Postleitzahl und Ort werden jeweils separat gespeichert [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6].
+**Atomar bedeutet:** Jeder Wert steht einzeln in einem Datenfeld. Laut Vorlesung gilt eine Tabelle in der Ersten Normalform (1NF), wenn alle Informationen atomar vorliegen, also jede Information eine eigene Spalte bekommt [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6]. Keine Listen in einer Zelle und keine zusammengesetzten Felder: Eine Adresse wird z. B. in Straße, Hausnummer, Postleitzahl und Ort getrennt gespeichert [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6].
 
-Zu Ihrer Frage: Mehrere Telefonnummern in einer einzigen Zelle zu speichern, verletzt die Erste Normalform. Die Ausschnitte nennen dafür keine ausdrückliche Lösung. Aus dem Prinzip der atomaren Werte ergibt sich aber, dass die Telefonnummern entweder auf mehrere Spalten verteilt oder, bei variabler Anzahl, in eine eigene Tabelle mit Fremdschlüssel ausgelagert werden müssten. Die konkrete Umsetzung dieser Lösung wird in den betrachteten Vorlesungsausschnitten nicht behandelt.
+**Zu Ihrer Frage:** Nein, mehrere Telefonnummern sollten nicht in einer einzigen Zelle gespeichert werden, da dies der 1NF widerspricht [Normalisierung und Normalformen, 00:03:09 - 00:03:36, Folie 6]. Stattdessen sollten Sie die Telefonnummern z. B. in einer eigenen Tabelle speichern, die über einen Fremdschlüssel mit der Personentabelle verbunden ist [Grundlegende Definitionen, 00:06:41 - 00:07:43, Folie 7]. Ob dies genau so in der Vorlesung als Lösung für Telefonnummern behandelt wird, geht aus den Ausschnitten nicht explizit hervor; die Lösung folgt aus den Definitionen zu Fremdschlüsseln und Beziehungen.
 
 ## 22. Was ist der Unterschied zwischen einer partiellen und einer transitiven Abhängigkeit?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.852 · Claude*
 
-Die Vorlesung behandelt die transitive Abhängigkeit, die partielle Abhängigkeit wird in den vorliegenden Ausschnitten nicht erklärt.
+Die Ausschnitte behandeln transitive Abhängigkeiten, nicht ausdrücklich partielle Abhängigkeiten. Daher kann ich nur den Teil zur transitiven Abhängigkeit beantworten.
 
-Eine transitive Abhängigkeit liegt vor, wenn ein Nichtschlüsselattribut nicht direkt vom Primärschlüssel abhängt, sondern über ein anderes Nichtschlüsselattribut. Beispiel: Ob ein Name oder ein Firmenname eingetragen ist, hängt vom Kundentyp ab und nicht direkt von der Kundennummer [Normalisierung und Normalformen, 00:10:43 - 00:11:15, Folie 18]. Dieser Verstoß gegen die dritte Normalform wird durch die Aufteilung in Kunde, Privatkunde und Geschäftskunde behoben [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19].
+Eine transitive Abhängigkeit liegt vor, wenn ein Nichtschlüssel-Attribut nicht direkt vom Primärschlüssel abhängt, sondern über ein anderes Nichtschlüssel-Attribut. Im Beispiel "Kunde" ist das so: Ob ein Name oder Firmenname existiert, hängt vom Kundentyp ab und nicht vom Primärschlüssel Kundennummer [Normalisierung und Normalformen, 00:10:43 - 00:11:15, Folie 18]. Dies verletzt die dritte Normalform. Die Lösung besteht darin, Privatkunde und Geschäftskunde in eigene Tabellen auszulagern, die über die Kundennummer verbunden sind [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19].
 
-Zur partiellen Abhängigkeit (Verstoß gegen die zweite Normalform) finden sich in den Ausschnitten nur Verweise, eine Definition fehlt dort.
+Zur partiellen Abhängigkeit, also einer Abhängigkeit eines Nichtschlüssel-Attributs von nur einem Teil eines zusammengesetzten Schlüssels, finden sich in den Ausschnitten keine Angaben.
 
 ## 23. Wenn meine Tabelle nur einen einfachen Primärschlüssel besitzt und bereits in der ersten Normalform ist, befindet sie sich dann automatisch in der zweiten Normalform?
 
 *teilweise · Fundstelle richtig · Ähnlichkeit 0.908 · Claude*
 
-Ja, laut den Vorlesungsausschnitten ist das der Fall. Die 2NF verlangt, dass sich die Tabelle in der 1NF befindet und dass jedes Nichtschlüsselattribut vom vollen Primärschlüssel abhängt, nicht nur von einem Teil davon [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Besteht der Primärschlüssel nur aus einem einzigen Attribut, kann es keine partielle Abhängigkeit von "einem Teil des Schlüssels" geben. Die Bedingung ist damit ohne weitere Prüfung erfüllt. Im Transkript wird die partielle Abhängigkeit ausdrücklich nur für zusammengesetzte Schlüssel beschrieben [Normalisierung und Normalformen, 00:06:04 - 00:06:37, Folie 10].
+Ja, das ist korrekt. Die 2NF verlangt, dass jedes Nichtschlüsselattribut vollständig vom gesamten Primärschlüssel abhängt, und eine partielle Abhängigkeit kann nur dann auftreten, wenn der Primärschlüssel aus mehreren Attributen besteht. Bei einem einfachen Primärschlüssel ist eine Tabelle, die bereits in der 1NF ist, daher automatisch auch in der 2NF [Normalisierung und Normalformen, 00:06:04 - 00:06:37, Folie 10] [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9].
+
+Hinweis: Mit der 3NF ist das nicht gleichbedeutend. Eine Tabelle in der 2NF kann noch transitive Abhängigkeiten zwischen Nichtschlüsselattributen enthalten, die erst in der 3NF aufgelöst werden [Normalisierung und Normalformen, 00:10:08 - 00:10:43, Folie 17].
 
 ## 24. Welche konkreten Probleme können entstehen, wenn die Adresse eines Kunden bei jeder seiner Bestellungen erneut gespeichert wird?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.862 · Claude*
 
-Wenn die Adresse eines Kunden bei jeder Bestellung erneut gespeichert wird, entstehen vor allem Redundanzen. Die Lernunterlagen beschreiben dies so: Dieselben Adressdaten tauchen mehrfach auf, was zu Redundanz und damit zu einer Verletzung der dritten Normalform führt [Normalisierung und Normalformen, 00:11:46 - 00:12:11, Folie 20].
+Wenn die Adresse eines Kunden bei jeder Bestellung erneut gespeichert wird, entstehen vor allem Redundanzen und daraus folgende Datenbank-Anomalien. Die Vorlesung nennt dazu: Ändert sich die Adresse, müssten alle Vorkommen manuell angepasst werden; geschieht das nicht vollständig, werden die Daten inkonsistent, teilweise veraltet oder widersprüchlich [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2]. Zudem belegt die mehrfache Speicherung derselben Daten unnötig Speicherplatz [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
 
-Daraus ergeben sich folgende Probleme:
+Außerdem verletzt die wiederholte Adressspeicherung die dritte Normalform, weil die Adressdaten nicht direkt vom Primärschlüssel abhängen, sondern ein eigenes Datenobjekt bilden und mehrfach auftreten [Normalisierung und Normalformen, 00:11:46 - 00:12:11, Folie 20]. Als Lösung wird eine zentrale Adress-Tabelle empfohlen, auf die Kunden nur über eine Adress-ID verweisen. So wird jede Adresse nur einmal gespeichert [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
 
-- **Inkonsistenz bei Änderungen:** Ändert sich die Adresse, müssten alle Vorkommen angepasst werden. Geschieht das nicht vollständig, entstehen veraltete oder widersprüchliche Daten. Man spricht dann von Datenbank-Anomalien [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
-- **Unnötiger Speicherplatz:** Dieselben Daten werden mehrfach gespeichert und belegen unnötig Speicherplatz [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2].
-- **Fehlende Abhängigkeit vom Primärschlüssel:** Die Adressdaten hängen nicht direkt vom Primärschlüssel ab, sondern bilden ein eigenes Datenobjekt. Die Lösung besteht darin, eine zentrale Adress-Tabelle einzuführen, auf die Kunden nur noch über eine Adress-ID verweisen [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
-
-Die Vorlesung nennt außerdem eine Feinoptimierung: Zwischen PLZ und Ort besteht eine weitere Abhängigkeit, die über eine separate PLZ-Ort-Tabelle verwaltet werden kann [Normalisierung und Normalformen, 00:12:37 - 00:13:07, Folie 22].
-
-Zu den konkreten Auswirkungen auf die Bestellungen selbst (z. B. Bestellhistorie bei Adressänderungen) finde ich in den Ausschnitten keine weiteren Angaben.
+Zu einzelnen Details, etwa wie eine Adressänderung bei bestehenden Bestellungen genau behandelt werden soll, habe ich in den Vorlesungen nichts gefunden. Verwandte Themen in den Ausschnitten sind die transitiven Abhängigkeiten und die Aufteilung in Tabellen wie Kunde, Privatkunde und Geschäftskunde [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19].
 
 ## 25. Wenn ich alle Tabellen normalisiere und dadurch immer mehr Tabellen entstehen, wird meine Datenbank dann nicht irgendwann langsamer?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.884 · Claude*
 
-Die Frage ist nur teilweise beantwortbar. Die Ausschnitte sagen, dass Normalisierung zu mehr Tabellen führt, die über Primär- und Fremdschlüssel verbunden sind, und dass dadurch Suchanfragen komplexer werden [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23]. Ob das Gesamtsystem dadurch tatsächlich langsamer wird, wird so nicht ausgeführt, und genau daraus ergibt sich die Frage nach den Auswirkungen auf Suchanfragen.
+Die Frage ist nur teilweise beantwortet: Die Ausschnitte sagen, dass Normalisierung zu mehr Tabellen führt, die über Primär- und Fremdschlüssel verbunden sind, und dass dies Suchanfragen komplexer macht [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23]. Eine Verlangsamung wird dabei nicht ausdrücklich bestätigt, nur angedeutet.
 
-Zur Einordnung: Laut der Vorlesung ist die dritte Normalform ein guter Kompromiss. Sie gewährleistet Konsistenz und Effizienz, ohne die Performance unnötig zu belasten, und ist für die meisten Anwendungen ausreichend [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23]. Man muss also nicht unbedingt jede Tabelle maximal zerlegen.
+Laut Vorlesung ist die dritte Normalform ein guter Kompromiss: Sie gewährleistet Konsistenz und Effizienz, ohne die Performance unnötig zu belasten, und ist für die meisten Anwendungen ausreichend [Normalisierung und Normalformen, 00:13:07 - 00:13:35, Folie 23]. Man muss also nicht zwingend immer weiter normalisieren.
 
-Nicht behandelt wird in den Ausschnitten, wie stark sich zusätzliche Joins konkret auf die Abfragegeschwindigkeit auswirken oder wie man dies optimiert.
+Nicht behandelt wird in den Vorlesungen, wie stark sich die Abfragen konkret verlangsamen, und ob oder wie man dem etwa durch gezielte Denormalisierung entgegenwirkt.
 
 ## 26. In der Vorlesung wurde erwähnt, dass man die zweite Normalform teilweise schon durch die Erstellung eines ER-Diagramms erreicht. Bedeutet das, dass ein gutes ER-Diagramm die Normalisierung überflüssig macht?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.886 · Claude*
 
-Nein, das lässt sich aus den Ausschnitten nicht schließen. Die Normalisierung wird in den Ausschnitten nur insofern erwähnt, als die 2NF „meistens schon indirekt erreicht“ wird, wenn der Entwickler ein ER-Diagramm erstellt [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Das Wort „meistens“ zeigt, dass es Ausnahmen gibt, und eine Prüfung auf Normalformen wird daher nicht als überflüssig dargestellt.
+Nein, so ist es nicht gemeint. Die Vorlesung sagt lediglich, dass die 2NF "meistens schon indirekt erreicht" wird, wenn ein ER-Diagramm erstellt wird [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Das ist eine Erfahrungsaussage und kein Ersatz für die Prüfung.
 
-Die Definition der 2NF lautet: Ein Relationstyp befindet sich in der 2NF, wenn er in der 1NF ist und jedes Attribut vom vollen Primärschlüssel abhängt, nicht nur von einem Teil davon [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Ein ER-Diagramm garantiert dies nicht automatisch.
+Zur Einordnung: Die 2NF verlangt, dass jedes Nicht-Schlüssel-Attribut vollständig vom gesamten Primärschlüssel abhängt. Bei einem zusammengesetzten Primärschlüssel sind partielle Abhängigkeiten verboten, also Abhängigkeiten von nur einem Teil des Schlüssels [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Ein sorgfältig modelliertes ER-Diagramm vermeidet solche Fälle oft von selbst, weil Attribute dort meist dem Entitätstyp zugeordnet werden, zu dem sie tatsächlich gehören.
 
-Zum Thema ER-Diagramm selbst, also ob es die Normalisierung ersetzt, werden in den Ausschnitten keine Aussagen gemacht.
+Die Vorlesung betont aber auch, dass gute Entwickler für die 2NF kein Modell auf dem Papier brauchen, sondern Geschäftsprozesse direkt mit dem Kunden klären können [Normalisierung und Normalformen, 00:05:43 - 00:06:04, Folie 9]. Das bedeutet nicht, dass die Normalisierung entfällt, sondern dass erfahrene Entwickler sie oft implizit einhalten.
+
+Zu den weiteren Normalformen (3NF usw.) und dem Vorgehen bei der Normalisierung enthalten die vorliegenden Ausschnitte keine Angaben. Dazu kann ich aus diesen Ausschnitten nichts Verlässliches sagen.
 
 ## 27. Gibt es Situationen, in denen es sinnvoll ist, bewusst gegen eine Normalform zu verstoßen, beispielsweise bei einem Data Warehouse?
 
-*teilweise · ABGELEHNT · Ähnlichkeit 0.854 · Claude*
+*teilweise · Fundstelle fehlt/falsch · Ähnlichkeit 0.854 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. Verwandte Themen in den Ausschnitten sind die Normalformen (0NF bis 3NF), transitive Abhängigkeiten und die Adress-Auslagerung in eine eigene Tabelle [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
+Ja, die Vorlesungsausschnitte nennen dazu einen Hinweis, aber nicht den Fall Data Warehouse selbst.
+
+Die Ausschnitte behandeln die Normalisierung im relationalen Datenbankdesign: Die nullte Normalform ist eine unnormalisierte Tabelle, in der alle Datenelemente zusammengefasst sind, und sie muss Schritt für Schritt normalisiert werden [Normalisierung und Normalformen, 00:01:50 - 00:02:20, Folie 4]. Die Einführung einer zentralen Adress-Tabelle vermeidet doppelte Daten und erfüllt die Anforderung, dass alle Informationen direkt vom Primärschlüssel abhängen [Normalisierung und Normalformen, 00:12:11 - 00:12:37, Folie 21].
+
+Zu der Frage, ob und wann man bewusst gegen eine Normalform verstößt, etwa in einem Data Warehouse, steht in den Ausschnitten nichts. Dazu habe ich in den Vorlesungen nichts gefunden. Die Ausschnitte behandeln außerdem keine Data Warehouses oder Denormalisierung als Entwurfsentscheidung.
 
 ## 28. Warum verwendet man bei der Datenmodellierung UML-Klassendiagramme, obwohl UML eigentlich auch zur Softwaremodellierung gedacht ist?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.894 · Claude*
 
-Die Ausschnitte beantworten die Frage nur teilweise. Sie zeigen, dass UML-Klassendiagramme heute als Standard zur Modellierung von Datenstrukturen gelten und in ISO-Normen als zeitgemäßer Ersatz für klassische ER-Diagramme empfohlen werden [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22]. Die Vorlesung nennt außerdem, dass man sich bei der Datenmodellierung nur für Klassenattribute und deren Beziehungen interessiert, während Operationen und Methoden keine Rolle spielen [Datenmodellierung mit UML, 00:00:00 - 00:00:53, Folie 2]. Attribute erhalten dabei Java-Datentypen, damit die spätere Umsetzung in Java oder relationalen Datenbanken erleichtert wird [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3].
+Die Ausschnitte erklären nicht ausdrücklich, warum UML-Klassendiagramme trotz ihrer Herkunft als Softwaremodellierungssprache gewählt werden. Sie zeigen aber Gründe, die dafür sprechen: UML-Klassendiagramme gelten heute als Standard zur Modellierung von Datenstrukturen und werden in ISO-Normen als zeitgemäßer Ersatz für klassische ER-Diagramme empfohlen [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22].
 
-Warum genau UML auch für die Datenmodellierung gewählt wird, obwohl es primär ein Softwaremodellierungswerkzeug ist, wird in den Ausschnitten nicht ausdrücklich begründet. Hier fehlt also die Begründung.
+Für die Datenmodellierung wird das Klassendiagramm außerdem auf Attribute und Beziehungen reduziert, Operationen und Methoden sind dabei unbedeutend [Datenmodellierung mit UML, 00:00:00 - 00:00:53, Folie 2]. Die Attribute werden mit Java-Datentypen versehen, was die spätere Umsetzung in Java oder relationalen Datenbanken erleichtert [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3]. Zudem legen Multiplizitäten fest, wie viele Objekte miteinander verknüpft sein können oder müssen [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4].
+
+Welche Vorteile UML gegenüber anderen Notationen wie der Chen- oder Krähenfuß-Notation genau bietet, wird in den Ausschnitten nicht weiter erläutert.
 
 ## 29. Was ist der Unterschied zwischen einer Assoziation, einer Aggregation und einer Komposition?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.890 · Claude*
 
-Eine Assoziation ist die allgemeine Verbindung zwischen zwei Klassen. Aggregation und Komposition sind Sonderformen davon, die eine Teil-Ganzes-Beziehung beschreiben. Der Unterschied liegt in der Abhängigkeit des Teils vom Ganzen:
+Eine **Assoziation** ist die allgemeine Beziehung zwischen zwei Klassen. Sie beschreibt nur, dass Objekte miteinander in Verbindung stehen, und kann navigierbar sein, wobei die Richtung über Pfeile festgelegt wird [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Hat die Verbindung selbst Eigenschaften, wird sie als Assoziationsklasse modelliert [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
 
-- **Aggregation:** Das Teil kann auch ohne das Ganze existieren. Beispiel: Ein Student kann Teil einer Übungsgruppe sein, existiert aber auch ohne sie [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14]. Ebenso kann ein Rad einzeln gelagert sein, ohne zu einem Auto zu gehören [Datenmodellierung mit UML, 00:07:10 - 00:07:28, Folie 15].
+Eine **Aggregation** ist eine Teil-Ganzes-Beziehung, bei der das Teil auch ohne das Ganze existieren kann. Beispiele sind Dreieck und Punkt oder Auto und Rad, denn ein Rad kann auch einzeln gelagert sein [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14; 00:07:10 - 00:07:28, Folie 15].
 
-- **Komposition:** Das Teil kann nicht ohne sein Ganzes existieren. Wird das Ganze gelöscht, wird auch das Teil gelöscht. Beispiel: Ein Raum existiert nicht ohne sein Haus [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14]. Ebenso verschwinden beim Löschen eines Verzeichnisses alle enthaltenen Dateien [Datenmodellierung mit UML, 00:07:32 - 00:07:56, Folie 16].
+Eine **Komposition** ist eine stärkere Teil-Ganzes-Beziehung: Das Teil kann nicht ohne sein Ganzes existieren. Wird das Ganze gelöscht, wird auch das Teil gelöscht. Beispiele sind Haus und Raum sowie Verzeichnis und Datei [Datenmodellierung mit UML, 00:06:17 - 00:07:10, Folie 14; 00:07:28 - 00:07:56, Folie 16].
 
-- **Assoziation:** Hierzu gehört die allgemeine Verbindung ohne Aussage über Teil-Ganzes-Abhängigkeiten. Zusätzlich kann eine Assoziation eigene Attribute besitzen; dann spricht man von einer Assoziationsklasse [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
-
-Zur grafischen Unterscheidung: Bei der Aggregation wird eine leere Raute verwendet, bei der Komposition eine ausgefüllte Raute [Datenmodellierung mit UML, 00:07:32 - 00:07:56, Folie 16].
+**Kurz gesagt:** Eine Assoziation ist eine allgemeine Verbindung. Die Aggregation ist eine lockere Teil-Ganzes-Beziehung, bei der das Teil unabhängig existieren kann. Die Komposition ist eine enge Teil-Ganzes-Beziehung, bei der das Teil vom Ganzen abhängig ist.
 
 ## 30. Ich verstehe die Multiplizitäten nicht ganz. Was ist der Unterschied zwischen 0..*, 1..* und 0..1?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.873 · Claude*
 
-Die Multiplizitäten geben an, wie viele Objekte auf der anderen Seite einer Assoziation ein Objekt kennen kann oder muss.
+Die Multiplizitäten geben an, wie viele Objekte einer Klasse mit einem Objekt der anderen Klasse in Beziehung stehen können oder müssen.
 
-- **0..\*** (unspezifiziert bzw. „kann, muss aber nicht“): Es können beliebig viele Objekte sein, auch keines. Die Beziehung ist also optional. [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4]
-- **1..\*** (Muss-Assoziation): Es muss mindestens ein Objekt in Beziehung stehen, nach oben hin sind beliebig viele erlaubt. [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4]
-- **0..1** (Kann-Assoziation mit Obergrenze): Es darf höchstens ein Objekt in Beziehung stehen, es muss aber keines sein. [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4]
+- **0..\*** (Kann-Assoziation, beliebig viele): Ein Objekt kann mit beliebig vielen Objekten in Beziehung stehen, muss aber nicht. Es ist also auch null Beziehungen möglich. [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4]
+- **1..\*** (Muss-Assoziation, mindestens eins): Ein Objekt muss mit mindestens einem und beliebig vielen anderen Objekten in Beziehung stehen. Null Beziehungen sind nicht erlaubt. [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4]
+- **0..1** (Kann-Assoziation, höchstens eins): Ein Objekt kann mit höchstens einem anderen Objekt in Beziehung stehen, muss aber nicht.
 
-Der entscheidende Unterschied liegt also in zwei Fragen: Ist die Beziehung verpflichtend (untere Grenze 1 statt 0)? Und wie viele Objekte sind maximal erlaubt (1 oder beliebig viele)?
+Ein Beispiel aus dem Simultan-Schach: Ein Spieler spielt zwischen 1 und 8 Partien gleichzeitig, also mindestens eine und höchstens acht. Jede Partie besteht aus genau zwei Spielern. [Datenmodellierung mit UML, 00:01:41 - 00:01:58, Folie 5]
 
-**Beispiel Simultan-Schach:** Ein Spieler spielt zwischen einer und acht Partien gleichzeitig, jede Partie besteht aus genau zwei Spielern. Hier wird also eine Multiplizität wie 1..8 verwendet, und auf der Partie-Seite steht 2. [Datenmodellierung mit UML, 00:01:41 - 00:01:58, Folie 5]
-
-Hinweis: Die Vorlesung behandelt die Multiplizitäten im Klassendiagramm; zur Notation der Grenzen (z. B. ob „0..\*“ oder „\*“ geschrieben wird) gibt es in den Ausschnitten keine genauere Angabe.
+Zu den Ausschnitten über Mengen und Zahlen in der Mathematik-Vorlesung finde ich dagegen nichts zu Multiplizitäten in UML-Klassendiagrammen.
 
 ## 31. Was bedeutet die Navigierbarkeit einer Assoziation und welchen Einfluss hat sie auf die spätere Implementierung?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.888 · Claude*
 
-Die Navigierbarkeit einer Assoziation gibt an, in welcher Richtung eine Beziehung durchlaufen werden kann: Ein Objekt von A kann auf Objekte von B zugreifen, aber nicht notwendigerweise umgekehrt [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Bei einer bidirektionalen Assoziation ist der Zugriff in beide Richtungen möglich, bei einer einseitigen nur in eine Richtung; unspezifizierte Navigierbarkeit sagt nichts über die Gegenrichtung aus [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
+Die Navigierbarkeit einer Assoziation legt fest, in welche Richtung eine Beziehung durchlaufen werden kann: Ein Objekt von A kann auf Objekte von B zugreifen, aber nicht notwendigerweise umgekehrt [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Ist die Assoziation bidirektional, können beide Seiten zugreifen. Ist sie nicht spezifiziert, trifft das Diagramm keine Aussage über die Richtung [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
 
-Für die Implementierung hat das folgende Konsequenz: Jeder Zugriff erfolgt über einen Methodenaufruf, daher muss ein A-Objekt eine Referenz auf ein B-Objekt besitzen, wenn es B kennen können muss [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7]. Die Referenz muss nicht immer ausgeprägt sein, sie kann auch null sein [Datenmodellierung mit UML, 00:03:20 - 00:04:00, Folie 8]. Wird eine Assoziation nur in eine Richtung navigierbar modelliert, muss also nur in der einen Klasse eine Referenz angelegt werden; bei bidirektionaler Navigierbarkeit benötigen beide Klassen eine Referenz auf das jeweils andere Objekt [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
+Für die Implementierung hat das folgende Konsequenzen:
 
-Die Vorlesungsausschnitte enthalten keine Angaben zu konkreten Programmiersprachen oder Detailfragen zur Verwaltung der Referenzen darüber hinaus.
+- Jeder Zugriff erfolgt über einen Methodenaufruf, daher muss ein A-Objekt eine Referenz auf ein B-Objekt besitzen [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
+- Die Referenz muss nicht zwingend belegt sein, sie kann auch null sein [Datenmodellierung mit UML, 00:03:20 - 00:04:00, Folie 8].
+- Eine Referenz in der einen Richtung ermöglicht keinen Zugriff in der anderen Richtung. Für eine bidirektionale Assoziation braucht man daher Referenzen in beide Klassen [Datenmodellierung mit UML, 00:02:26 - 00:03:20, Folie 7].
+
+Zur Frage, wie sich die Navigierbarkeit konkret in Code-Attributen und Methoden niederschlägt, enthalten die Ausschnitte keine Angaben.
 
 ## 32. Wann benötigt man eine Assoziationsklasse anstelle einer gewöhnlichen Assoziation?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.870 · Claude*
 
-Eine Assoziationsklasse benötigt man, wenn die Verbindung zwischen zwei Klassen selbst Attribute besitzt, die weder zur einen noch zur anderen Klasse gehören. Im Beispiel liefert ein Lieferant ein Produkt mit einem individuellen, mengenabhängigen Rabatt; dieser Rabatt gehört zur Verbindung zwischen Lieferant und Produkt und wird deshalb in einer eigenen Klasse dazwischen hinterlegt [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9].
+Eine Assoziationsklasse benötigt man dann, wenn die Verbindung selbst eigene Attribute besitzt, also Informationen, die weder zur einen noch zur anderen Klasse gehören. [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9] Das Beispiel dafür ist ein Lieferant, der ein Produkt mit einem mengenabhängigen individuellen Rabatt liefert: Der Rabatt gehört weder zum Lieferanten noch zum Produkt, sondern zur Verbindung zwischen beiden. Deshalb wird er in einer eigenen Klasse hinterlegt, die Lieferant und Produkt verbindet. [Datenmodellierung mit UML, 00:03:59 - 00:04:27, Folie 9]
+
+Eine gewöhnliche Assoziation sagt dagegen nur, dass ein Objekt andere Objekte kennen kann, also eine reine „kennt“-Beziehung ohne eigene Daten. [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4]
 
 ## 33. Wie würde man einen Kunden modellieren, der entweder Privatkunde oder Geschäftskunde sein kann? Wäre hier eine Vererbung sinnvoll?
 
 *stoff · Fundstelle richtig · Ähnlichkeit 0.866 · Claude*
 
-Die Vorlesungsausschnitte beantworten nur einen Teil der Frage.
+Ja, die Vorlesungsausschnitte beantworten die Frage zum Teil.
 
-**Zur Modellierung als Vererbung:** In der Vorlesung wird Vererbung an Beispielen wie Person → Kunde, Mitarbeiter, Student oder Tier → Hund, Katze, Maus erklärt, bei denen eine Oberklasse immer weiter spezifiziert wird [Datenmodellierung mit UML, 00:05:18 - 00:05:45, Folie 12]. Dieses Prinzip spricht dafür, Privatkunde und Geschäftskunde als Unterklassen einer gemeinsamen Klasse Kunde zu modellieren.
+**Modellierung über Spezialisierung/Vererbung:** Die Vorlesung zeigt Vererbung anhand eines Oberbegriffs, der immer weiter spezifiziert wird, etwa Person mit den Unterklassen Kunde, Mitarbeiter, Student oder Lieferant [Datenmodellierung mit UML, 00:05:18 - 00:05:45, Folie 12]. Übertragen auf die Frage bietet sich also ein allgemeiner Kunde als Oberklasse an, von dem Privatkunde und Geschäftskunde abgeleitet werden.
 
-**Zur Normalisierung:** Die Vorlesung zeigt außerdem, dass Kunde mit Kundennummer und Adresse als allgemeine Tabelle bestehen bleibt, während Privatkunde (Vorname, Nachname) und Geschäftskunde (Firmenname) als spezialisierte Tabellen über die Kundennummer verbunden werden. So hängt jedes Attribut direkt vom Primärschlüssel ab und es entstehen keine transitiven Abhängigkeiten [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19]. Auf Folie 13 wird zudem die Kundennummer als Primärschlüssel eingeführt, von dem die übrigen Attribute abhängen [Normalisierung und Normalformen, 00:07:13 - 00:07:39, Folie 13].
+**Umsetzung im relationalen Schema:** Bei der Normalisierung wird vorgeschlagen, die allgemeine Tabelle Kunde mit Kundennummer und Adresse beizubehalten und die spezialisierten Daten in die Tabellen Privatkunde (Vorname, Nachname) und Geschäftskunde (Firmenname) auszulagern, jeweils verbunden über die Kundennummer. Dadurch hängt jedes Attribut direkt vom Primärschlüssel ab und es entstehen keine transitiven Abhängigkeiten [Normalisierung und Normalformen, 00:11:15 - 00:11:46, Folie 19].
 
-**Nicht behandelt:** Ob sich eine Vererbung im konkreten Fall „entweder Privatkunde oder Geschäftskunde“ (also eine Ausschließlichkeitsbedingung) besonders eignet, wird in den Ausschnitten nicht erläutert.
+**Nicht behandelt:** Die Ausschnitte erklären nicht ausdrücklich, wie man festlegt, dass ein Kunde genau eine der beiden Rollen hat, oder wie diese Einschränkung in UML (z. B. als Disjunktheit) dargestellt wird.
 
 ## 34. Wie lässt sich eine Komposition aus einem UML-Klassendiagramm mithilfe von Fremdschlüsseln und Löschregeln in einer relationalen Datenbank umsetzen?
 
 *teilweise · Fundstelle fehlt/falsch · Ähnlichkeit 0.872 · Claude*
 
-Die bereitgestellten Ausschnitte behandeln zwar UML-Klassendiagramme, Multiplizitäten und die Umsetzung von N:M-Beziehungen über Verbindungstabellen mit Fremdschlüsseln. Sie erwähnen jedoch weder die UML-Komposition noch Löschregeln (etwa CASCADE) als Mittel zur Umsetzung in einer relationalen Datenbank.
+Die Vorlesungsausschnitte behandeln Assoziationen, Multiplizitäten und die Umsetzung von N:M-Beziehungen über Verbindungstabellen mit Fremdschlüsseln. Zur Komposition selbst, also der Übersetzung einer UML-Komposition in Fremdschlüssel und Löschregeln (z. B. ON DELETE CASCADE), finde ich in den Ausschnitten nichts.
 
-Zur Umsetzung von Beziehungen mit Fremdschlüsseln findet sich in den Vorlesungen Folgendes:
+Verwandt ist die Umsetzung von Beziehungen über Fremdschlüssel: Bei einer N:M-Beziehung enthält eine separate Relation die Primärschlüssel beider Tabellen als Fremdschlüssel, und beide zusammen bilden deren Primärschlüssel [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17]. Die Verbindungstabelle kann zudem weitere beziehungsspezifische Attribute enthalten [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17]. Im Klassendiagramm legen Multiplizitäten fest, wie viele Objekte miteinander verknüpft sein können oder müssen [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4].
 
-- Eine N:M-Beziehung wird durch eine separate Verknüpfungstabelle realisiert, die die Primärschlüssel beider Tabellen als Fremdschlüssel enthält; beide zusammen bilden deren Primärschlüssel [Datenmodellierung mit ERD, 00:11:26 - 00:12:27, Folie 17].
-- Eine N:M-Beziehung lässt sich technisch als zwei 1:N-Beziehungen darstellen [Datenmodellierung mit ERD, 00:09:16 - 00:09:58, Folie 14].
-- Im UML-Klassendiagramm werden Assoziationen über Multiplizitäten beschrieben, die festlegen, wie viele Objekte miteinander verbunden sein können oder müssen [Datenmodellierung mit UML, 00:01:14 - 00:01:40, Folie 4].
-
-Zur Frage, wie eine Komposition (Teil-Ganzes-Beziehung) mit Löschregeln umgesetzt wird, habe ich in den Vorlesungen nichts gefunden. Die Vorlesungen behandeln außerdem keine Löschregeln wie ON DELETE CASCADE.
+Ob und wie eine Komposition darüber hinaus umgesetzt wird, wird in den Ausschnitten nicht behandelt.
 
 ## 35. Kann man jede Vererbung aus einem UML-Klassendiagramm auch in einem relationalen Datenbankmodell abbilden?
 
 *teilweise · Fundstelle richtig · Ähnlichkeit 0.881 · Claude*
 
-Die Vorlesungsausschnitte behandeln Vererbung in UML nur grundlegend: Die Oberklasse enthält die gemeinsamen Merkmale, die Unterklasse verfeinert oder ergänzt sie, und ein Objekt der Unterklasse ist zugleich ein Objekt der Oberklasse. In UML wird dies mit einem Pfeil mit weißer Spitze von der Unterklasse zur Oberklasse dargestellt [Datenmodellierung mit UML, 00:04:50 - 00:05:18, Folie 11].
+Ja, prinzipiell lässt sich Vererbung aus einem UML-Klassendiagramm auf ein relationales Modell abbilden. Die Vorlesungsausschnitte beschreiben die Vererbung nur konzeptionell: Die Oberklasse enthält die gemeinsamen Merkmale, die Unterklassen verfeinern oder ergänzen sie, und ein Objekt der Unterklasse „ist ein“ Objekt der Oberklasse [Datenmodellierung mit UML, 00:04:50 - 00:05:18, Folie 11]. Die UML-Notation dafür ist ein Pfeil mit weißer Spitze von der Unterklasse zur Oberklasse [Datenmodellierung mit UML, 00:04:50 - 00:05:18, Folie 11].
 
-Ob und wie sich Vererbung in einem relationalen Datenbankmodell abbilden lässt, wird in den vorliegenden Ausschnitten nicht behandelt. Die Ausschnitte erwähnen lediglich, dass UML-Klassendiagramme die spätere Umsetzung in Java oder relationalen Datenbanken erleichtern sollen [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3], gehen aber nicht auf Abbildungsregeln für Vererbung ein.
+Welche konkreten Abbildungsstrategien (etwa eine Tabelle pro Klasse, eine gemeinsame Tabelle oder eine Tabelle pro Unterklasse) verwendet werden, wird in den vorliegenden Ausschnitten nicht behandelt. Dazu habe ich in den Vorlesungen keine Fundstelle gefunden.
 
 ## 36. Wann sollte ich lieber ein ER-Diagramm und wann ein UML-Klassendiagramm zur Datenmodellierung verwenden?
 
 *teilweise · Fundstelle richtig · Ähnlichkeit 0.902 · Claude*
 
-Die Ausschnitte beantworten diese Frage nur teilweise.
+Die Ausschnitte enthalten keine direkte Empfehlung, wann man welches Diagramm wählen sollte. Sie beschreiben aber die Unterschiede und Einsatzgebiete beider Ansätze:
 
-Ein ER-Modell eignet sich zur Beschreibung des fachlich-sachlichen Ausschnitts der realen Welt in der konzeptionellen Phase, um ein gemeinsames Verständnis zwischen Anwendern und Entwicklern zu schaffen, und später als Grundlage für den Entwurf relationaler Datenbanken [Datenmodellierung mit ERD, 00:00:00 - 00:00:57, Folie 2]. Die Ausdrucksstärke ist mit UML-Klassendiagrammen vergleichbar, wobei ER-Modelle nur die Daten darstellen, nicht die Funktionen oder Methoden [Datenmodellierung mit ERD, 00:00:57 - 00:01:46, Folie 3].
+- Das ER-Modell beschreibt einen fachlich-sachlichen Ausschnitt der realen Welt und dient in der konzeptionellen Phase der Verständigung zwischen Anwendern und Entwicklern. Später ist es Grundlage für das Design relationaler Datenbanken [Datenmodellierung mit ERD, 00:00:00 - 00:00:57, Folie 2].
+- UML-Klassendiagramme gelten heute als Standard zur Modellierung von Datenstrukturen und werden in ISO-Normen als zeitgemäßer Ersatz für klassische ER-Diagramme empfohlen [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22].
+- Von der Ausdrucksstärke her sind beide vergleichbar. Das ER-Modell stellt nur die Daten dar, UML-Klassendiagramme können zusätzlich Operationen bzw. Methoden abbilden [Datenmodellierung mit ERD, 00:00:57 - 00:01:46, Folie 3]. In der UML-Vorlesung werden Operationen für die Datenmodellierung allerdings als unbedeutend bezeichnet [Datenmodellierung mit UML, 00:00:00 - 00:00:53, Folie 2].
+- UML-Klassendiagramme eignen sich gut, wenn die Attribute direkt mit Java-Datentypen wie String, Date oder BigDecimal typisiert werden sollen, da dies die spätere Umsetzung in Java oder relationale Datenbanken erleichtert [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3].
 
-UML-Klassendiagramme gelten heute als Standard zur Datenmodellierung und werden in ISO-Normen als zeitgemäßer Ersatz für ER-Diagramme empfohlen [Datenmodellierung mit ERD, 00:17:55 - 00:19:08, Folie 22]. Zudem werden in UML-Klassendiagrammen Attribute mit Java-Datentypen wie int, String, Date oder BigDecimal versehen, was die spätere Umsetzung in Java oder relationalen Datenbanken erleichtern soll [Datenmodellierung mit UML, 00:00:53 - 00:01:14, Folie 3].
-
-Welche konkreten Entscheidungskriterien die Vorlesung für die Wahl zwischen beiden Diagrammarten nennt, wird in den Ausschnitten nicht behandelt.
+Welche Notation konkret gewählt werden sollte, geht aus den Ausschnitten nicht hervor.
 
 ## 37. Wie funktioniert eine Vektordatenbank und warum wird sie bei RAG-Systemen in Verbindung mit Large Language Models eingesetzt?
 
 *fremd · richtig abgelehnt · Ähnlichkeit 0.849 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. Verwandte Themen in den Ausschnitten sind relationale Datenbanksysteme, SQL und der interne Aufbau eines Datenbankmanagementsystems (DBMS) mit Transaktions-, Lock- und Recovery-Manager [Grundlegende Definitionen, 00:01:40 - 00:02:15, Folie 4] [Grundlegende Definitionen, 00:02:58 - 00:04:11, Folie 6].
+Dazu habe ich in den Vorlesungen nichts gefunden. Verwandte Themen in den Ausschnitten sind relationale Datenbanksysteme, SQL und der interne Aufbau eines Datenbankmanagementsystems (DBMS) mit Transaktions- und Lock-Manager.
 
 ## 38. Wie funktioniert der CAP-Satz bei verteilten Datenbanksystemen und warum kann man bei einer Netzwerkpartition nicht gleichzeitig vollständige Konsistenz und Verfügbarkeit garantieren?
 
 *fremd · richtig abgelehnt · Ähnlichkeit 0.853 · Claude*
 
-Dazu habe ich in den Vorlesungen nichts gefunden. In den Ausschnitten kommen lediglich Grundlagen zu DBMS-Architektur mit Transaktions- und Lock-Manager [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6], Mengenoperationen [LinADI 1b, 00:17:11 - 00:18:12] sowie Normalisierung [Normalisierung und Normalformen, 00:00:24 - 00:01:24, Folie 2] vor. Der CAP-Satz, verteilte Systeme und Netzwerkpartitionen werden darin nicht behandelt.
+Dazu habe ich in den Vorlesungen nichts gefunden. Die Ausschnitte behandeln Datenbankarchitektur (Transaktions- und Lock-Manager, Recovery-Manager), Normalisierung sowie Mengenlehre (Vereinigung, Schnitt, Komplement). Verwandt ist allenfalls der Recovery-Manager [Grundlegende Definitionen, 00:05:19 - 00:06:31, Folie 6], der nach einem Fehler wieder einen korrekten Zustand herstellt, sowie die Transaktionsüberwachung, die Befehle vollständig oder gar nicht ausführt. Zum CAP-Satz selbst enthalten die Ausschnitte keine Aussagen.

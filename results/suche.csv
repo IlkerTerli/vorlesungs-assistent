@@ -10,13 +10,13 @@ Was passiert in der Designphase mit dem logischen Modell?;stoff;ySidRjdu7tM F12;
 Wer standardisiert SQL?;stoff;ySidRjdu7tM F16;0.888;1;1;1
 Wofür steht die Abkürzung CRUD?;stoff;ySidRjdu7tM F17;0.879;1;1;1
 Wer hat das ER-Modell erfunden und wann?;stoff;Fwy8igvfOuo F3;0.905;1;1;1
-Was ist ein Schlüsselkandidat?;stoff;Fwy8igvfOuo F10;0.877;1;1;1
+Was ist ein Schlüsselkandidat?;stoff;Fwy8igvfOuo F10;0.876;1;1;1
 Wie bildet man eine N:M-Beziehung in Tabellen ab?;stoff;Fwy8igvfOuo F18;0.873;0;1;1
 Was ist eine reflexive Beziehung?;stoff;Fwy8igvfOuo F18;0.863;1;1;1
 Woran erkennt man eine schwache Entität?;stoff;Fwy8igvfOuo F20;0.901;1;1;1
-Was ist die Krähenfuß-Notation?;stoff;Fwy8igvfOuo F23;0.871;1;1;1
+Was ist die Krähenfuß-Notation?;stoff;Fwy8igvfOuo F23;0.872;1;1;1
 Was muss in MariaDB erfüllt sein, damit man Tabellen verknüpfen kann?;stoff;Fwy8igvfOuo F27;0.924;1;1;1
-Was ist der Unterschied zwischen NO ACTION und RESTRICT?;stoff;Fwy8igvfOuo F31;0.930;1;1;1
+Was ist der Unterschied zwischen NO ACTION und RESTRICT?;stoff;Fwy8igvfOuo F31;0.933;1;1;1
 Was bewirkt ON UPDATE CASCADE?;stoff;Fwy8igvfOuo F29;0.878;1;1;1
 Was ist das Ziel der Normalisierung?;stoff;dCqkA1jC3UI F2;0.864;1;1;1
 Wann ist eine Tabelle in der ersten Normalform?;stoff;dCqkA1jC3UI F4;0.893;0;1;1
@@ -26,7 +26,7 @@ Warum lagert man Adressen in eine eigene Tabelle aus?;stoff;dCqkA1jC3UI F21;0.86
 Welche Nachteile hat die Normalisierung?;stoff;dCqkA1jC3UI F23;0.875;1;1;1
 Was bedeutet Navigierbarkeit bei einer Assoziation?;stoff;Pf3yTz8OZ7U F7;0.905;1;1;1
 Was ist eine Assoziationsklasse?;stoff;Pf3yTz8OZ7U F9;0.877;1;1;1
-Wozu braucht man einen Diskriminator bei der Vererbung?;stoff;Pf3yTz8OZ7U F13;0.891;1;1;1
+Wozu braucht man einen Diskriminator bei der Vererbung?;stoff;Pf3yTz8OZ7U F13;0.885;1;1;1
 Was ist der Unterschied zwischen Aggregation und Komposition?;stoff;Pf3yTz8OZ7U F14;0.900;1;1;1
 Welche Java-Datentypen nutzt man im UML-Klassendiagramm?;stoff;Pf3yTz8OZ7U F3;0.941;1;1;1
 Wie funktioniert ein Transformer-Modell?;fremd;ySidRjdu7tM F14;0.817;;;
