@@ -1,11 +1,27 @@
-yt-dlp
-faster-whisper
-av<19
-chromadb
-sentence-transformers
-anthropic
-python-dotenv
-streamlit
-opencv-python
-pytesseract
-wordfreq
+# Getestet mit Python 3.13 unter Windows.
+# Die Versionen sind festgelegt, damit Transkription und Messungen reproduzierbar sind:
+# Andere Versionen von ctranslate2 / faster-whisper liefern leicht andere Transkripte.
+
+# Download (bewusst nur Mindestversion: YouTube ändert sich laufend, alte Versionen funktionieren dann nicht mehr)
+yt-dlp>=2026.8.19
+
+# Transkription
+faster-whisper==1.2.1
+ctranslate2==4.8.3
+av==18.1.0
+
+# Folienerkennung und OCR (zusätzlich Tesseract 5 installieren, siehe README)
+opencv-python==5.1.0.95
+pytesseract==0.3.13
+wordfreq==3.1.1
+
+# Suche
+sentence-transformers==6.1.0
+transformers==5.20.1
+torch==2.14.1
+chromadb==1.5.9
+
+# Antworten und Weboberfläche
+anthropic==2.3.0
+python-dotenv==1.2.4
+streamlit==1.66.1
